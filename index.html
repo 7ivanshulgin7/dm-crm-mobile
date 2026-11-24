@@ -301,6 +301,12 @@
   .m-hero { padding: 16px 16px 8px; }
   .m-hero-title { font-size: 30px; font-weight: 800; letter-spacing: -.8px; line-height: 1.1; color: var(--text); }
   .m-hero-sub { margin-top: 4px; }
+  .m-reg-hero { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 8px 12px 4px; }
+  .m-reg-hero .m-hero-title { font-size: clamp(20px, 6vw, 24px); }
+  .m-reg-hero-total { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 12px; font-weight: 600; }
+  .m-reg-hero-total b { color: var(--text); font-variant-numeric: tabular-nums; }
+  .m-seg.m-reg-seg { margin-top: 2px; margin-bottom: 6px; }
+  #purchaseBody .m-reg-item, #bonusBody .m-reg-item { padding: 8px 10px; margin-bottom: 6px; }
 
   /* нижняя панель вкладок */
   #tabbar {
@@ -339,15 +345,6 @@
   .m-seg button.on { background: var(--card); color: var(--text); box-shadow: 0 1px 4px rgba(0, 0, 0, .12); }
   html[data-theme="graphite"] .m-seg button.on { background: #2a2a30; }
 
-  /* итоги наверху реестров */
-  .m-kpis { display: flex; gap: 8px; margin: 4px 12px 6px; }
-  .m-kpis .m-section { flex: 1; margin: 0; padding: 10px 10px 9px; min-width: 0; }
-  .m-kpi-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .3px; color: var(--muted); }
-  .m-kpi-num { font-size: 14px; font-weight: 800; margin-top: 3px; letter-spacing: -.3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .m-kpi-num.accent { color: var(--accent); }
-  .m-kpi-sub { font-size: 10.5px; color: var(--muted); margin-top: 2px; line-height: 1.3; }
-  .m-kpi-tap { cursor: pointer; }
-  .m-kpi-tap.on { box-shadow: inset 0 0 0 2px var(--accent) !important; }
   .m-tel { color: var(--link); font-weight: 600; text-decoration: none; }
 
   /* строки реестров */
@@ -359,27 +356,6 @@
   .m-reg-meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
   .m-reg-deal { font-size: 12px; color: var(--link); margin-top: 3px; font-weight: 600; }
   .m-reg-bottom { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
-  /* v3.11: «Закупка» как окно десктопа */
-  .m-pgrp-h { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .4px; color: var(--muted); margin: 8px 16px 0; }
-  .m-pshow { display: flex; gap: 6px; margin: 0 12px 4px; }
-  .m-pshow button { flex: 1; min-width: 0; border: 1px solid var(--border); background: var(--card); color: var(--text); border-radius: 10px; padding: 6px 4px; font-family: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; }
-  .m-pshow button b { font-size: 16px; font-weight: 800; color: #c0392b; }
-  .m-pshow button span { font-size: 10.5px; color: var(--muted); }
-  .m-pshow button.zero b { color: var(--muted); }
-  .m-pshow button.on { box-shadow: inset 0 0 0 2px var(--accent); }
-  .m-psups { display: flex; gap: 6px; overflow-x: auto; margin: 2px 12px 6px; padding-bottom: 2px; scrollbar-width: none; }
-  .m-psups::-webkit-scrollbar { display: none; }
-  .m-psup { flex: 0 0 auto; min-width: 96px; border: 1px solid var(--border); background: var(--card); color: var(--text); border-radius: 10px; padding: 6px 9px; font-family: inherit; text-align: left; cursor: pointer; }
-  .m-psup.on { box-shadow: inset 0 0 0 2px var(--accent); }
-  .m-psup .ps-n { display: block; font-size: 12px; font-weight: 600; white-space: nowrap; }
-  .m-psup .ps-s { display: block; font-size: 12px; font-weight: 800; margin-top: 1px; }
-  .m-psup .ps-bar { display: block; height: 3px; border-radius: 2px; background: var(--badge-bg); margin-top: 4px; overflow: hidden; }
-  .m-psup .ps-bar i { display: block; height: 100%; background: #c0392b; }
-  .m-psup-reset { font-size: 12px; color: var(--link); margin: 0 16px 4px; display: inline-block; }
-  .m-pdebt { font-size: 12.5px; color: var(--muted); margin: 0 16px 6px; text-align: right; }
-  .m-pdebt b { color: #c0392b; }
-  .m-pgroup { font-size: 12px; font-weight: 800; color: var(--text); margin: 12px 16px 4px; display: flex; gap: 6px; align-items: baseline; }
-  .m-pgroup span { font-size: 11px; color: var(--muted); font-weight: 600; }
   .m-ppay { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; margin-top: 6px; color: var(--muted); }
   .m-ppay .due { color: #c0392b; font-weight: 700; }
   .m-pchips { display: flex; gap: 5px; margin-top: 8px; flex-wrap: wrap; }
@@ -807,7 +783,7 @@
 <div id="app">
 
   <div id="topbar">
-    <h1 onclick="zhutTap_()">DM_CRM<span class="version-badge">v3.13 · pwa</span><span class="m-hdr-sig" id="hdrSig" hidden></span></h1>
+    <h1 onclick="zhutTap_()">DM_CRM<span class="version-badge">v3.14 · pwa</span><span class="m-hdr-sig" id="hdrSig" hidden></span></h1>
     <div class="m-topbar-right">
       <button type="button" class="m-theme-btn" id="themeToggle" onclick="toggleTheme()" title="Тема"></button>
     </div>
@@ -832,56 +808,30 @@
 
   <!-- Экран «Закупка» (mobile-v2.4): все счета по всем сделкам -->
   <div id="purchaseView" hidden>
-    <div class="m-hero">
+    <div class="m-hero m-reg-hero">
       <div class="m-hero-title">Закупка</div>
-      <div class="m-hero-sub summary-bar" id="purchaseSub">Загрузка…</div>
+      <span class="m-reg-hero-total">Долг поставщикам <b id="purchaseTotal">—</b></span>
     </div>
-    <!-- v3.11: как окно «Закупка» десктопа (рельс → блоки сверху), только просмотр -->
-    <div class="m-kpis" id="purchaseKpis"></div>
-    <div class="m-pgrp-h">Показать</div>
-    <div class="m-seg" id="purchaseSeg">
-      <button type="button" data-v="all" onclick="setRegFilter_('purchase', 'all')">Все счета</button>
+    <div class="m-seg m-reg-seg" id="purchaseSeg">
+      <button type="button" data-v="all" onclick="setRegFilter_('purchase', 'all')">Все</button>
       <button type="button" class="on" data-v="unpaid" onclick="setRegFilter_('purchase', 'unpaid')">Неоплаченные</button>
     </div>
-    <div class="m-pshow" id="purchaseShow"></div>
-    <div class="m-pgrp-h">Сортировка</div>
-    <div class="m-seg" id="purchaseSortSeg">
-      <button type="button" class="on" data-v="date" onclick="setPurchaseSort_('date')">Новые сверху</button>
-      <button type="button" data-v="supplier" onclick="setPurchaseSort_('supplier')">По поставщикам</button>
-      <button type="button" data-v="deal" onclick="setPurchaseSort_('deal')">По сделкам</button>
-    </div>
-    <div id="purchaseSups"></div>
-    <div class="m-dash">
-      <div class="m-dash-search">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.2" y2="16.2"></line></svg>
-        <input type="text" id="purchaseSearch" placeholder="Поиск: сделка, поставщик, № счёта" oninput="setRegSearch_('purchase', this.value)">
-      </div>
-    </div>
-    <div class="m-pdebt">Долг по фильтру: <b id="purchaseDebt">—</b></div>
     <div id="purchaseBody"><div class="state-msg">Загрузка…</div></div>
   </div>
 
   <!-- Экран «Бонусы» (mobile-v2.4): бонусы дизайнерам по сделкам -->
   <div id="bonusView" hidden>
-    <div class="m-hero">
+    <div class="m-hero m-reg-hero">
       <div class="m-hero-title">Бонусы</div>
-      <div class="m-hero-sub summary-bar" id="bonusSub">Загрузка…</div>
+      <span class="m-reg-hero-total" id="bonusSub">Долг дизайнерам <b>—</b></span>
     </div>
     <div class="m-pwa-setup" id="bonusLock" hidden></div>
     <div id="bonusContent">
-      <!-- mobile-v2.14: как окно «Бонусы» десктопа v4.51 — по сделкам / по дизайнерам -->
-      <div class="m-seg" id="bonusSeg">
-        <button type="button" class="on" data-v="deals" onclick="setBonusTab_('deals')">По сделкам</button>
-        <button type="button" data-v="designers" onclick="setBonusTab_('designers')">По дизайнерам</button>
+      <div class="m-seg m-reg-seg" id="bonusSeg">
+        <button type="button" data-v="all" onclick="setBonusTab_('all')">Все</button>
+        <button type="button" class="on" data-v="due" onclick="setBonusTab_('due')">К выплате</button>
+        <button type="button" data-v="designers" onclick="setBonusTab_('designers')">Дизайнеры</button>
       </div>
-      <div class="m-dash">
-        <div class="m-dash-search">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.2" y2="16.2"></line></svg>
-          <input type="text" id="bonusSearch" placeholder="Дизайнер, сделка, договор…" oninput="setRegSearch_('bonus', this.value)">
-        </div>
-      </div>
-      <div class="m-kpis" id="bonusKpis"></div>
-      <div class="m-dstages" id="bonusStages"></div>
       <div id="bonusBody"><div class="state-msg">Загрузка…</div></div>
     </div>
   </div>
@@ -889,27 +839,11 @@
   <!-- Экран «Остатки» (mobile-v2.12): долги клиентов по подписанным сделкам,
        как окно десктопа v4.42; закрыт тем же паролем, что «Бонусы» -->
   <div id="debtsView" hidden>
-    <div class="m-hero">
+    <div class="m-hero m-reg-hero">
       <div class="m-hero-title">Остатки</div>
-      <div class="m-hero-sub summary-bar" id="debtsSub">Загрузка…</div>
     </div>
     <div class="m-pwa-setup" id="debtsLock" hidden></div>
     <div id="debtsContent">
-      <div class="m-seg" id="debtsSeg">
-        <button type="button" class="on" data-v="owe" onclick="setRegFilter_('debts', 'owe')">Должны</button>
-        <button type="button" data-v="all" onclick="setRegFilter_('debts', 'all')">Все</button>
-      </div>
-      <div class="m-seg" id="debtsGroupSeg">
-        <button type="button" data-v="client" onclick="setDebtsGroup_(true)">По клиентам</button>
-        <button type="button" data-v="deal" onclick="setDebtsGroup_(false)">По сделкам</button>
-      </div>
-      <div class="m-dash">
-        <div class="m-dash-search">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.2" y2="16.2"></line></svg>
-          <input type="text" id="debtsSearch" placeholder="Клиент, сделка, договор, этап…" oninput="setRegSearch_('debts', this.value)">
-        </div>
-      </div>
-      <div class="m-kpis" id="debtsKpis"></div>
       <div class="m-dstages" id="debtsStages"></div>
       <div id="debtsBody"><div class="state-msg">Загрузка…</div></div>
     </div>
@@ -1264,10 +1198,9 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
   // lsOpen — их ключ, пока пароль выключен (GATE_ON = false, v2.22): тогда
   // открываются сразу из сохранённого, как «Закупка».
   const REG = {
-    purchase: { action: 'getPurchaseRegistry', ls: 'dmcrm_m_purchase_cache', rows: null, filter: 'unpaid', q: '', loading: false, sort: 'date', supplier: null }, // v3.11: + sort, supplier
-    bonus: { action: 'getBonusRegistry', ls: null, lsOpen: 'dmcrm_m_bonus_open', gated: true, rows: null, tab: 'deals', status: 'due', stage: null, q: '', loading: false },
-    debts: { action: 'getDebtsRegistry', ls: null, lsOpen: 'dmcrm_m_debts_open', gated: true, rows: null, filter: 'owe', q: '', stage: null, loading: false,
-      byClient: true, openClients: {}, openPays: {} }
+    purchase: { action: 'getPurchaseRegistry', ls: 'dmcrm_m_purchase_cache', rows: null, filter: 'unpaid', loading: false },
+    bonus: { action: 'getBonusRegistry', ls: null, lsOpen: 'dmcrm_m_bonus_open', gated: true, rows: null, tab: 'due', designer: null, loading: false },
+    debts: { action: 'getDebtsRegistry', ls: null, lsOpen: 'dmcrm_m_debts_open', gated: true, rows: null, stage: null, loading: false, openClients: {}, openPays: {} }
   };
   try { localStorage.removeItem('dmcrm_m_bonus_cache'); } catch (e) { console.error(e); } // до v2.12 бонусы сохранялись без пароля
   function regLs_(r) { return r.ls || (!GATE_ON && r.lsOpen) || null; }
@@ -1327,7 +1260,8 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
   }
   function showGateLock_(kind, msg) {
     document.getElementById(kind + 'Content').hidden = true;
-    document.getElementById(kind + 'Sub').textContent = 'Закрыто паролем';
+    const sub = document.getElementById(kind + 'Sub');
+    if (sub) sub.textContent = 'Закрыто паролем';
     const lock = document.getElementById(kind + 'Lock');
     lock.hidden = false;
     lock.innerHTML =
@@ -1363,14 +1297,6 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     document.querySelectorAll('#' + kind + 'Seg button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === v); });
     renderRegistry_(kind);
   }
-  function setRegSearch_(kind, v) {
-    REG[kind].q = String(v || '').trim().toLowerCase();
-    renderRegistry_(kind);
-  }
-  function regMatches_(q, fields) {
-    if (!q) return true;
-    return fields.some(function (f) { return String(f || '').toLowerCase().indexOf(q) !== -1; });
-  }
   function isPurchaseDue_(p) { return p.amount > 0 && p.remainder > 0; }
   function isBonusDue_(b) { return !b.noBonus && b.remainder > 0; }
   function isDebtDue_(d) { return debtRow_(d).due > 0; }
@@ -1387,10 +1313,6 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
       badge.hidden = !n;
     });
   }
-  function kpi_(label, value, accent) {
-    return '<div class="m-section"><div class="m-kpi-lbl">' + esc(label) + '</div><div class="m-kpi-num' + (accent ? ' accent' : '') + '">' + esc(value) + '</div></div>';
-  }
-
   // ---------- «Остатки» (mobile-v2.12) — как окно десктопа v4.42 ----------
   // «По графику должны» — схема оплаты 70/20/10: до цеха 70%, цех/монтаж 90%,
   // «Закрыть»/«Реализовано» — 100%.
@@ -1402,14 +1324,6 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
       pct: d.sum ? Math.max(0, Math.min(1, d.paid / d.sum)) : 0,
       due: Math.max(0, Math.round(d.sum * share - d.paid))
     });
-  }
-  // mobile-v2.23: группировка «по клиентам» (как десктоп v4.59), по умолчанию вкл.
-  const DEBTS_GROUP_LS = 'dmcrm_m_debts_byclient';
-  try { REG.debts.byClient = localStorage.getItem(DEBTS_GROUP_LS) !== '0'; } catch (e) { console.error(e); }
-  function setDebtsGroup_(on) {
-    REG.debts.byClient = !!on;
-    try { localStorage.setItem(DEBTS_GROUP_LS, on ? '1' : '0'); } catch (e) { console.error(e); }
-    renderDebts_();
   }
   let DEBT_GROUPS = [];
   function debtToggleClient_(i) {
@@ -1426,7 +1340,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     const m = /^(\d{2})\.(\d{2})\.(\d{4})/.exec(String(s || ''));
     return m ? new Date(+m[3], +m[2] - 1, +m[1]).getTime() : 0;
   }
-  function debtCardHtml_(d, inGroup) {
+  function debtCardHtml_(d) {
     const r = REG.debts;
     const pays = d.payments || [];
     const chips = (d.remainder > 0 ? '<span class="m-chip">остаток ' + esc(fmtMoney(d.remainder)) + '</span>' : '<span class="m-chip ok">оплачено полностью</span>') +
@@ -1437,7 +1351,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     }).join('') + '</div>' : '';
     return '<div class="m-section m-reg-item" onclick="openDetail(\'' + esc(d.dealId) + '\')">' +
       '<div class="m-reg-top"><span class="m-reg-name">' + esc(d.name || '—') + '</span><span class="m-reg-amount">' + esc(fmtMoney(d.sum)) + '</span></div>' +
-      '<div class="m-reg-meta">' + esc([inGroup ? '' : d.client, d.contractNo, d.stage].filter(Boolean).join(' · ')) + '</div>' +
+      '<div class="m-reg-meta">' + esc([d.contractNo, d.stage].filter(Boolean).join(' · ')) + '</div>' +
       '<div class="m-debt-bar" title="по графику ' + Math.round(d.share * 100) + '%"><div class="m-debt-fill" style="width:' + (d.pct * 100).toFixed(1) + '%"></div>' +
       '<span class="m-debt-mark" style="left:' + (d.share * 100) + '%"></span></div>' +
       '<div class="m-reg-meta">оплачено ' + esc(fmtMoney(d.paid)) + ' · ' + Math.round(d.pct * 100) + '%' + (d.lastPayDate ? ' · последний платёж ' + esc(d.lastPayDate) : '') + '</div>' +
@@ -1458,7 +1372,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     });
     DEBT_GROUPS.sort(function (a, b) { return (b.due - a.due) || (b.rem - a.rem); });
     return DEBT_GROUPS.map(function (g, i) {
-      const open = !!r.q || !!r.openClients[g.name]; // при поиске — раскрыты
+      const open = !!r.openClients[g.name];
       const pct = g.sum ? Math.round(Math.min(1, g.paid / g.sum) * 100) : 0;
       const chips = (g.rem > 0 ? '<span class="m-chip">остаток ' + esc(fmtMoney(g.rem)) + '</span>' : '<span class="m-chip ok">оплачено полностью</span>') +
         (g.due > 0 ? '<span class="m-chip due">по графику должны ' + esc(fmtMoney(g.due)) + '</span>' : '');
@@ -1467,72 +1381,34 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
         '<div class="m-reg-meta">' + g.deals.length + ' ' + plural_(g.deals.length, 'договор', 'договора', 'договоров') + ' · оплачено ' + esc(fmtMoney(g.paid)) + ' · ' + pct + '%' +
         (g.last ? ' · последний платёж ' + esc(g.last) : '') + '</div>' +
         '<div class="m-reg-bottom">' + chips + '</div></div>' +
-        (open ? '<div class="m-dcl-deals">' + g.deals.map(function (d) { return debtCardHtml_(d, true); }).join('') + '</div>' : '') +
+        (open ? '<div class="m-dcl-deals">' + g.deals.map(debtCardHtml_).join('') + '</div>' : '') +
         '</div>';
     }).join('');
   }
-  function debtStageToggle_(i) {
-    const st = STAGES[i] || 'Успешные';
+  function debtStageToggle_(st) {
     REG.debts.stage = REG.debts.stage === st ? null : st;
     renderDebts_();
   }
   function renderDebts_() {
     const r = REG.debts;
     if (!r.rows) return;
-    const all = r.rows.map(debtRow_);
-    const matched = all.filter(function (d) { return regMatches_(r.q, [d.contractNo, d.name, d.stage, d.client]); });
-    document.querySelectorAll('#debtsGroupSeg button').forEach(function (b) { b.classList.toggle('on', (b.dataset.v === 'client') === r.byClient); });
-    const totalRem = matched.reduce(function (s, d) { return s + Math.max(0, d.remainder); }, 0);
-    const totalDue = matched.reduce(function (s, d) { return s + d.due; }, 0);
-    document.getElementById('debtsKpis').innerHTML =
-      kpi_('Всего должны', fmtMoney(totalRem)) + kpi_('По графику уже', fmtMoney(totalDue), true);
-    const oweCount = all.filter(function (d) { return d.remainder > 0; }).length;
-    const dueCount = all.filter(function (d) { return d.due > 0; }).length;
-    document.getElementById('debtsSub').textContent = oweCount
-      ? 'Должны: ' + oweCount + ' ' + plural_(oweCount, 'сделка', 'сделки', 'сделок') + (dueCount ? ' · пора напомнить: ' + dueCount : '')
-      : 'Все оплатили';
-
+    const all = r.rows.filter(function (d) { return d.remainder > 0; }).map(debtRow_);
     // остатки по этапам — в порядке воронки; нажатие — фильтр по этапу
     const byStage = {};
-    matched.forEach(function (d) { if (d.remainder > 0) { const b = byStage[d.stage] || (byStage[d.stage] = { n: 0, sum: 0 }); b.n++; b.sum += d.remainder; } });
+    all.forEach(function (d) { const b = byStage[d.stage] || (byStage[d.stage] = { n: 0, sum: 0 }); b.n++; b.sum += d.remainder; });
     const order = function (st) { const i = STAGES.indexOf(st); return i === -1 ? 2.5 : i; }; // «Успешные» — между Договором и Замером
     document.getElementById('debtsStages').innerHTML = Object.keys(byStage).sort(function (a, b) { return order(a) - order(b); }).map(function (st) {
-      return '<button type="button" class="m-dstage' + (r.stage === st ? ' on' : '') + '" onclick="debtStageToggle_(' + STAGES.indexOf(st) + ')">' +
+      return '<button type="button" class="m-dstage' + (r.stage === st ? ' on' : '') + '" data-stage="' + esc(st) + '" onclick="debtStageToggle_(this.dataset.stage)">' +
         '<span class="ds-name">' + esc(st) + ' · ' + byStage[st].n + '</span><span class="ds-sum">' + esc(fmtMoney(byStage[st].sum)) + '</span></button>';
     }).join('');
 
-    const list = matched.filter(function (d) { return (r.filter === 'all' || d.remainder > 0) && (!r.stage || d.stage === r.stage); })
+    const list = all.filter(function (d) { return !r.stage || d.stage === r.stage; })
       .sort(function (a, b) { return (b.due - a.due) || (b.remainder - a.remainder); });
-    document.getElementById('debtsBody').innerHTML = list.length ? (r.byClient ? debtClientsHtml_(list) : list.map(function (d) { return debtCardHtml_(d, false); }).join('')) : '<div class="state-msg">' + (r.q || r.stage ? 'Ничего не найдено' : (r.filter === 'owe' ? 'Долгов нет 🎉' : 'Подписанных сделок с суммой нет')) + '</div>';
+    document.getElementById('debtsBody').innerHTML = list.length ? debtClientsHtml_(list) : '<div class="state-msg">Долгов нет</div>';
   }
 
-  // ---------- v3.11: «Закупка» — как окно десктопа (v4.183): показать / сортировка / долг по поставщикам ----------
-  // Только просмотр: «Оплачен / Приехал / Отгружен» — отметки, менять их — на десктопе.
+  // ---------- «Закупка» ----------
   const PURCHASE_STAGE_IDX = { '': 0, ordered: 1, arrived: 2, issued: 3 };
-  function purchaseShowMatch_(p, mode) { // как pregShowMatch_ десктопа
-    if (mode === 'all') return true;
-    if (p.cancel) return false;
-    if (mode === 'unpaid') return p.remainder > 0;
-    const idx = PURCHASE_STAGE_IDX[p.status || ''] || 0;
-    if (mode === 'notArrived') return idx < 2;
-    if (mode === 'notIssued') return idx < 3;
-    return true;
-  }
-  function setPurchaseShow_(mode) {
-    const r = REG.purchase;
-    setRegFilter_('purchase', r.filter === mode && mode !== 'all' ? 'all' : mode);
-  }
-  function setPurchaseSort_(mode) {
-    REG.purchase.sort = mode;
-    document.querySelectorAll('#purchaseSortSeg button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === mode); });
-    renderPurchase_();
-  }
-  let PURCHASE_SUP_KEYS = [];
-  function setPurchaseSupplier_(i) {
-    const r = REG.purchase, k = i === null ? null : PURCHASE_SUP_KEYS[i];
-    r.supplier = r.supplier === k ? null : k;
-    renderPurchase_();
-  }
   function purchaseDlUrl_(u) { // ссылка Диска → прямое скачивание (как mailDownloadUrl_ десктопа)
     const m = /\/d\/([-\w]{20,})/.exec(String(u || '')) || /[?&]id=([-\w]{20,})/.exec(String(u || ''));
     return m ? 'https://drive.google.com/uc?export=download&id=' + m[1] : '';
@@ -1553,77 +1429,13 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
   function renderPurchase_() {
     const r = REG.purchase;
     if (!r.rows) return;
-    const all = r.rows;
-    // сводка — по ВСЕМ счетам (как renderPregSummary_)
-    let debt = 0, debtN = 0, noAmount = 0;
-    const bySup = {};
-    all.forEach(function (p) {
-      if (!p.amount) noAmount++;
-      if (p.remainder > 0) {
-        debt += p.remainder; debtN++;
-        const k = p.supplierId || '';
-        const b = bySup[k] || (bySup[k] = { name: p.supplierName || 'без поставщика', n: 0, sum: 0 });
-        b.n++; b.sum += p.remainder;
-      }
-    });
-    document.getElementById('purchaseSub').textContent = debtN ? 'Не оплачено: ' + debtN + ' ' + plural_(debtN, 'счёт', 'счёта', 'счетов') : 'Все счета оплачены';
-    document.getElementById('purchaseKpis').innerHTML =
-      '<div class="m-section m-kpi-tap' + (r.filter === 'unpaid' ? ' on' : '') + '" onclick="setPurchaseShow_(\'unpaid\')"><div class="m-kpi-lbl">Долг поставщикам</div>' +
-        '<div class="m-kpi-num" style="color:#c0392b">' + esc(fmtMoney(debt)) + '</div><div class="m-kpi-sub">' + debtN + ' ' + plural_(debtN, 'неоплаченный счёт', 'неоплаченных счёта', 'неоплаченных счетов') + '</div></div>' +
-      (noAmount ? '<div class="m-section"><div class="m-kpi-lbl">Без суммы</div><div class="m-kpi-num">' + noAmount + '</div><div class="m-kpi-sub">проставить сумму</div></div>' : '');
-    PURCHASE_SUP_KEYS = Object.keys(bySup).sort(function (a, b) { return bySup[b].sum - bySup[a].sum; });
-    if (r.supplier !== null && PURCHASE_SUP_KEYS.indexOf(r.supplier) === -1) PURCHASE_SUP_KEYS.push(r.supplier);
-    const maxSum = PURCHASE_SUP_KEYS.reduce(function (m, k) { return Math.max(m, (bySup[k] || {}).sum || 0); }, 0) || 1;
-    document.getElementById('purchaseSups').innerHTML = PURCHASE_SUP_KEYS.length
-      ? '<div class="m-pgrp-h">Долг по поставщикам</div><div class="m-psups">' + PURCHASE_SUP_KEYS.map(function (k, i) {
-          const b = bySup[k] || { name: (all.filter(function (p) { return (p.supplierId || '') === k; })[0] || {}).supplierName || 'без поставщика', n: 0, sum: 0 };
-          return '<button type="button" class="m-psup' + (r.supplier === k ? ' on' : '') + '" onclick="setPurchaseSupplier_(' + i + ')">' +
-            '<span class="ps-n">' + esc(b.name) + '</span><span class="ps-s">' + esc(fmtMoney(b.sum)) + '</span>' +
-            '<span class="ps-bar"><i style="width:' + Math.max(4, Math.round(b.sum / maxSum * 100)) + '%"></i></span></button>';
-        }).join('') + '</div>' + (r.supplier !== null ? '<a href="#" class="m-psup-reset" onclick="setPurchaseSupplier_(null);return false">Сбросить поставщика</a>' : '')
-      : '';
-    // поиск + поставщик; затем «показать» (как renderPurchaseRegistry_)
-    const scope = all.filter(function (p) {
-      if (r.supplier !== null && (p.supplierId || '') !== r.supplier) return false;
-      return regMatches_(r.q, [p.contractNo, p.dealName, p.name, p.supplierName, p.invoiceNo].concat((p.alsoDeals || []).map(function (a) { return a.contractNo + ' ' + a.name; })));
-    });
-    const live = scope.filter(function (p) { return !p.cancel; });
-    const cnt = { unpaid: live.filter(function (p) { return p.remainder > 0; }).length,
-      notArrived: live.filter(function (p) { return purchaseShowMatch_(p, 'notArrived'); }).length,
-      notIssued: live.filter(function (p) { return purchaseShowMatch_(p, 'notIssued'); }).length };
-    document.getElementById('purchaseShow').innerHTML = [['unpaid', 'не оплачено'], ['notArrived', 'не приехало'], ['notIssued', 'не отгружено']].map(function (x) {
-      return '<button type="button" class="' + (r.filter === x[0] ? 'on' : '') + (cnt[x[0]] ? '' : ' zero') + '" onclick="setPurchaseShow_(\'' + x[0] + '\')"><b>' + cnt[x[0]] + '</b><span>' + x[1] + '</span></button>';
-    }).join('');
-    const rows = scope.filter(function (p) { return purchaseShowMatch_(p, r.filter); });
-    document.getElementById('purchaseDebt').textContent = fmtMoney(rows.reduce(function (s, p) { return s + (p.remainder > 0 ? p.remainder : 0); }, 0));
-    // новые сверху (порядок создания); по поставщикам / по сделкам — группы, внутри новые сверху; пустой ключ — в конце
-    const byNew = function (a, b) { return (b.seq || 0) - (a.seq || 0); };
-    const groupKey = r.sort === 'supplier' ? function (p) { return p.supplierName || ''; }
-      : r.sort === 'deal' ? function (p) { return p.dealId ? (p.contractNo || p.dealName || '') : ''; } : null;
-    const list = rows.slice().sort(groupKey ? function (a, b) {
-      const ka = groupKey(a), kb = groupKey(b);
-      if (!ka !== !kb) return ka ? -1 : 1;
-      return ka.localeCompare(kb, 'ru', { numeric: true }) || byNew(a, b);
-    } : byNew);
-    PURCHASE_LIST = list;
-    if (!list.length) {
-      document.getElementById('purchaseBody').innerHTML = '<div class="state-msg">' + (all.length ? (r.q || r.supplier !== null ? 'Ничего не найдено' : 'Таких счетов нет 🎉') : 'Позиций закупки нет') + '</div>';
-      return;
-    }
-    let html = '', cur = null;
-    list.forEach(function (p, i) {
-      if (groupKey) {
-        const k = groupKey(p);
-        if (k !== cur) {
-          cur = k;
-          const n = list.filter(function (x) { return groupKey(x) === k; }).length;
-          const title = k ? (r.sort === 'deal' && p.dealName && p.contractNo ? k + '  ' + p.dealName : k) : (r.sort === 'deal' ? 'Общие счета (без сделки)' : 'Без поставщика');
-          html += '<div class="m-pgroup">' + esc(title) + '<span>' + n + '</span></div>';
-        }
-      }
-      html += purchaseItemHtml_(p, i);
-    });
-    document.getElementById('purchaseBody').innerHTML = html;
+    const unpaid = r.rows.filter(function (p) { return !p.cancel && p.remainder > 0; });
+    document.getElementById('purchaseTotal').textContent = fmtMoney(unpaid.reduce(function (sum, p) { return sum + p.remainder; }, 0));
+    PURCHASE_LIST = (r.filter === 'all' ? r.rows.slice() : unpaid)
+      .sort(function (a, b) { return (b.seq || 0) - (a.seq || 0); });
+    document.getElementById('purchaseBody').innerHTML = PURCHASE_LIST.length
+      ? PURCHASE_LIST.map(purchaseItemHtml_).join('')
+      : '<div class="state-msg">' + (r.rows.length ? 'Неоплаченных счетов нет' : 'Позиций закупки нет') + '</div>';
   }
   function purchaseItemHtml_(p, i) {
     const idx = PURCHASE_STAGE_IDX[p.status || ''] || 0;
@@ -1648,9 +1460,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
       '</div>';
   }
 
-  // ---------- «Бонусы» (mobile-v2.14) — как окно десктопа v4.51 ----------
-  // Статусы строки — как BONUS_STATUS десктопа. Плитки сводки нажимаются —
-  // фильтр по статусу; кнопки этапов — долг по этапам, фильтр по этапу.
+  // ---------- «Бонусы» ----------
   const BONUS_STATUS = { due: 'к выплате', unset: 'бонус не указан', undated: '⚠ без даты', paid: 'выплачено', none: 'нет бонуса' };
   const BONUS_STATUS_ORDER = { due: 0, unset: 1, undated: 2, paid: 3, none: 4 };
   function bonusRowStatus_(b) {
@@ -1661,22 +1471,13 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     return 'paid';
   }
   let BONUS_DSGN = null; // сводка «По дизайнерам» (getDesignerSummary); без пароля — ещё и на телефоне (DSGN_LS)
-  function setBonusTab_(tab) {
+  function setBonusTab_(tab, designer = null) {
     REG.bonus.tab = tab;
+    REG.bonus.designer = designer;
     document.querySelectorAll('#bonusSeg button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === tab); });
     if (tab === 'designers') loadDesigners_();
     renderBonus_();
   }
-  function setBonusStatus_(st) {
-    REG.bonus.status = REG.bonus.status === st ? null : st;
-    renderBonus_();
-  }
-  function bonusStageToggle_(i) {
-    const st = STAGES[i] || 'Успешные';
-    REG.bonus.stage = REG.bonus.stage === st ? null : st;
-    renderBonus_();
-  }
-  // Нажали на дизайнера — его сделки во вкладке «По сделкам».
   // ---------- «Жуть» (mobile-v2.23): скрытый экран, только просмотр ----------
   // Вход — 5 тапов по заголовку DM_CRM за 2 с. PIN — тот же, что на десктопе,
   // проверяет сервер; данные — только в памяти
@@ -1839,12 +1640,8 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     }).join('');
   }
 
-  function bonusDesignerDeals_(name) {
-    REG.bonus.status = null;
-    REG.bonus.stage = null;
-    document.getElementById('bonusSearch').value = name;
-    REG.bonus.q = String(name).toLowerCase();
-    setBonusTab_('deals');
+  function bonusDesignerDeals_(id, name) {
+    setBonusTab_('all', { id: id, name: name });
     window.scrollTo(0, 0);
   }
   function loadDesigners_() {
@@ -1870,38 +1667,18 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
       }
     });
   }
-  function tile_(label, value, sub, opts) {
-    opts = opts || {};
-    return '<div class="m-section' + (opts.onclick ? ' m-kpi-tap' : '') + (opts.on ? ' on' : '') + '"' + (opts.onclick ? ' onclick="' + opts.onclick + '"' : '') + '>' +
-      '<div class="m-kpi-lbl">' + esc(label) + '</div><div class="m-kpi-num' + (opts.accent ? ' accent' : '') + '">' + esc(value) + '</div>' +
-      (sub ? '<div class="m-kpi-sub">' + esc(sub) + '</div>' : '') + '</div>';
-  }
   function renderBonus_() {
     const r = REG.bonus;
     if (!r.rows) return;
     const all = r.rows;
-    let debt = 0, debtN = 0, unset = 0, undated = 0;
-    all.forEach(function (b) {
-      const st = bonusRowStatus_(b);
-      if (st === 'due') { debt += b.remainder; debtN++; }
-      if (st === 'unset') unset++;
-      if (st === 'undated') undated++;
-    });
-    document.getElementById('bonusSub').textContent = debtN
-      ? 'Долг дизайнерам: ' + fmtMoney(debt) + ' · ' + debtN + ' ' + plural_(debtN, 'сделка', 'сделки', 'сделок')
-      : 'Всё выплачено';
-    const kpis = document.getElementById('bonusKpis');
-    const stagesEl = document.getElementById('bonusStages');
+    const due = all.filter(function (b) { return bonusRowStatus_(b) === 'due'; });
+    const debt = due.reduce(function (sum, b) { return sum + b.remainder; }, 0);
+    document.getElementById('bonusSub').innerHTML = 'Долг дизайнерам <b>' + esc(fmtMoney(debt)) + '</b>';
     const body = document.getElementById('bonusBody');
 
     if (r.tab === 'designers') {
-      stagesEl.innerHTML = '';
-      if (!BONUS_DSGN) { kpis.innerHTML = ''; body.innerHTML = '<div class="state-msg">Загрузка…</div>'; return; }
-      const list = BONUS_DSGN.filter(function (d) { return regMatches_(r.q, [d.name, d.phone, d.email]); });
-      const dsgDebt = list.reduce(function (s, d) { return s + d.debt; }, 0);
-      const withDebt = list.filter(function (d) { return d.debt > 0; }).length;
-      kpis.innerHTML = tile_('Долг всего', fmtMoney(dsgDebt), withDebt + ' ' + plural_(withDebt, 'дизайнер', 'дизайнера', 'дизайнеров') + ' с долгом', { accent: true }) +
-        tile_('Дизайнеров', String(list.length), 'в справочнике');
+      if (!BONUS_DSGN) { body.innerHTML = '<div class="state-msg">Загрузка…</div>'; return; }
+      const list = BONUS_DSGN.slice();
       list.sort(function (a, b) { return (b.debt - a.debt) || (b.deals - a.deals) || String(a.name).localeCompare(String(b.name), 'ru'); });
       body.innerHTML = list.length ? list.map(function (d) {
         const contacts = [d.phone ? '<a class="m-tel" href="tel:' + esc(String(d.phone).replace(/[^\d+]/g, '')) + '" onclick="event.stopPropagation()">' + esc(d.phone) + '</a>' : '',
@@ -1910,38 +1687,26 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
         const chips = (d.debt > 0 ? '<span class="m-chip due">долг ' + esc(fmtMoney(d.debt)) + '</span>' : (d.deals ? '<span class="m-chip ok">долгов нет</span>' : '')) +
           (d.unset ? '<span class="m-chip off">не указан: ' + d.unset + '</span>' : '') +
           (d.lastPayDate ? '<span class="m-chip">последняя ' + esc(d.lastPayDate) + '</span>' : '');
-        return '<div class="m-section m-reg-item" onclick="bonusDesignerDeals_(\'' + esc(String(d.name).replace(/'/g, '')) + '\')">' +
+        return '<div class="m-section m-reg-item" data-designer-id="' + esc(d.id) + '" data-designer="' + esc(d.name) + '" onclick="bonusDesignerDeals_(this.dataset.designerId, this.dataset.designer)">' +
           '<div class="m-reg-top"><span class="m-reg-name">' + esc(d.name || '—') + '</span><span class="m-reg-amount">' + (d.debt > 0 ? esc(fmtMoney(d.debt)) : '') + '</span></div>' +
           (contacts ? '<div class="m-reg-meta">' + contacts + '</div>' : '') +
           '<div class="m-reg-meta">' + esc(stats) + '</div>' +
           (chips ? '<div class="m-reg-bottom">' + chips + '</div>' : '') +
           '</div>';
-      }).join('') : '<div class="state-msg">' + (r.q ? 'Ничего не найдено' : 'Дизайнеров пока нет') + '</div>';
+      }).join('') : '<div class="state-msg">Дизайнеров пока нет</div>';
       return;
     }
 
-    // «По сделкам»: плитки сводки (по ВСЕМ строкам, как на десктопе), нажатие — фильтр
-    kpis.innerHTML =
-      tile_('Долг дизайнерам', fmtMoney(debt), debtN + ' ' + plural_(debtN, 'сделка', 'сделки', 'сделок') + ' к выплате', { accent: true, onclick: "setBonusStatus_('due')", on: r.status === 'due' }) +
-      tile_('Бонус не указан', String(unset), 'проставить на компьютере', { onclick: "setBonusStatus_('unset')", on: r.status === 'unset' }) +
-      (undated ? tile_('⚠ Без даты', String(undated), 'перепроверить', { onclick: "setBonusStatus_('undated')", on: r.status === 'undated' }) : '');
-    // долг по этапам — в порядке воронки
-    const byStage = {};
-    all.forEach(function (b) { if (bonusRowStatus_(b) === 'due') { const x = byStage[b.dealStage] || (byStage[b.dealStage] = { n: 0, sum: 0 }); x.n++; x.sum += b.remainder; } });
-    const order = function (st) { const i = STAGES.indexOf(st); return i === -1 ? 2.5 : i; };
-    stagesEl.innerHTML = Object.keys(byStage).sort(function (a, b) { return order(a) - order(b); }).map(function (st) {
-      return '<button type="button" class="m-dstage' + (r.stage === st ? ' on' : '') + '" onclick="bonusStageToggle_(' + STAGES.indexOf(st) + ')">' +
-        '<span class="ds-name">' + esc(st) + ' · ' + byStage[st].n + '</span><span class="ds-sum">' + esc(fmtMoney(byStage[st].sum)) + '</span></button>';
-    }).join('');
-
-    const list = all.filter(function (b) {
-      return regMatches_(r.q, [b.designer, b.dealName, b.contractNo]) &&
-        (!r.status || bonusRowStatus_(b) === r.status) && (!r.stage || b.dealStage === r.stage);
+    const list = (r.tab === 'due' ? due : all).filter(function (b) {
+      if (!r.designer) return true;
+      if (r.designer.id && Array.isArray(b.designerIds)) return b.designerIds.some(function (id) { return String(id) === r.designer.id; });
+      return String(b.designer || '').split(',').some(function (name) { return name.trim() === r.designer.name; });
     }).sort(function (a, b) {
       return (BONUS_STATUS_ORDER[bonusRowStatus_(a)] - BONUS_STATUS_ORDER[bonusRowStatus_(b)]) || (b.remainder - a.remainder) ||
         String(a.designer || '').localeCompare(String(b.designer || ''), 'ru');
     });
-    body.innerHTML = list.length ? list.map(function (b) {
+    const heading = r.designer ? '<div class="m-reg-hero m-reg-meta">' + esc(r.designer.name) + '</div>' : '';
+    body.innerHTML = heading + (list.length ? list.map(function (b) {
       const st = bonusRowStatus_(b);
       const chip = st === 'due' ? '<span class="m-chip due">к выплате ' + esc(fmtMoney(b.remainder)) + '</span>'
         : st === 'undated' ? '<span class="m-chip due">⚠ без даты ' + esc(fmtMoney(b.undatedPaid)) + '</span>'
@@ -1954,7 +1719,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
         (pay ? '<div class="m-reg-meta">' + esc(pay) + '</div>' : '') +
         '<div class="m-reg-bottom">' + chip + '</div>' +
         '</div>';
-    }).join('') : '<div class="state-msg">' + (r.q || r.status || r.stage ? 'Ничего не найдено' : 'Бонусов нет') + '</div>';
+    }).join('') : '<div class="state-msg">' + (r.tab === 'due' ? 'Нет бонусов к выплате' : 'Бонусов нет') + '</div>');
   }
 
   function groupForStage(stage) {
