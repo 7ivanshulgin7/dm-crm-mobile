@@ -90,7 +90,7 @@
   html:not([data-build="pwa"]) .m-pwa-only { display: none !important; }
   html[data-build="pwa"] :is(#topbar, #marquee-mobile, #tabbar, #boardView > .m-hero) { display: none !important; }
   html[data-build="pwa"] #app { padding-top: env(safe-area-inset-top, 0px); }
-  html[data-build="pwa"] :is(#boardView, #detailView, #callsView, #purchaseView, #bonusView, #debtsView, #zhutView) {
+  html[data-build="pwa"] :is(#boardView, #detailView, #callsView, #mailView, #purchaseView, #bonusView, #debtsView, #zhutView) {
     flex: 1;
     padding-bottom: 8px;
   }
@@ -118,6 +118,14 @@
   .m-board-finance-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
   .m-board-calls { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 10px; color: var(--text); background: var(--card); font: inherit; text-align: left; cursor: pointer; }
   .m-board-calls span { font-size: 12px; color: var(--muted); }
+  .m-board-inbox { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  html:not([data-build="pwa"]) .m-board-inbox { grid-template-columns: 1fr; }
+  .m-board-inbox .m-board-calls { flex-wrap: wrap; justify-content: flex-start; gap: 2px 7px; }
+  .m-mail-row { display: block; width: calc(100% - 24px); color: var(--text); font: inherit; text-align: left; overflow-wrap: anywhere; }
+  .m-mail-row .m-reg-meta { display: block; }
+  .m-mail-body { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
+  .m-mail-files { padding-left: 20px; overflow-wrap: anywhere; }
+  .m-mail-files a { color: var(--link); }
   .m-board-extras { margin: 8px max(12px, env(safe-area-inset-right, 0px)) 0 max(12px, env(safe-area-inset-left, 0px)); }
   .m-board-shortcuts { display: flex; margin-top: 4px; }
   .m-board-shortcuts button { border: 0; background: none; color: var(--link); padding: 0 8px; min-height: 44px; font: inherit; cursor: pointer; }
@@ -652,7 +660,7 @@ undefined  .m-tab {
 <div id="app">
 
   <div id="topbar">
-    <h1 onclick="zhutTap_()">DM_CRM<span class="version-badge">v3.18 · pwa</span><span class="m-hdr-sig" id="hdrSig" hidden></span></h1>
+    <h1 onclick="zhutTap_()">DM_CRM<span class="version-badge">v3.19 · pwa</span><span class="m-hdr-sig" id="hdrSig" hidden></span></h1>
     <div class="m-topbar-right">
       <button type="button" class="m-theme-btn" data-theme-toggle onclick="openThemePicker_()" aria-haspopup="dialog" title="Тема"></button>
     </div>
@@ -678,7 +686,10 @@ undefined  .m-tab {
     </div>
     <div id="boardBody"><div class="state-msg">Загрузка сделок…</div></div>
     <div class="m-board-extras" id="boardExtras" hidden>
-      <button class="m-board-calls" type="button" onclick="switchTab('calls')"><strong>Звонки</strong><span id="boardCallsCount">—</span></button>
+      <div class="m-board-inbox">
+        <button class="m-board-calls" type="button" onclick="switchTab('calls')"><strong>Звонки</strong><span id="boardCallsCount">—</span></button>
+        <button class="m-board-calls m-pwa-only" type="button" onclick="switchTab('mail')"><strong>Почта</strong></button>
+      </div>
       <section class="m-board-finance" aria-labelledby="boardFinanceTitle">
         <h2 id="boardFinanceTitle">Финансы</h2>
         <div class="m-board-finance-pair">
@@ -707,6 +718,14 @@ undefined  .m-tab {
   <div id="callsView" hidden>
     <div class="m-hero m-reg-hero"><div class="m-hero-title">Звонки</div><button class="m-gback" type="button" onclick="goBack_()">К сделкам</button></div>
     <div id="callsBody"></div>
+  </div>
+
+  <div id="mailView" hidden>
+    <div class="m-hero m-reg-hero">
+      <div class="m-hero-title m-pwa-heading"><button type="button" class="m-pwa-back" onclick="goBack_()" aria-label="Назад">‹</button><span id="mailTitle">Почта</span></div>
+      <button class="m-gback" type="button" id="mailLock" onclick="lockMail_(true)" hidden>Закрыть доступ</button>
+    </div>
+    <div id="mailBody"></div>
   </div>
 
   <!-- Экран «Закупка» (mobile-v2.4): все счета по всем сделкам -->
@@ -863,7 +882,7 @@ undefined  .m-tab {
     </button>
   </nav>
   <footer class="m-release-footer m-pwa-only">
-    <span id="releaseSignature"></span><span>DM CRM</span><span class="m-release-version">v3.18</span>
+    <span id="releaseSignature"></span><span>DM CRM</span><span class="m-release-version">v3.19</span>
   </footer>
 </div>
 <script>
@@ -1081,8 +1100,8 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
 
   // ---------- вкладки (mobile-v2.4) ----------
   const EDGE_SWIPE_PX = 24; // ширина зоны у левого края для жеста «назад» (iPhone)
-  const VIEW_IDS = ['boardView', 'purchaseView', 'bonusView', 'debtsView', 'callsView', 'zhutView'];
-  const VIEW_BY_TAB = { board: 'boardView', purchase: 'purchaseView', bonus: 'bonusView', debts: 'debtsView', calls: 'callsView', zhut: 'zhutView' }; // zhut — без кнопки внизу
+  const VIEW_IDS = ['boardView', 'purchaseView', 'bonusView', 'debtsView', 'callsView', 'mailView', 'zhutView'];
+  const VIEW_BY_TAB = { board: 'boardView', purchase: 'purchaseView', bonus: 'bonusView', debts: 'debtsView', calls: 'callsView', mail: 'mailView', zhut: 'zhutView' };
   let currentTab = 'board';
   // fromPopstate — переключение пришло из «назад» (историю не трогаем).
   function switchTab(tab, fromPopstate) {
@@ -1092,6 +1111,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
       if (tab === 'board' && boardGroup) closeGroup_(); else window.scrollTo(0, 0);
       return;
     }
+    if (currentTab === 'mail') clearMailBody_();
     currentTab = tab;
     VIEW_IDS.forEach(function (id) { document.getElementById(id).hidden = id !== VIEW_BY_TAB[tab]; });
     document.querySelectorAll('#tabbar .m-tab').forEach(function (b) { b.classList.toggle('on', b.dataset.tab === tab); });
@@ -1099,6 +1119,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     if (REG[tab]) loadRegistry_(tab, true);
     if (tab === 'calls') renderCalls_();
     if (!fromPopstate) navPush_({});
+    if (tab === 'mail' && !fromPopstate) showMail_();
   }
 
   // ---------- «назад» как в браузере (mobile-v2.19) ----------
@@ -1139,6 +1160,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     if (st.dmDetail && !detailOpen) openDetail(st.dmDetail, true);
     if (st.dmVoice && !voiceShown) openVoice_('', true);
     if (st.dmTheme) openThemePicker_(true);
+    if (tab === 'mail') showMail_(st.dmMail);
   }
   function isNavRoot_() {
     return !detailOpen && !boardGroup && !boardSearchQuery.trim() && currentTab === 'board' && document.getElementById('voiceSheet').hidden && !document.getElementById('themePicker').open;
@@ -1726,7 +1748,8 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
   function isValidExecUrl_(u) {
     return /^https:\/\/script\.google\.com\/.+\/exec$/.test(String(u || '').trim());
   }
-  const POST_ACTIONS = ['unlockGate', 'getZhut', 'speechToText', 'speechSynth', 'voiceIntent', 'voiceLog', 'voiceFix']; // пароль/PIN/звук — не в адрес запроса
+  const MAIL_ACTIONS = ['mobileMailUnlock', 'mobileMailInbox', 'mobileMailMessage', 'mobileMailLock'];
+  const POST_ACTIONS = ['unlockGate', 'getZhut', 'speechToText', 'speechSynth', 'voiceIntent', 'voiceLog', 'voiceFix'].concat(MAIL_ACTIONS);
   function api(action, params) {
     if (IS_APPS_SCRIPT) {
       return new Promise(function (resolve, reject) {
@@ -1743,6 +1766,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     const ctrl = window.AbortController ? new AbortController() : null;
     const timer = ctrl ? setTimeout(function () { ctrl.abort(); }, API_TIMEOUT_MS) : null;
     const opts = ctrl ? { signal: ctrl.signal } : {};
+    if (MAIL_ACTIONS.includes(action)) opts.cache = 'no-store';
     // Пароль — только POST-ом (в адрес запроса не кладём), остальное — GET.
     const req = POST_ACTIONS.indexOf(action) !== -1
       ? fetch(getApiUrl_(), Object.assign({ method: 'POST', body: JSON.stringify(Object.assign({ action: action }, params || {})) }, opts))
@@ -1928,6 +1952,100 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
         '<div class="m-reg-top"><span class="m-reg-name">' + esc(d.name || '—') + '</span></div>' +
         '<div class="m-reg-meta">' + esc([label, d.stage, d.contractNo].filter(Boolean).join(' · ')) + '</div></div>';
     }).join('') : '<div class="state-msg">Нет запланированных звонков</div>';
+  }
+
+  // Почта читается только по временной сессии. Ключ, письма и ответы не сохраняются на диске телефона.
+  let mailToken = '', mailRequest = 0, mailExpiryTimer = null;
+  const MAIL_ERRORS = {
+    MAIL_NOT_CONFIGURED: 'Доступ к почте ещё не настроен.',
+    MAIL_KEY_INVALID: 'Ключ доступа неверный. Проверьте, что он скопирован полностью.',
+    MAIL_NEED_KEY: 'Сессия завершилась. Введите ключ ещё раз.',
+    MAIL_NOT_FOUND: 'Письмо больше не доступно в списке входящих.'
+  };
+  function clearMailBody_() {
+    mailRequest++;
+    document.getElementById('mailBody').replaceChildren();
+  }
+  function mailAccessForm_(error) {
+    document.getElementById('mailTitle').textContent = 'Почта';
+    document.getElementById('mailLock').hidden = true;
+    document.getElementById('mailBody').innerHTML =
+      '<form class="m-pwa-setup" onsubmit="submitMailKey_(event)">' +
+      '<label class="m-pwa-setup-title" for="mailKey">Ключ доступа к почте</label>' +
+      '<input type="password" id="mailKey" autocomplete="off" autocapitalize="none" spellcheck="false" required>' +
+      (error ? '<div class="m-pwa-setup-err" role="alert">' + esc(error) + '</div>' : '') +
+      '<button type="submit" class="m-pwa-btn">Открыть входящие</button></form>';
+  }
+  function lockMail_(revoke, error) {
+    const token = mailToken;
+    mailToken = '';
+    clearTimeout(mailExpiryTimer);
+    clearMailBody_();
+    if (currentTab === 'mail') mailAccessForm_(error);
+    if (revoke && token) api('mobileMailLock', { token: token }).catch(function () {});
+  }
+  async function submitMailKey_(event) {
+    event.preventDefault();
+    const input = document.getElementById('mailKey');
+    const key = input.value.trim();
+    input.value = '';
+    const request = ++mailRequest;
+    const form = event.currentTarget;
+    for (const field of form.elements) field.disabled = true;
+    try {
+      const session = await api('mobileMailUnlock', { key: key });
+      if (currentTab !== 'mail' || request !== mailRequest) {
+        api('mobileMailLock', { token: session.token }).catch(function () {});
+        return;
+      }
+      mailToken = session.token;
+      clearTimeout(mailExpiryTimer);
+      mailExpiryTimer = setTimeout(function () { lockMail_(false, MAIL_ERRORS.MAIL_NEED_KEY); }, session.expiresIn * 1000);
+      showMail_(history.state && history.state.dmMail);
+    } catch (err) {
+      if (currentTab === 'mail' && request === mailRequest) mailAccessForm_(MAIL_ERRORS[err.message] || 'Не удалось открыть почту. Попробуйте ещё раз.');
+    }
+  }
+  function openMailMessage_(id) {
+    navPush_({ dmMail: id });
+    showMail_(id);
+  }
+  async function showMail_(id) {
+    const request = ++mailRequest;
+    if (!mailToken) { mailAccessForm_(); return; }
+    document.getElementById('mailTitle').textContent = id ? 'Письмо' : 'Почта';
+    document.getElementById('mailLock').hidden = false;
+    const body = document.getElementById('mailBody');
+    body.innerHTML = '<div class="state-msg">Загрузка…</div>';
+    try {
+      const data = await api(id ? 'mobileMailMessage' : 'mobileMailInbox', { token: mailToken, id: id });
+      if (currentTab !== 'mail' || request !== mailRequest) return;
+      if (id) renderMailMessage_(body, data); else renderMailInbox_(body, data);
+    } catch (err) {
+      if (currentTab !== 'mail' || request !== mailRequest) return;
+      if (err.message === 'MAIL_NEED_KEY') { lockMail_(false, MAIL_ERRORS.MAIL_NEED_KEY); return; }
+      body.innerHTML = '<div class="state-msg" role="alert">' + esc(MAIL_ERRORS[err.message] || 'Не удалось загрузить почту.') +
+        ' <button type="button" class="m-gback" onclick="showMail_(history.state && history.state.dmMail)">Повторить</button></div>';
+    }
+  }
+  function renderMailInbox_(body, rows) {
+    body.innerHTML = rows.length ? rows.map(function (m) {
+      const details = [m.from, m.date, m.hasAttachments ? 'Вложения' : ''].filter(Boolean).join(' · ');
+      return '<button type="button" class="m-section m-reg-item m-mail-row" data-message="' + esc(m.id) +
+        '" onclick="openMailMessage_(this.dataset.message)"><strong>' + esc(m.subject || 'Без темы') +
+        '</strong><span class="m-reg-meta">' + esc(details) + '</span></button>';
+    }).join('') : '<div class="state-msg">Входящих писем нет</div>';
+  }
+  function renderMailMessage_(body, mail) {
+    const sender = mail.from === mail.fromEmail ? mail.from : [mail.from, mail.fromEmail].filter(Boolean).join(' · ');
+    const files = mail.files.map(function (file) {
+      return '<li>' + (file.url ? '<a href="' + esc(file.url) + '" target="_blank" rel="noopener noreferrer">' + esc(file.name) + '</a>' : esc(file.name)) + '</li>';
+    }).join('');
+    const attachments = files ? '<ul class="m-mail-files">' + files + '</ul>' :
+      (mail.attachmentNames ? '<p class="m-reg-meta">' + esc(mail.attachmentNames) + '</p>' : '');
+    body.innerHTML = '<article class="m-section m-reg-item"><strong>' + esc(mail.subject || 'Без темы') +
+      '</strong><div class="m-reg-meta">' + esc([sender, mail.date].filter(Boolean).join(' · ')) +
+      '</div><p class="m-mail-body">' + esc(mail.text) + '</p>' + attachments + '</article>';
   }
 
   // ---------- доска (mobile-v2.13): группы → этапы кнопками → список ----------
