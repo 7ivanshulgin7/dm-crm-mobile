@@ -90,12 +90,12 @@
   html:not([data-build="pwa"]) .m-pwa-only { display: none !important; }
   html[data-build="pwa"] :is(#topbar, #marquee-mobile, #tabbar, #boardView > .m-hero) { display: none !important; }
   html[data-build="pwa"] #app { padding-top: env(safe-area-inset-top, 0px); }
-  html[data-build="pwa"] :is(#boardView, #detailView, #callsView, #mailView, #purchaseView, #bonusView, #debtsView, #zhutView) {
+  html[data-build="pwa"] :is(#boardView, #detailView, #callsView, #mailView, #toolsView, #purchaseView, #bonusView, #debtsView, #zhutView) {
     flex: 1;
     padding-bottom: 8px;
   }
   .m-release-footer { display: flex; justify-content: center; align-items: center; gap: 6px; padding: 5px 12px max(8px, env(safe-area-inset-bottom, 0px)); color: var(--muted); font-size: 11px; line-height: 1.2; }
-  .m-release-footer .sig { height: 13px !important; }
+  .m-release-footer .m-release-mark { display: block; width: 13px; height: 15px; }
   .m-release-version { font-variant-numeric: tabular-nums; }
   html[data-build="pwa"] .m-pwa-heading { display: flex; align-items: center; gap: 4px; }
   .m-pwa-back { min-width: 36px; min-height: 44px; border: 0; padding: 0; background: transparent; color: var(--link); font: 400 24px/1 system-ui; cursor: pointer; }
@@ -127,13 +127,54 @@
   .m-mail-files { padding-left: 20px; overflow-wrap: anywhere; }
   .m-mail-files a { color: var(--link); }
   .m-board-extras { margin: 8px max(12px, env(safe-area-inset-right, 0px)) 0 max(12px, env(safe-area-inset-left, 0px)); }
-  .m-board-shortcuts { display: flex; margin-top: 4px; }
-  .m-board-shortcuts button { border: 0; background: none; color: var(--link); padding: 0 8px; min-height: 44px; font: inherit; cursor: pointer; }
+  .m-board-shortcuts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin: 5px 0; }
+  .m-board-shortcuts button { display: grid; justify-items: center; align-content: center; gap: 3px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--link); padding: 3px 2px; min-height: 44px; font: 11px/1.2 system-ui; cursor: pointer; }
+  .m-board-shortcuts svg { width: 16px; height: 16px; }
   .m-board-plan { padding: 9px 10px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
   .m-plan-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .m-board-plan .m-seg { margin: 0; }
   .m-board-plan progress { display: block; width: 100%; height: 6px; margin: 5px 0; accent-color: var(--accent); }
   .m-board-plan .m-seg button { min-height: 36px; }
+  .m-plan-chart { height: 72px; margin: 4px 0; }
+  .m-plan-chart svg { width: 100%; height: 100%; display: block; }
+  .m-plan-axis { display: flex; justify-content: space-between; gap: 3px; color: var(--muted); font-size: 10.5px; }
+  .m-plan-chart line, .m-plan-chart polyline { fill: none; vector-effect: non-scaling-stroke; }
+  .m-plan-chart .plan-target { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; opacity: .7; }
+  .m-plan-chart .plan-bar { fill: var(--muted); fill-opacity: .58; }
+  .m-plan-chart .plan-bar.on, .m-plan-chart .plan-point { fill: var(--accent); }
+  .m-plan-chart .plan-area { fill: var(--accent); fill-opacity: .15; }
+  .m-plan-chart .plan-actual { stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+  html[data-build="pwa"]:has(#boardView.m-home:not([hidden])) { overflow: hidden; }
+  html[data-build="pwa"] #app:has(#boardView.m-home:not([hidden])) { height: 100dvh; min-height: 0; }
+  html[data-build="pwa"] #boardView.m-home { display: flex; flex-direction: column; min-height: 0; padding-bottom: 0; }
+  html[data-build="pwa"] .m-home :is(#boardDash, #boardBody) { flex-shrink: 0; }
+  html[data-build="pwa"] .m-home #boardExtras { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  html[data-build="pwa"] .m-home .m-board-plan { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  html[data-build="pwa"] .m-home #boardPlanValues { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+  html[data-build="pwa"] .m-home .m-plan-chart { flex: 1; min-height: 26px; height: auto; }
+  html[data-build="pwa"] .m-home .m-plan-chart svg { min-height: 0; }
+  @media (max-height: 700px) {
+    html[data-build="pwa"] .m-home .m-board-groups { margin-top: 2px; gap: 4px; }
+    html[data-build="pwa"] .m-home .m-group-strip { min-height: 42px; padding-block: 5px; }
+    html[data-build="pwa"] .m-home #boardDash { padding-top: 4px; }
+    html[data-build="pwa"] .m-home #boardExtras { margin-top: 5px; }
+    html[data-build="pwa"] .m-home .m-board-finance { margin-top: 5px; }
+    html[data-build="pwa"] .m-home .m-board-finance button { padding-block: 4px; gap: 2px; }
+    html[data-build="pwa"] .m-home .m-board-plan { padding-block: 5px; }
+    html[data-build="pwa"] .m-home .m-board-plan .m-seg button { min-height: 30px; padding-block: 4px; }
+  }
+  @media (max-height: 620px) {
+    html[data-build="pwa"] .m-home #boardDash { padding-bottom: 2px; }
+    html[data-build="pwa"] .m-home .m-group-strip { min-height: 40px; }
+    html[data-build="pwa"] .m-home .m-board-calls { padding-block: 3px; }
+    html[data-build="pwa"] .m-home .m-board-finance h2 { margin-bottom: 4px; }
+    html[data-build="pwa"] .m-home .m-board-finance button span { font-size: 11px; }
+    html[data-build="pwa"] .m-home .m-board-finance .m-board-bonus { min-height: 38px; margin-top: 4px; }
+    html[data-build="pwa"] .m-home .m-board-shortcuts { margin-block: 4px; }
+    html[data-build="pwa"] .m-home .m-board-plan progress { display: none; }
+    html[data-build="pwa"] .m-home .m-plan-axis { display: none; }
+    html[data-build="pwa"] .m-home .m-board-plan .m-seg button { min-height: 26px; }
+  }
   .m-board-finance button { display: grid; gap: 3px; min-height: 44px; padding: 7px 9px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
   .m-board-finance button span { font-size: 12px; color: var(--muted); }
   .m-board-finance button strong { font-size: 14px; font-variant-numeric: tabular-nums; }
@@ -660,7 +701,7 @@ undefined  .m-tab {
 <div id="app">
 
   <div id="topbar">
-    <h1 onclick="zhutTap_()">DM_CRM<span class="version-badge">v3.19 · pwa</span><span class="m-hdr-sig" id="hdrSig" hidden></span></h1>
+    <h1 onclick="zhutTap_()">DM_CRM<span class="version-badge">v3.20 · pwa</span><span class="m-hdr-sig" id="hdrSig" hidden></span></h1>
     <div class="m-topbar-right">
       <button type="button" class="m-theme-btn" data-theme-toggle onclick="openThemePicker_()" aria-haspopup="dialog" title="Тема"></button>
     </div>
@@ -698,7 +739,12 @@ undefined  .m-tab {
         </div>
         <button type="button" class="m-board-bonus" onclick="switchTab('bonus')"><span>Бонусы</span><strong id="boardBonusCount">—</strong></button>
       </section>
-      <div class="m-board-shortcuts"><button type="button" onclick="openZhut_()">Жуть</button></div>
+      <div class="m-board-shortcuts">
+        <button type="button" class="m-pwa-only" onclick="openMobileTool_('vacations')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Отпуска</button>
+        <button type="button" onclick="openZhut_()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10a7 7 0 0 1 14 0v10l-2.5-2-2.5 2-2-2-2 2-2.5-2Z"/><path d="M10 10h.01M14 10h.01"/></svg>Жуть</button>
+        <button type="button" class="m-pwa-only" onclick="openMobileTool_('requisites')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zm8 0v5h4M9 12h6m-6 4h6"/></svg>Реквизиты</button>
+        <button type="button" class="m-pwa-only" onclick="openMobileTool_('logs')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Логи</button>
+      </div>
       <section class="m-board-plan" aria-labelledby="boardPlanTitle">
         <div class="m-plan-line"><strong id="boardPlanTitle">План</strong>
           <div class="m-seg" id="boardPlanSeg" role="group" aria-label="Период плана">
@@ -708,6 +754,8 @@ undefined  .m-tab {
         </div>
         <div id="boardPlanValues" aria-live="polite">
           <div class="m-plan-line"><strong id="boardPlanAmount">—</strong><span class="summary-bar" id="boardPlanDate"></span></div>
+          <div class="m-plan-chart" id="boardPlanChart" hidden></div>
+          <div class="m-plan-axis" id="boardPlanAxis" aria-hidden="true" hidden></div>
           <progress id="boardPlanProgress" value="0" max="100" aria-label="Выполнение плана" hidden></progress>
           <div class="summary-bar" id="boardPlanStatus">Загрузка плана…</div>
         </div>
@@ -726,6 +774,13 @@ undefined  .m-tab {
       <button class="m-gback" type="button" id="mailLock" onclick="lockMail_(true)" hidden>Закрыть доступ</button>
     </div>
     <div id="mailBody"></div>
+  </div>
+
+  <div id="toolsView" hidden>
+    <div class="m-hero m-reg-hero">
+      <div class="m-hero-title m-pwa-heading"><button type="button" class="m-pwa-back" onclick="goBack_()" aria-label="Назад">‹</button><span id="mobileToolTitle"></span></div>
+    </div>
+    <div id="mobileToolBody"></div>
   </div>
 
   <!-- Экран «Закупка» (mobile-v2.4): все счета по всем сделкам -->
@@ -882,7 +937,7 @@ undefined  .m-tab {
     </button>
   </nav>
   <footer class="m-release-footer m-pwa-only">
-    <span id="releaseSignature"></span><span>DM CRM</span><span class="m-release-version">v3.19</span>
+    <svg class="m-release-mark" viewBox="0 -18 86 101" role="img" aria-label="itivan"><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160"><polyline stroke="none" points="64,-20 150,172 236,-20" fill="none" stroke-width="42"/><polyline points="64,-20 150,172 236,-20" fill="none" stroke="#FF2E93" stroke-width="30"/></svg><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160" style="overflow:visible"><g style="fill:var(--bg);stroke:var(--bg)" stroke-width="20" stroke-linejoin="round"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g><g fill="currentColor"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g></svg></svg><span>DM CRM</span><span class="m-release-version">v3.20</span>
   </footer>
 </div>
 <script>
@@ -1100,8 +1155,8 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
 
   // ---------- вкладки (mobile-v2.4) ----------
   const EDGE_SWIPE_PX = 24; // ширина зоны у левого края для жеста «назад» (iPhone)
-  const VIEW_IDS = ['boardView', 'purchaseView', 'bonusView', 'debtsView', 'callsView', 'mailView', 'zhutView'];
-  const VIEW_BY_TAB = { board: 'boardView', purchase: 'purchaseView', bonus: 'bonusView', debts: 'debtsView', calls: 'callsView', mail: 'mailView', zhut: 'zhutView' };
+  const VIEW_IDS = ['boardView', 'purchaseView', 'bonusView', 'debtsView', 'callsView', 'mailView', 'zhutView', 'toolsView'];
+  const VIEW_BY_TAB = { board: 'boardView', purchase: 'purchaseView', bonus: 'bonusView', debts: 'debtsView', calls: 'callsView', mail: 'mailView', zhut: 'zhutView', tools: 'toolsView' };
   let currentTab = 'board';
   // fromPopstate — переключение пришло из «назад» (историю не трогаем).
   function switchTab(tab, fromPopstate) {
@@ -1112,6 +1167,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
       return;
     }
     if (currentTab === 'mail') clearMailBody_();
+    if (currentTab === 'tools') document.getElementById('mobileToolBody').replaceChildren();
     currentTab = tab;
     VIEW_IDS.forEach(function (id) { document.getElementById(id).hidden = id !== VIEW_BY_TAB[tab]; });
     document.querySelectorAll('#tabbar .m-tab').forEach(function (b) { b.classList.toggle('on', b.dataset.tab === tab); });
@@ -1161,6 +1217,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     if (st.dmVoice && !voiceShown) openVoice_('', true);
     if (st.dmTheme) openThemePicker_(true);
     if (tab === 'mail') showMail_(st.dmMail);
+    if (tab === 'tools' && st.dmTool) openMobileTool_(st.dmTool, true);
   }
   function isNavRoot_() {
     return !detailOpen && !boardGroup && !boardSearchQuery.trim() && currentTab === 'board' && document.getElementById('voiceSheet').hidden && !document.getElementById('themePicker').open;
@@ -1722,6 +1779,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
   }
 
   function showLoadError(err) {
+    document.getElementById('boardView').classList.remove('m-home');
     document.getElementById('boardExtras').hidden = true;
     document.getElementById('boardBody').innerHTML =
       '<div class="state-msg">Не удалось загрузить данные.<br>' + esc(err && err.message ? err.message : err) +
@@ -1749,7 +1807,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     return /^https:\/\/script\.google\.com\/.+\/exec$/.test(String(u || '').trim());
   }
   const MAIL_ACTIONS = ['mobileMailUnlock', 'mobileMailInbox', 'mobileMailMessage', 'mobileMailLock'];
-  const POST_ACTIONS = ['unlockGate', 'getZhut', 'speechToText', 'speechSynth', 'voiceIntent', 'voiceLog', 'voiceFix'].concat(MAIL_ACTIONS);
+  const POST_ACTIONS = ['unlockGate', 'getZhut', 'mobileTool', 'speechToText', 'speechSynth', 'voiceIntent', 'voiceLog', 'voiceFix'].concat(MAIL_ACTIONS);
   function api(action, params) {
     if (IS_APPS_SCRIPT) {
       return new Promise(function (resolve, reject) {
@@ -1766,7 +1824,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     const ctrl = window.AbortController ? new AbortController() : null;
     const timer = ctrl ? setTimeout(function () { ctrl.abort(); }, API_TIMEOUT_MS) : null;
     const opts = ctrl ? { signal: ctrl.signal } : {};
-    if (MAIL_ACTIONS.includes(action)) opts.cache = 'no-store';
+    if (MAIL_ACTIONS.includes(action) || action === 'mobileTool') opts.cache = 'no-store';
     // Пароль — только POST-ом (в адрес запроса не кладём), остальное — GET.
     const req = POST_ACTIONS.indexOf(action) !== -1
       ? fetch(getApiUrl_(), Object.assign({ method: 'POST', body: JSON.stringify(Object.assign({ action: action }, params || {})) }, opts))
@@ -1798,6 +1856,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { console.error(e); }
   })();
   function showPwaSetup_() {
+    document.getElementById('boardView').classList.remove('m-home');
     document.getElementById('boardDash').hidden = true;
     document.getElementById('boardExtras').hidden = true;
     document.getElementById('tabbar').hidden = true;
@@ -1926,6 +1985,48 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     const progress = document.getElementById('boardPlanProgress');
     progress.value = Math.min(pct, 100);
     progress.hidden = false;
+    const chart = document.getElementById('boardPlanChart');
+    const axis = document.getElementById('boardPlanAxis');
+    const values = year ? boardPlan.monthly : boardPlan.daily;
+    chart.hidden = !Array.isArray(values) || !values.length;
+    axis.hidden = chart.hidden;
+    if (!chart.hidden) {
+      chart.innerHTML = boardPlanGraph_(values, boardPlan.monthTarget, year ? boardPlan.monthIndex : boardPlan.dayIndex, year);
+      const labels = year ? ['янв', 'апр', 'июл', 'окт', 'дек'] : [1, 8, 15, 22, values.length];
+      axis.innerHTML = labels.map(function (label) { return '<span>' + label + '</span>'; }).join('');
+    }
+  }
+  function boardPlanGraph_(values, monthTarget, currentIndex, year) {
+    const width = 300, floor = 63, top = 3;
+    const x = function (i) { return (4 + i * (width - 8) / values.length).toFixed(2); };
+    const end = Math.min(values.length - 1, Math.max(0, currentIndex));
+    const target = monthTarget * (year ? 12 : 1);
+    let sum = 0;
+    const cumulative = values.map(function (value) { sum += Number(value) || 0; return sum; });
+    const max = Math.max(1, target, ...cumulative.slice(0, end + 1));
+    const y = function (value, scale) { return (floor - (floor - top) * Math.max(0, value) / scale).toFixed(2); };
+    const guide = function (y1, y2) { return '<line class="plan-target" x1="' + x(0) + '" y1="' + y1 + '" x2="' + x(values.length) + '" y2="' + y2 + '"/>'; };
+    let points = x(0) + ',' + floor;
+    let content = '';
+    if (year) {
+      const scale = Math.max(1, monthTarget * 1.15, ...values);
+      const slot = (width - 8) / values.length;
+      values.slice(0, end + 1).forEach(function (value, i) {
+        if (value <= 0) return;
+        const height = floor - Number(y(value, scale));
+        content += '<rect class="plan-bar' + (value >= monthTarget ? ' on' : '') + '" x="' + (4 + slot * (i + .2)).toFixed(2) +
+          '" y="' + y(value, scale) + '" width="' + (slot * .6).toFixed(2) + '" height="' + height.toFixed(2) + '" rx="1"/>';
+      });
+      content += guide(y(monthTarget, scale), y(monthTarget, scale));
+    }
+    for (let i = 0; i <= end; i++) {
+      if (!year) points += ' ' + x(i + 1) + ',' + y(i ? cumulative[i - 1] : 0, max);
+      points += ' ' + x(i + 1) + ',' + y(cumulative[i], max);
+    }
+    if (!year) content += '<polygon class="plan-area" points="' + points + ' ' + x(end + 1) + ',' + floor + '"/>';
+    const label = year ? 'Продажи по месяцам и с начала года. Пунктиром показан план.' : 'Продажи по дням нарастающим итогом. Пунктиром показан план.';
+    return '<svg viewBox="0 0 ' + width + ' 66" preserveAspectRatio="none" role="img" aria-label="' + label + '">' +
+      content + guide(floor, y(target, max)) + '<polyline class="plan-actual" points="' + points + '"/></svg>';
   }
   function loadBoardPlan_() {
     if (boardPlanRefreshing || !(IS_APPS_SCRIPT || getApiUrl_())) return;
@@ -2048,6 +2149,61 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
       '</div><p class="m-mail-body">' + esc(mail.text) + '</p>' + attachments + '</article>';
   }
 
+  const MOBILE_TOOLS = { vacations: 'Отпуска', requisites: 'Реквизиты', logs: 'Логи' };
+  function openMobileTool_(tool, fromPopstate) {
+    if (!Object.hasOwn(MOBILE_TOOLS, tool)) return;
+    if (currentTab !== 'tools') switchTab('tools', true);
+    if (!fromPopstate) navPush_({ dmTool: tool });
+    document.getElementById('mobileToolTitle').textContent = MOBILE_TOOLS[tool];
+    document.getElementById('mobileToolBody').innerHTML =
+      '<form class="m-pwa-setup" data-tool="' + tool + '" onsubmit="loadMobileTool_(event)">' +
+      '<label class="m-pwa-setup-title" for="mobileToolPin">PIN от «Жути»</label>' +
+      '<input type="password" id="mobileToolPin" inputmode="numeric" autocomplete="off" required>' +
+      '<div class="m-pwa-setup-err" role="alert"></div><button class="m-pwa-btn" type="submit">Открыть</button></form>';
+  }
+  async function loadMobileTool_(event) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const input = document.getElementById('mobileToolPin');
+    const pin = input.value;
+    input.value = '';
+    for (const control of form.elements) control.disabled = true;
+    try {
+      const result = await api('mobileTool', { pin: pin, tool: form.dataset.tool });
+      if (form.isConnected) renderMobileTool_(form.dataset.tool, result);
+    } catch (err) {
+      if (!form.isConnected) return;
+      form.querySelector('[role="alert"]').textContent = err.message || 'Не удалось открыть раздел';
+      for (const control of form.elements) control.disabled = false;
+    }
+  }
+  function renderMobileTool_(tool, data) {
+    const body = document.getElementById('mobileToolBody');
+    if (tool === 'requisites') {
+      body.innerHTML = data ? '<section class="m-section m-reg-item"><p class="m-mail-body" id="mobileRequisites">' + esc(data) +
+        '</p><button class="m-gback" type="button" onclick="copyMobileRequisites_(this)">Скопировать</button></section>' :
+        '<div class="state-msg">Реквизиты для мобильной версии ещё не настроены</div>';
+      return;
+    }
+    body.innerHTML = data.length ? data.map(function (row) {
+      const iso = function (date) { return date.split('-').reverse().join('.'); };
+      const name = tool === 'vacations' ? row.name : row.action;
+      const meta = tool === 'vacations' ? iso(row.from) + ' — ' + iso(row.to) : [row.date, row.section].filter(Boolean).join(' · ');
+      return '<article class="m-section m-reg-item"><strong>' + esc(name) + '</strong><div class="m-reg-meta">' +
+        esc(meta) + '</div>' + (row.detail ? '<p class="m-mail-body">' + esc(row.detail) + '</p>' : '') + '</article>';
+    }).join('') : '<div class="state-msg">' + (tool === 'vacations' ? 'Текущих и предстоящих отпусков нет' : 'Записей в журнале нет') + '</div>';
+  }
+  async function copyMobileRequisites_(button) {
+    const text = document.getElementById('mobileRequisites');
+    try {
+      await navigator.clipboard.writeText(text.textContent);
+      button.textContent = 'Скопировано';
+    } catch (e) {
+      const selection = window.getSelection();
+      selection.selectAllChildren(text);
+    }
+  }
+
   // ---------- доска (mobile-v2.13): группы → этапы кнопками → список ----------
   // Главный экран — карточки групп (Продажи/Разработка/Производство) со
   // сводкой по этапам. Нажали на группу — сверху кнопки её этапов, под ними
@@ -2131,6 +2287,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     const body = document.getElementById('boardBody');
     const q = boardSearchQuery.trim().toLowerCase();
     const g = boardGroup && groupByName_(boardGroup);
+    document.getElementById('boardView').classList.toggle('m-home', !q && !g);
     document.getElementById('boardExtras').hidden = !!(q || g);
     if ((!q && !g) || currentTab === 'calls') renderCalls_();
 
@@ -3267,7 +3424,6 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     closeThemePicker_();
   });
   initMarquee();
-  if (!IS_APPS_SCRIPT) document.getElementById('releaseSignature').innerHTML = SIG;
   loadBoard();
   if (IS_APPS_SCRIPT) {
     setTimeout(function () { const splash = document.getElementById('splash'); if (splash) splash.remove(); }, 1200);
