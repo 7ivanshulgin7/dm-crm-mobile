@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-build="pwa">
 <head>
 <meta charset="UTF-8">
 <title>DM_CRM Mobile</title>
@@ -87,6 +87,15 @@
 
   #boardView, #detailView, #purchaseView, #bonusView, #callsView { flex: 1; padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
   [hidden] { display: none !important; }
+  html:not([data-build="pwa"]) .m-pwa-only { display: none !important; }
+  html[data-build="pwa"] :is(#topbar, #marquee-mobile, #tabbar, #boardView > .m-hero) { display: none !important; }
+  html[data-build="pwa"] #app { padding-top: env(safe-area-inset-top, 0px); }
+  html[data-build="pwa"] :is(#boardView, #detailView, #callsView, #purchaseView, #bonusView, #debtsView, #zhutView) {
+    padding-bottom: max(12px, env(safe-area-inset-bottom, 0px));
+  }
+  html[data-build="pwa"] .m-pwa-heading { display: flex; align-items: center; gap: 4px; }
+  .m-pwa-back { min-width: 36px; min-height: 44px; border: 0; padding: 0; background: transparent; color: var(--link); font: 400 24px/1 system-ui; cursor: pointer; }
+  @media (max-width: 360px) { html[data-build="pwa"] .m-reg-hero-total { font-size: 11px; } }
 
   .state-msg { padding: 30px 16px; text-align: center; color: var(--muted); font-size: 13px; }
 
@@ -240,6 +249,14 @@
   .m-dash-search svg { flex-shrink: 0; color: var(--muted); }
   .m-dash-search input { border: none; outline: none; font-size: 12.5px; color: var(--text); background: transparent; flex: 1; min-width: 0; font-family: inherit; }
   .m-dash-search input::placeholder { color: var(--muted); }
+  html[data-build="pwa"] #boardDash { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px; padding-top: 8px; }
+  html[data-build="pwa"] #boardDash .m-dash-search { min-height: 46px; padding: 2px 3px 2px 10px; gap: 7px; }
+  html[data-build="pwa"] #boardDash .m-dash-search input { font-size: 16px; min-height: 40px; }
+  html[data-theme="desert"] #boardDash .m-dash-search { background: var(--card); border-color: var(--border); box-shadow: none; }
+  .m-search-voice { display: flex; align-items: center; justify-content: center; flex-shrink: 0; gap: 5px; min-height: 40px; border: 1px solid var(--border); border-radius: 8px; padding: 0 8px; background: var(--badge-bg); color: var(--accent); font: 700 12px system-ui; cursor: pointer; }
+  .m-dash-search .m-search-voice svg { color: currentColor; }
+  .m-search-voice.listening { background: var(--accent); color: var(--bg); }
+  .m-search-voice:focus-visible, .m-pwa-back:focus-visible, #boardSearch:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
   .m-chk.on { border-color: var(--accent-light); background: var(--badge-bg); color: var(--accent); font-weight: 600; }
   .m-chk.progress { border-color: #ffb74d; background: rgba(255, 183, 77, .18); color: #b06a00; font-weight: 600; }
 
@@ -295,6 +312,7 @@
   .m-pwa-btn.secondary { background: transparent; color: var(--accent); border-color: var(--border); }
   html[data-theme="graphite"] .m-pwa-btn:not(.secondary) { color: #121215; }
   body.m-busy .summary-bar::after { content: ' · обновляется…'; color: var(--accent); font-weight: 600; }
+  html[data-build="pwa"] body.m-offline #boardDash::after { content: "Нет связи"; grid-column: 1 / -1; padding-inline: 2px; color: var(--muted); font-size: 12px; }
   body.m-offline .summary-bar::after { content: ' · нет связи'; color: #c0392b; font-weight: 600; }
   /* бегущая полоска под шапкой, пока идёт запрос (mobile-v2.3) */
   body.m-busy #topbar::after {
@@ -654,7 +672,6 @@
   html[data-theme="desert"] #boardPurchaseAmount, html[data-theme="desert"] #boardBonusCount { color: #a53b2c; }
   html[data-theme="desert"] #boardView > .m-hero { padding-top: 8px; }
   html[data-theme="desert"] #boardView > .m-hero .m-hero-title { font-size: 24px; }
-  html[data-theme="desert"] .m-voice-logo { margin-top: 8px; width: calc(100% - 24px); min-width: 0; }
   html[data-theme="desert"] ::selection { background: rgba(79, 122, 69, .22); }
 
   /* --- Графит (выпуклый, как десктоп v4.0.1: световой градиент сверху
@@ -732,24 +749,6 @@
   #splash .shine :is(polyline,line):not([style*="--bg"]):not(.vo){stroke:#fff!important}#splash .shine path{fill:#fff}#splash .shine .vo{display:none}
   @keyframes spl-shine{to{-webkit-mask-position:0 0;mask-position:0 0}}
   @keyframes spl-out{to{opacity:0;visibility:hidden}}
-  /* mobile-v2.37: кнопка помощника под доской — «кибер-ассистент» (всегда тёмная, неон, моно-шрифт); пока слушает — эквалайзер и свечение сильнее */
-  .m-voice-logo { position: relative; display: flex; flex-direction: column; align-items: center; gap: 5px; width: fit-content; margin: 24px auto 10px; padding: 12px 18px 13px; min-width: 250px; background: linear-gradient(135deg, #0b0d18, #161028); border: 1px solid rgba(255, 46, 147, .55); border-radius: 12px; color: #e8f6ff; font: 600 13px/1.2 ui-monospace, "SF Mono", Menlo, Consolas, monospace; text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent; box-shadow: 0 0 0 1px rgba(0, 229, 255, .18) inset, 0 0 18px rgba(255, 46, 147, .25), 0 0 32px rgba(0, 229, 255, .12); overflow: hidden; }
-  .m-voice-logo::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .035) 0 1px, transparent 1px 3px); pointer-events: none; }
-  .m-voice-logo[hidden] { display: none; }
-  .m-voice-logo .vl-tag { font-size: 10px; letter-spacing: .08em; color: #00e5ff; opacity: .8; }
-  .m-voice-logo .vl-row { display: flex; align-items: center; gap: 10px; }
-  .m-voice-logo .vl-title { font-size: 16px; letter-spacing: .06em; color: #fff; text-shadow: 0 0 6px rgba(255, 46, 147, .9), 0 0 14px rgba(255, 46, 147, .5); }
-  .m-voice-logo .vl-cur { color: #00e5ff; animation: vl-blink 1s steps(1) infinite; }
-  .m-voice-logo .vl-sub { font-size: 11px; color: #8fa3c7; }
-  .m-voice-logo .vl-eq { display: flex; align-items: center; gap: 2px; height: 18px; }
-  .m-voice-logo .vl-eq i { width: 3px; height: 30%; border-radius: 2px; background: linear-gradient(#00e5ff, #FF2E93); animation: vl-eq 1.4s ease-in-out infinite; }
-  .m-voice-logo .vl-eq i:nth-child(2) { animation-delay: -.3s; } .m-voice-logo .vl-eq i:nth-child(3) { animation-delay: -.6s; } .m-voice-logo .vl-eq i:nth-child(4) { animation-delay: -.9s; } .m-voice-logo .vl-eq i:nth-child(5) { animation-delay: -1.2s; }
-  .m-voice-logo:active { transform: scale(.97); }
-  .m-voice-logo.listening { border-color: #00e5ff; box-shadow: 0 0 0 1px rgba(0, 229, 255, .5) inset, 0 0 24px rgba(0, 229, 255, .45), 0 0 40px rgba(255, 46, 147, .3); }
-  .m-voice-logo.listening .vl-eq i { animation-duration: .45s; }
-  @keyframes vl-blink { 50% { opacity: 0; } }
-  @keyframes vl-eq { 0%, 100% { height: 25%; } 50% { height: 100%; } }
-  @media (prefers-reduced-motion: reduce) { .m-voice-logo .vl-eq i, .m-voice-logo .vl-cur { animation: none; } }
   /* mobile-v2.28: голосовой помощник — панель снизу */
   #voiceSheet { position: fixed; inset: 0; z-index: 60; }
   #voiceSheet .vs-backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, .35); }
@@ -792,13 +791,12 @@
 <script>(function () { var t = null; try { t = localStorage.getItem('dmcrm_m_theme3'); } catch (e) { console.error(e); } if (['glass', 'graphite', 'desert'].indexOf(t) === -1) { t = 'desert'; } document.documentElement.setAttribute('data-theme', t); })();</script>
 </head>
 <body>
-<div id="splash" aria-hidden="true"><div class="spl-in"><svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" style="height:52px;width:auto;display:block;overflow:visible"><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160"><polyline class="vo" points="64,-20 150,172 236,-20" fill="none" stroke-width="42"/><polyline points="64,-20 150,172 236,-20" fill="none" stroke="#FF2E93" stroke-width="30"/><line x1="52" y1="15" x2="248" y2="15" stroke-width="50" style="stroke:var(--bg)"/><line x1="150" y1="0" x2="150" y2="170" stroke-width="50" style="stroke:var(--bg)"/><line x1="62" y1="15" x2="238" y2="15" stroke-width="30" style="stroke:currentColor"/><line x1="150" y1="0" x2="150" y2="160" stroke-width="30" style="stroke:currentColor"/></svg><path fill="currentColor" d="M102.6 55.6V50.5H109.8V39.9H103.6V34.7H115.2V50.5H121.2V55.6ZM112.1 31.4Q110.6 31.4 109.6 30.6Q108.7 29.8 108.7 28.5Q108.7 27.1 109.6 26.3Q110.6 25.5 112.1 25.5Q113.7 25.5 114.6 26.3Q115.5 27.1 115.5 28.5Q115.5 29.8 114.6 30.6Q113.7 31.4 112.1 31.4Z M134.9 55.6Q131.7 55.6 129.9 53.8Q128.1 52.0 128.1 48.8V39.9H122.6V34.7H128.1V28.8H133.8V34.7H141.6V39.9H133.8V48.8Q133.8 50.5 135.5 50.5H141.2V55.6Z M145.2 55.6V50.5H152.4V39.9H146.1V34.7H157.7V50.5H163.8V55.6ZM154.7 31.4Q153.1 31.4 152.2 30.6Q151.2 29.8 151.2 28.5Q151.2 27.1 152.2 26.3Q153.1 25.5 154.7 25.5Q156.2 25.5 157.2 26.3Q158.1 27.1 158.1 28.5Q158.1 29.8 157.2 30.6Q156.2 31.4 154.7 31.4Z M171.7 55.6 164.8 34.7H170.7L174.2 46.5Q174.5 47.5 174.8 48.8Q175.1 50.0 175.3 50.8Q175.5 50.0 175.7 48.8Q176.0 47.5 176.3 46.5L179.8 34.7H185.6L178.8 55.6Z M193.8 56.0Q190.6 56.0 188.8 54.3Q186.9 52.6 186.9 49.7Q186.9 46.5 189.1 44.8Q191.3 43.1 195.4 43.1H199.7V41.6Q199.7 40.4 198.9 39.6Q198.0 38.9 196.6 38.9Q195.3 38.9 194.4 39.5Q193.5 40.1 193.3 41.2H187.8Q188.1 38.0 190.6 36.2Q193.0 34.3 196.8 34.3Q200.8 34.3 203.1 36.3Q205.4 38.3 205.4 41.6V55.6H199.9V52.2H199.8Q199.5 53.7 198.3 54.6Q196.6 56.0 193.8 56.0ZM195.9 51.8Q197.6 51.8 198.7 50.9Q199.7 50.0 199.7 48.6V46.4H195.5Q194.2 46.4 193.4 47.1Q192.6 47.8 192.6 49.1Q192.6 50.3 193.5 51.1Q194.4 51.8 195.9 51.8Z M208.9 55.6V34.7H214.4V38.7H214.5Q214.8 37.0 215.9 35.9Q217.4 34.3 220.0 34.3Q223.0 34.3 224.9 36.5Q226.7 38.6 226.7 42.1V55.6H221.0V42.7Q221.0 41.1 220.2 40.2Q219.3 39.3 217.8 39.3Q216.2 39.3 215.4 40.2Q214.6 41.1 214.6 42.7V55.6Z"/></svg><svg class="sig shine" viewBox="0 2 229 80" role="img" aria-label="itivan" style="height:52px;width:auto;display:block;overflow:visible"><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160"><polyline class="vo" points="64,-20 150,172 236,-20" fill="none" stroke-width="42"/><polyline points="64,-20 150,172 236,-20" fill="none" stroke="#FF2E93" stroke-width="30"/><line x1="52" y1="15" x2="248" y2="15" stroke-width="50" style="stroke:var(--bg)"/><line x1="150" y1="0" x2="150" y2="170" stroke-width="50" style="stroke:var(--bg)"/><line x1="62" y1="15" x2="238" y2="15" stroke-width="30" style="stroke:currentColor"/><line x1="150" y1="0" x2="150" y2="160" stroke-width="30" style="stroke:currentColor"/></svg><path fill="currentColor" d="M102.6 55.6V50.5H109.8V39.9H103.6V34.7H115.2V50.5H121.2V55.6ZM112.1 31.4Q110.6 31.4 109.6 30.6Q108.7 29.8 108.7 28.5Q108.7 27.1 109.6 26.3Q110.6 25.5 112.1 25.5Q113.7 25.5 114.6 26.3Q115.5 27.1 115.5 28.5Q115.5 29.8 114.6 30.6Q113.7 31.4 112.1 31.4Z M134.9 55.6Q131.7 55.6 129.9 53.8Q128.1 52.0 128.1 48.8V39.9H122.6V34.7H128.1V28.8H133.8V34.7H141.6V39.9H133.8V48.8Q133.8 50.5 135.5 50.5H141.2V55.6Z M145.2 55.6V50.5H152.4V39.9H146.1V34.7H157.7V50.5H163.8V55.6ZM154.7 31.4Q153.1 31.4 152.2 30.6Q151.2 29.8 151.2 28.5Q151.2 27.1 152.2 26.3Q153.1 25.5 154.7 25.5Q156.2 25.5 157.2 26.3Q158.1 27.1 158.1 28.5Q158.1 29.8 157.2 30.6Q156.2 31.4 154.7 31.4Z M171.7 55.6 164.8 34.7H170.7L174.2 46.5Q174.5 47.5 174.8 48.8Q175.1 50.0 175.3 50.8Q175.5 50.0 175.7 48.8Q176.0 47.5 176.3 46.5L179.8 34.7H185.6L178.8 55.6Z M193.8 56.0Q190.6 56.0 188.8 54.3Q186.9 52.6 186.9 49.7Q186.9 46.5 189.1 44.8Q191.3 43.1 195.4 43.1H199.7V41.6Q199.7 40.4 198.9 39.6Q198.0 38.9 196.6 38.9Q195.3 38.9 194.4 39.5Q193.5 40.1 193.3 41.2H187.8Q188.1 38.0 190.6 36.2Q193.0 34.3 196.8 34.3Q200.8 34.3 203.1 36.3Q205.4 38.3 205.4 41.6V55.6H199.9V52.2H199.8Q199.5 53.7 198.3 54.6Q196.6 56.0 193.8 56.0ZM195.9 51.8Q197.6 51.8 198.7 50.9Q199.7 50.0 199.7 48.6V46.4H195.5Q194.2 46.4 193.4 47.1Q192.6 47.8 192.6 49.1Q192.6 50.3 193.5 51.1Q194.4 51.8 195.9 51.8Z M208.9 55.6V34.7H214.4V38.7H214.5Q214.8 37.0 215.9 35.9Q217.4 34.3 220.0 34.3Q223.0 34.3 224.9 36.5Q226.7 38.6 226.7 42.1V55.6H221.0V42.7Q221.0 41.1 220.2 40.2Q219.3 39.3 217.8 39.3Q216.2 39.3 215.4 40.2Q214.6 41.1 214.6 42.7V55.6Z"/></svg></div></div>
 <div id="app">
 
   <div id="topbar">
-    <h1 onclick="zhutTap_()">DM_CRM<span class="version-badge">v3.15 · pwa</span><span class="m-hdr-sig" id="hdrSig" hidden></span></h1>
+    <h1 onclick="zhutTap_()">DM_CRM<span class="version-badge">v3.16 · pwa</span><span class="m-hdr-sig" id="hdrSig" hidden></span></h1>
     <div class="m-topbar-right">
-      <button type="button" class="m-theme-btn" id="themeToggle" onclick="toggleTheme()" title="Тема"></button>
+      <button type="button" class="m-theme-btn" data-theme-toggle onclick="toggleTheme()" title="Тема"></button>
     </div>
   </div>
   <div id="marquee-mobile"></div>
@@ -812,8 +810,13 @@
     <div class="m-dash" id="boardDash">
       <div class="m-dash-search">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.2" y2="16.2"></line></svg>
-        <input type="text" id="boardSearch" placeholder="Найти сделку — название, договор…" oninput="onBoardSearch(this.value)">
+        <input type="text" id="boardSearch" aria-label="Поиск по сделкам" placeholder="Найти сделку…" oninput="onBoardSearch(this.value)">
+        <button type="button" class="m-search-voice m-pwa-only" id="voiceLogo" onclick="openVoice_(document.getElementById('boardSearch').value)" aria-label="Спросить Джованни">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3"/></svg>
+          Джованни
+        </button>
       </div>
+      <button type="button" class="m-theme-btn m-pwa-only" data-theme-toggle onclick="toggleTheme()" aria-label="Сменить тему" title="Тема"></button>
     </div>
     <div id="boardBody"><div class="state-msg">Загрузка сделок…</div></div>
     <div class="m-board-extras" id="boardExtras" hidden>
@@ -841,18 +844,17 @@
         </div>
       </section>
     </div>
-    <button type="button" class="m-voice-logo" id="voiceLogo" onclick="openVoice_()" hidden><span class="vl-tag">// голосовой ассистент</span><span class="vl-row"><span class="vl-eq"><i></i><i></i><i></i><i></i><i></i></span><span class="vl-title">ДЖОВАННИ<span class="vl-cur">_</span></span></span><span class="vl-sub">&gt; что нам делать? куда бежать?</span></button>
   </div>
 
   <div id="callsView" hidden>
-    <div class="m-hero m-reg-hero"><div class="m-hero-title">Звонки</div><button class="m-gback" type="button" onclick="switchTab('board')">К сделкам</button></div>
+    <div class="m-hero m-reg-hero"><div class="m-hero-title">Звонки</div><button class="m-gback" type="button" onclick="goBack_()">К сделкам</button></div>
     <div id="callsBody"></div>
   </div>
 
   <!-- Экран «Закупка» (mobile-v2.4): все счета по всем сделкам -->
   <div id="purchaseView" hidden>
     <div class="m-hero m-reg-hero">
-      <div class="m-hero-title">Закупка</div>
+      <div class="m-hero-title m-pwa-heading"><button type="button" class="m-pwa-only m-pwa-back" onclick="goBack_()" aria-label="Назад">‹</button>Закупка</div>
       <span class="m-reg-hero-total">Долг поставщикам <b id="purchaseTotal">—</b></span>
     </div>
     <div class="m-seg m-reg-seg" id="purchaseSeg">
@@ -865,7 +867,7 @@
   <!-- Экран «Бонусы» (mobile-v2.4): бонусы дизайнерам по сделкам -->
   <div id="bonusView" hidden>
     <div class="m-hero m-reg-hero">
-      <div class="m-hero-title">Бонусы</div>
+      <div class="m-hero-title m-pwa-heading"><button type="button" class="m-pwa-only m-pwa-back" onclick="goBack_()" aria-label="Назад">‹</button>Бонусы</div>
       <span class="m-reg-hero-total" id="bonusSub">Долг дизайнерам <b>—</b></span>
     </div>
     <div class="m-pwa-setup" id="bonusLock" hidden></div>
@@ -883,7 +885,7 @@
        как окно десктопа v4.42; закрыт тем же паролем, что «Бонусы» -->
   <div id="debtsView" hidden>
     <div class="m-hero m-reg-hero">
-      <div class="m-hero-title">Остатки</div>
+      <div class="m-hero-title m-pwa-heading"><button type="button" class="m-pwa-only m-pwa-back" onclick="goBack_()" aria-label="Назад">‹</button>Остатки</div>
     </div>
     <div class="m-pwa-setup" id="debtsLock" hidden></div>
     <div id="debtsContent">
@@ -936,7 +938,7 @@
        заголовку DM_CRM, PIN как на десктопе. Только просмотр. -->
   <div id="zhutView" hidden>
     <div class="m-hero m-zh-hero">
-      <div><div class="m-hero-title">Жуть</div><div class="m-hero-sub summary-bar" id="zhutSub"></div></div>
+      <div><div class="m-hero-title m-pwa-heading"><button type="button" class="m-pwa-only m-pwa-back" onclick="goBack_()" aria-label="Назад">‹</button>Жуть</div><div class="m-hero-sub summary-bar" id="zhutSub"></div></div>
       <button type="button" class="m-zh-lockbtn" id="zhutLockBtn" onclick="zhutLock_()" hidden>🔒 Закрыть</button>
     </div>
     <div class="m-pwa-setup" id="zhutLock" hidden></div>
@@ -1155,10 +1157,10 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
   function updateThemeBtn_() {
     const bar = document.querySelector('meta[name="theme-color"]');
     if (bar) bar.setAttribute('content', THEME_BAR_COLOR[CURRENT_THEME] || '#eef0f8');
-    const btn = document.getElementById('themeToggle');
-    if (!btn) return;
-    btn.textContent = THEME_ICON[nextTheme_(CURRENT_THEME)];
-    btn.title = 'Тема: ' + THEME_NAME[CURRENT_THEME] + ' → ' + THEME_NAME[nextTheme_(CURRENT_THEME)];
+    document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+      btn.textContent = THEME_ICON[nextTheme_(CURRENT_THEME)];
+      btn.title = 'Тема: ' + THEME_NAME[CURRENT_THEME] + ' → ' + THEME_NAME[nextTheme_(CURRENT_THEME)];
+    });
   }
   function toggleTheme() {
     CURRENT_THEME = nextTheme_(CURRENT_THEME);
@@ -1214,7 +1216,11 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
   // установленное приложение) возвращают на предыдущий экран. В Apps Script
   // историю не трогаем — страница там в iframe песочницы.
   function navSnapshot_(extra) {
-    return Object.assign({ dmNav: 1, tab: currentTab, group: boardGroup }, extra || {});
+    return Object.assign({ dmNav: 1, tab: currentTab, group: boardGroup, query: boardSearchQuery }, extra || {});
+  }
+  function goBack_() {
+    if (!IS_APPS_SCRIPT && history.state && history.state.dmNav && !isNavRoot_()) { history.back(); return; }
+    switchTab('board', true);
   }
   function navPush_(extra) {
     if (IS_APPS_SCRIPT) return;
@@ -1222,18 +1228,28 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
   }
   function onNavPop_(e) {
     const st = (e && e.state && e.state.dmNav) ? e.state : { tab: 'board', group: null };
-    if (detailOpen) closeDetail(true);
+    const voiceShown = !document.getElementById('voiceSheet').hidden;
+    if (voiceShown && !st.dmVoice) closeVoice_(true);
+    if (detailOpen && currentDetailId !== st.dmDetail) closeDetail(true);
     const tab = st.tab || 'board';
-    if (tab !== currentTab) switchTab(tab, true);
-    const g = st.group || null;
-    if (tab === 'board' && g !== boardGroup) {
+    if (tab !== currentTab) {
+      if (tab === 'zhut') openZhut_(true); else switchTab(tab, true);
+    }
+    const g = st.group || null, query = st.query || '';
+    if (tab === 'board' && (g !== boardGroup || query !== boardSearchQuery)) {
       boardGroup = g;
+      boardSearchQuery = query;
+      document.getElementById('boardSearch').value = query;
       renderBoard();
-      if (g) centerStageChip_();
+      if (g && !query) centerStageChip_();
       window.scrollTo(0, 0);
     }
+    if (st.dmDetail && !detailOpen) openDetail(st.dmDetail, true);
+    if (st.dmVoice && !voiceShown) openVoice_('', true);
   }
-  function isNavRoot_() { return !detailOpen && !boardGroup && currentTab === 'board'; }
+  function isNavRoot_() {
+    return !detailOpen && !boardGroup && !boardSearchQuery.trim() && currentTab === 'board' && document.getElementById('voiceSheet').hidden;
+  }
 
   // ---------- реестры «Закупка» и «Бонусы» (mobile-v2.4) ----------
   // Как доска: сразу из сохранённого на телефоне, свежие — с сервера.
@@ -1553,8 +1569,8 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     ZHUT_TAPS = [];
     openZhut_();
   }
-  function openZhut_() {
-    switchTab('zhut');
+  function openZhut_(fromPopstate) {
+    switchTab('zhut', fromPopstate);
     if (ZHUT) { showZhutContent_(); return; }
     showZhutLock_('');
   }
@@ -2224,8 +2240,15 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
   })();
 
   function onBoardSearch(value) {
+    const wasSearching = !!boardSearchQuery.trim();
     boardSearchQuery = value || '';
     renderBoard();
+    if (IS_APPS_SCRIPT) return;
+    const searching = !!boardSearchQuery.trim();
+    if (!wasSearching && searching) { navPush_({ dmSearch: true }); return; }
+    if (!(history.state && history.state.dmSearch)) return;
+    if (!searching) { history.back(); return; }
+    try { history.replaceState(navSnapshot_({ dmSearch: true }), ''); } catch (e) { console.error(e); }
   }
 
   // ---------- разделы карточки сделки (mobile-v2.16) ----------
@@ -2270,7 +2293,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     }, { passive: true });
   })();
 
-  function openDetail(dealId) {
+  function openDetail(dealId, fromPopstate) {
     detailOpen = true;
     VIEW_IDS.forEach(function (id) { document.getElementById(id).hidden = true; });
     document.getElementById('detailView').hidden = false;
@@ -2294,7 +2317,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
 
     // PWA: кнопка «назад» телефона закрывает карточку, а не всё приложение.
     // В Apps Script history не трогаем — страница сидит в iframe песочницы.
-    navPush_({ dmDetail: String(dealId) });
+    if (!fromPopstate) navPush_({ dmDetail: String(dealId) });
 
     setBusy_(true);
     api('getDealDetail', { id: dealId }).then(function (data) {
@@ -2391,20 +2414,27 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     } catch (e) { console.error('voiceSay_:', e); }
   }
   function voiceStatus_(t) { document.getElementById('vsStatus').textContent = t || ''; }
-  function openVoice_() {
-    document.getElementById('voiceSheet').hidden = false;
+  function openVoice_(draft, fromPopstate) {
+    const sheet = document.getElementById('voiceSheet');
+    if (!sheet.hidden) return;
+    sheet.hidden = false;
+    if (fromPopstate) return;
+    navPush_({ dmVoice: true });
     voiceSpeakBtn_(); // v3.6
     voiceMissBtn_(); // v3.7
     voiceExLoad_(); // v3.9
     document.getElementById('vsAnswer').innerHTML = '';
     document.getElementById('vsHeard').textContent = '';
-    document.getElementById('vsInput').value = '';
+    const input = document.getElementById('vsInput');
+    input.value = String(draft || '').trim();
     // v2.37: на iOS в установленном приложении распознавание спрашивает разрешение каждый раз
     // и слышит один раз — там диктовка с клавиатуры: поле в фокусе, вопрос уходит сам через 1,5 с тишины
     if (voiceCanRecord_()) voiceAudioUnlock_(); // v2.40: голос Яндекса играет и на Android
     const hasRec = !!voiceRecCtor_() && !IS_IOS_;
     const iosRec = voiceCanRecord_(); // v2.39 iOS, с v2.40 и Android — запись → SpeechKit (одинаково везде)
     document.getElementById('vsMic').hidden = !hasRec && !iosRec;
+    voiceStatus_('');
+    if (input.value) { input.focus(); return; }
     if (iosRec) { voiceAudioUnlock_(); voiceRecordIos_(); }
     else if (hasRec) voiceListen_();
     else {
@@ -2412,8 +2442,9 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
       document.getElementById('vsInput').focus();
     }
   }
-  function closeVoice_() {
+  function closeVoice_(fromPopstate) {
     document.getElementById('voiceSheet').hidden = true;
+    if (!IS_APPS_SCRIPT && !fromPopstate && history.state && history.state.dmVoice) history.back();
     voiceIosStop_(true);
     if (voiceRec && voiceListening) { try { voiceRec.abort(); } catch (e) { console.error(e); } }
     if (window.speechSynthesis) { try { speechSynthesis.cancel(); } catch (e) { console.error(e); } }
@@ -2952,12 +2983,12 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     const d = ALL_DEALS.find(function (x) { return String(x.id) === String(id); });
     if (!d) return;
     if (voiceTr) { voiceTr.deal = d.name; voiceTr.topic = topic; }
-    if (!topic) { voiceLogSend_('открыл карточку'); closeVoice_(); openDetail(d.id); return; } // тема не понята — просто карточка
+    if (!topic) { voiceLogSend_('открыл карточку'); closeVoice_(true); openDetail(d.id); return; } // тема не понята — просто карточка
     voiceStatus_('Ищу…');
     voiceDetail_(d.id).then(function (det) {
       const deal = (det && det.deal) || d;
       const head = '<div class="vs-deal">' + esc(d.name) + '</div>';
-      const openBtn = '<button type="button" class="vs-btn" onclick="closeVoice_(); openDetail(\'' + esc(String(d.id)) + '\')">Открыть карточку →</button>';
+      const openBtn = '<button type="button" class="vs-btn" onclick="closeVoice_(true); openDetail(\'' + esc(String(d.id)) + '\')">Открыть карточку →</button>';
       let html = '', say = '';
       if (topic === 'stage') {
         const extra = d.extraStages && d.extraStages.length ? ' Также: ' + d.extraStages.join(', ') + '.' : '';
@@ -3221,17 +3252,14 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
   updateThemeBtn_();
   initMarquee();
   loadBoard();
-  setTimeout(function () { const sp = document.getElementById('splash'); if (sp) sp.remove(); }, 1200);
-  if (!IS_APPS_SCRIPT) { document.getElementById('voiceLogo').hidden = false; } // v2.37: кнопка-надпись под доской
-  // пасхалка: первые 4 с в шапке вместо версии — логотип автора
-  (function () {
-    const badge = document.querySelector('#topbar .version-badge'), hs = document.getElementById('hdrSig');
-    if (!badge || !hs) return;
-    hs.innerHTML = SIG;
-    hs.hidden = false;
+  if (IS_APPS_SCRIPT) {
+    setTimeout(function () { const splash = document.getElementById('splash'); if (splash) splash.remove(); }, 1200);
+    const badge = document.querySelector('#topbar .version-badge'), logo = document.getElementById('hdrSig');
+    logo.innerHTML = SIG;
+    logo.hidden = false;
     badge.hidden = true;
-    setTimeout(function () { hs.remove(); badge.hidden = false; }, 4000);
-  })();
+    setTimeout(function () { logo.remove(); badge.hidden = false; }, 4000);
+  }
   // счётчики на вкладках — сразу из сохранённого, свежие — после доски (startRegistries_)
   renderTabBadges_();
   ['purchase', 'bonus', 'debts'].forEach(function (k) {
