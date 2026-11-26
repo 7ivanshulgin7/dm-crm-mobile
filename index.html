@@ -91,8 +91,12 @@
   html[data-build="pwa"] :is(#topbar, #marquee-mobile, #tabbar, #boardView > .m-hero) { display: none !important; }
   html[data-build="pwa"] #app { padding-top: env(safe-area-inset-top, 0px); }
   html[data-build="pwa"] :is(#boardView, #detailView, #callsView, #purchaseView, #bonusView, #debtsView, #zhutView) {
-    padding-bottom: max(12px, env(safe-area-inset-bottom, 0px));
+    flex: 1;
+    padding-bottom: 8px;
   }
+  .m-release-footer { display: flex; justify-content: center; align-items: center; gap: 6px; padding: 5px 12px max(8px, env(safe-area-inset-bottom, 0px)); color: var(--muted); font-size: 11px; line-height: 1.2; }
+  .m-release-footer .sig { height: 13px !important; }
+  .m-release-version { font-variant-numeric: tabular-nums; }
   html[data-build="pwa"] .m-pwa-heading { display: flex; align-items: center; gap: 4px; }
   .m-pwa-back { min-width: 36px; min-height: 44px; border: 0; padding: 0; background: transparent; color: var(--link); font: 400 24px/1 system-ui; cursor: pointer; }
   @media (max-width: 360px) { html[data-build="pwa"] .m-reg-hero-total { font-size: 11px; } }
@@ -648,7 +652,7 @@ undefined  .m-tab {
 <div id="app">
 
   <div id="topbar">
-    <h1 onclick="zhutTap_()">DM_CRM<span class="version-badge">v3.17 · pwa</span><span class="m-hdr-sig" id="hdrSig" hidden></span></h1>
+    <h1 onclick="zhutTap_()">DM_CRM<span class="version-badge">v3.18 · pwa</span><span class="m-hdr-sig" id="hdrSig" hidden></span></h1>
     <div class="m-topbar-right">
       <button type="button" class="m-theme-btn" data-theme-toggle onclick="openThemePicker_()" aria-haspopup="dialog" title="Тема"></button>
     </div>
@@ -858,6 +862,9 @@ undefined  .m-tab {
       <span class="m-tab-badge" id="debtsBadge" hidden></span>
     </button>
   </nav>
+  <footer class="m-release-footer m-pwa-only">
+    <span id="releaseSignature"></span><span>DM CRM</span><span class="m-release-version">v3.18</span>
+  </footer>
 </div>
 <script>
   // Подпись автора: знак T/V + itivan (inline SVG из «Монеток», цвет текста — из темы)
@@ -3142,6 +3149,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     closeThemePicker_();
   });
   initMarquee();
+  if (!IS_APPS_SCRIPT) document.getElementById('releaseSignature').innerHTML = SIG;
   loadBoard();
   if (IS_APPS_SCRIPT) {
     setTimeout(function () { const splash = document.getElementById('splash'); if (splash) splash.remove(); }, 1200);
