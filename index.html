@@ -5,7 +5,7 @@
 <title>DM_CRM Mobile</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#f1e7d5">
+<meta name="theme-color" content="#2b2923">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -252,7 +252,7 @@
   html[data-build="pwa"] #boardDash { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px; padding-top: 8px; }
   html[data-build="pwa"] #boardDash .m-dash-search { min-height: 46px; padding: 2px 3px 2px 10px; gap: 7px; }
   html[data-build="pwa"] #boardDash .m-dash-search input { font-size: 16px; min-height: 40px; }
-  html[data-theme="desert"] #boardDash .m-dash-search { background: var(--card); border-color: var(--border); box-shadow: none; }
+  #boardDash .m-dash-search { background: var(--card); border-color: var(--border); box-shadow: none; }
   .m-search-voice { display: flex; align-items: center; justify-content: center; flex-shrink: 0; gap: 5px; min-height: 40px; border: 1px solid var(--border); border-radius: 8px; padding: 0 8px; background: var(--badge-bg); color: var(--accent); font: 700 12px system-ui; cursor: pointer; }
   .m-dash-search .m-search-voice svg { color: currentColor; }
   .m-search-voice.listening { background: var(--accent); color: var(--bg); }
@@ -310,7 +310,7 @@
     background: var(--accent); color: #fff;
   }
   .m-pwa-btn.secondary { background: transparent; color: var(--accent); border-color: var(--border); }
-  html[data-theme="graphite"] .m-pwa-btn:not(.secondary) { color: #121215; }
+  html[data-theme="sand-dark"] .m-pwa-btn:not(.secondary) { color: #121215; }
   body.m-busy .summary-bar::after { content: ' · обновляется…'; color: var(--accent); font-weight: 600; }
   html[data-build="pwa"] body.m-offline #boardDash::after { content: "Нет связи"; grid-column: 1 / -1; padding-inline: 2px; color: var(--muted); font-size: 12px; }
   body.m-offline .summary-bar::after { content: ' · нет связи'; color: #c0392b; font-weight: 600; }
@@ -344,12 +344,7 @@
     background: var(--panel-bg); border-top: 1px solid var(--border);
     -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
   }
-  html[data-theme="glass"] #tabbar, html[data-theme="desert"] #tabbar {
-    background: rgba(var(--sheen-rgb), .62); border-top-color: rgba(var(--sheen-rgb), .8);
-    box-shadow: 0 -8px 24px -16px rgba(var(--shade-rgb), .35);
-  }
-  html[data-theme="graphite"] #tabbar { background: rgba(22, 22, 26, .82); }
-  .m-tab {
+undefined  .m-tab {
     flex: 1; max-width: 120px; position: relative;
     display: flex; flex-direction: column; align-items: center; gap: 3px;
     padding: 4px 0; border: none; background: none; cursor: pointer;
@@ -371,7 +366,7 @@
     padding: 7px 6px; border-radius: 9px; font-family: inherit; font-size: 12.5px; font-weight: 600; color: var(--muted);
   }
   .m-seg button.on { background: var(--card); color: var(--text); box-shadow: 0 1px 4px rgba(0, 0, 0, .12); }
-  html[data-theme="graphite"] .m-seg button.on { background: #2a2a30; }
+
 
   .m-tel { color: var(--link); font-weight: 600; text-decoration: none; }
 
@@ -399,7 +394,7 @@
   .m-chip.ok { background: rgba(46, 145, 71, .14); color: #2e9147; }
   .m-chip.due { background: rgba(224, 128, 32, .16); color: #b8620a; }
   .m-chip.off { background: rgba(138, 148, 161, .16); color: var(--muted); }
-  html[data-theme="graphite"] .m-chip.ok { color: #6fd08a; }
+  html[data-theme="sand-dark"] .m-chip.ok { color: #6fd08a; }
   /* mobile-v2.23: «Остатки» по клиентам — строка клиента, платежи сделки */
   .m-dcl { padding: 0; overflow: hidden; }
   .m-dcl-head { padding: 12px 14px; cursor: pointer; }
@@ -449,7 +444,7 @@
   .m-zh-foot { margin: 10px 12px 6px; padding: 10px 12px; font-size: 12.5px; line-height: 1.45; }
   .m-zh-reg-head { cursor: pointer; }
   .m-zh-text { white-space: pre-wrap; font-size: 13px; line-height: 1.5; margin-top: 8px; }
-  html[data-theme="graphite"] .m-chip.due { color: #f3b26b; }
+  html[data-theme="sand-dark"] .m-chip.due { color: #f3b26b; }
   .m-dgroup { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 16px 16px 2px; }
   .m-dgroup-name { font-size: 15px; font-weight: 800; letter-spacing: -.3px; }
   .m-dgroup-sum { font-size: 12px; font-weight: 700; color: var(--accent); white-space: nowrap; }
@@ -473,8 +468,8 @@
   }
   .m-gview .m-dstage.on { background: var(--gc); border-color: var(--gc); color: #fff; }
   .m-gview .m-dstage.on .ds-sum { color: rgba(255, 255, 255, .85); }
-  html[data-theme="graphite"] .m-gview .m-dstage.on { color: #fff; }
-  html[data-theme="graphite"] .m-gview .m-dstage.on .ds-sum { color: rgba(255, 255, 255, .8); }
+  html[data-theme="sand-dark"] .m-gview .m-dstage.on { color: #fff; }
+  html[data-theme="sand-dark"] .m-gview .m-dstage.on .ds-sum { color: rgba(255, 255, 255, .8); }
   .m-gview .m-dstage.empty { opacity: .55; }
   .m-arch-toggle { border-style: dashed; background: transparent; }
   .m-arch-toggle .ds-name { color: var(--muted); }
@@ -502,8 +497,8 @@
   .m-drow.dup-main { box-shadow: inset 3px 0 0 #e0a020; background: rgba(224, 160, 32, .07); }
   .m-drow.dup-ghost { box-shadow: inset 3px 0 0 #b0b6bd; background: rgba(138, 148, 161, .07); }
   .m-drow.dup-ghost .m-drow-name, .m-drow.dup-ghost .m-drow-sum { opacity: .6; }
-  html[data-theme="graphite"] .m-drow-tag.main { color: #f3cd78; background: rgba(224, 160, 32, .16); }
-  html[data-theme="graphite"] .m-drow-tag.ghost { color: #c4c4cc; background: rgba(255, 255, 255, .08); }
+  html[data-theme="sand-dark"] .m-drow-tag.main { color: #f3cd78; background: rgba(224, 160, 32, .16); }
+  html[data-theme="sand-dark"] .m-drow-tag.ghost { color: #c4c4cc; background: rgba(255, 255, 255, .08); }
   .m-detail-dups { margin-top: 8px; font-size: 11.5px; color: rgba(255, 255, 255, .85); }
 
   /* ---------- разделы карточки сделки (mobile-v2.16) ---------- */
@@ -536,8 +531,8 @@
   .m-dstage .ds-sum { font-size: 11px; color: var(--muted); white-space: nowrap; }
   .m-dstage.on { background: var(--accent); border-color: var(--accent); color: #fff; }
   .m-dstage.on .ds-sum { color: rgba(255, 255, 255, .8); }
-  html[data-theme="graphite"] .m-dstage.on { color: #121215; }
-  html[data-theme="graphite"] .m-dstage.on .ds-sum { color: rgba(18, 18, 21, .7); }
+  html[data-theme="sand-dark"] .m-dstage.on { color: #121215; }
+  html[data-theme="sand-dark"] .m-dstage.on .ds-sum { color: rgba(18, 18, 21, .7); }
   .m-debt-bar { position: relative; height: 6px; margin: 9px 0 4px; border-radius: 3px; background: var(--badge-bg); }
   .m-debt-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: var(--accent); }
   .m-debt-mark { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; border-radius: 1px; background: var(--text); opacity: .45; }
@@ -551,194 +546,53 @@
     background: var(--card); border: 1px solid var(--border); color: var(--text);
   }
 
-  /* ============================================================
-     Темы (mobile-v2.0) — перенос дизайна десктопа v4.0.0/v4.0.1;
-     mobile-v2.1 — акценты зелёные, как на десктопе v4.0.3 (Стекло
-     #1f7a63 изумрудный, Графит #5fbf9f мятный, Осенняя #4f7a45 моховый):
-     🫧 Стекло / ◼️ Графит (выпуклый) / 🍁 Осенняя. Палитры 1:1 с
-     десктопом. Стекло и Осенняя — одни и те же правила, разница
-     только в --sheen-rgb (цвет бликов/полупрозрачных поверхностей)
-     и --shade-rgb (цвет теней). Тинты групп (--gc-light) — через
-     themeTint_() в скрипте, как на десктопе.
-     ============================================================ */
-  html[data-theme="glass"] {
-    --accent: #1f7a63; --accent-light: #3fbf9b; --bg: #eef0f8;
-    --card: rgba(255, 255, 255, .72); --panel-bg: rgba(250, 251, 255, .82);
-    --border: rgba(30, 41, 80, .12); --text: #1e2233; --muted: #5d6478; --link: #3b5bdb;
-    --badge-bg: rgba(31, 122, 99, .10);
-    --sheen-rgb: 255, 255, 255; --shade-rgb: 30, 34, 80;
-    color-scheme: light;
-  }
-  html[data-theme="desert"] {
+  #themePicker { width: min(320px, calc(100% - 24px)); max-width: none; padding: 14px; background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 14px; }
+  #themePicker::backdrop { background: rgba(0, 0, 0, .45); }
+  .m-theme-picker-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; }
+  .m-theme-picker-head h2 { margin: 0; font-size: 16px; }
+  .m-theme-picker-options { display: grid; gap: 6px; }
+  .m-theme-choice { min-height: 44px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+  .m-theme-choice[aria-pressed="true"] { background: var(--seg-active); color: var(--seg-active-text); }
+
+  /* Светлая и тёмная версии песочной темы. */
+  html[data-theme="sand-light"] {
     --accent: #44683e; --accent-light: #6b885e; --bg: #f1e7d5;
-    --card: #faf4e8; --panel-bg: #faf4e8;
-    --border: #e2d6c2; --text: #3b2d20; --muted: #705739; --link: #654422;
-    --badge-bg: rgba(68, 104, 62, .14);
-    --sheen-rgb: 250, 244, 232; --shade-rgb: 90, 50, 15;
+    --card: #faf4e8; --panel-bg: #faf4e8; --border: #d8c9ad;
+    --text: #3b2d20; --muted: #705739; --link: #624420;
+    --badge-bg: #e9dfce; --alert: #a53b2c;
+    --rail-sales: #c6dbd4; --rail-development: #d2d9e4; --rail-production: #e5d3ad;
+    --seg-active: #3b2d20; --seg-active-text: #faf4e8;
     color-scheme: light;
   }
-  html[data-theme="graphite"] {
-    --accent: #5fbf9f; --accent-light: #8ad6bd; --bg: #121215;
-    --card: #1e1e22; --panel-bg: #19191d;
-    --border: rgba(255, 255, 255, .07); --text: #ececf1; --muted: #9d9da8; --link: #a9bbff;
-    --badge-bg: rgba(95, 191, 159, .14);
+  html[data-theme="sand-dark"] {
+    --accent: #a5c49a; --accent-light: #a5c49a; --bg: #2b2923;
+    --card: #363228; --panel-bg: #363228; --border: #4a4233;
+    --text: #f3e9d8; --muted: #c7b699; --link: #c7b699;
+    --badge-bg: #2b2923; --alert: #f5a492;
+    --rail-sales: #24413c; --rail-development: #323d52; --rail-production: #443b2a;
+    --seg-active: #f3e9d8; --seg-active-text: #2b2923;
     color-scheme: dark;
   }
-
-  /* --- фон --- */
-  html[data-theme="glass"] body {
-    background:
-      radial-gradient(1200px 700px at 8% -10%, rgba(63, 191, 155, .35), transparent 60%),
-      radial-gradient(900px 600px at 100% 0%, rgba(56, 189, 248, .25), transparent 55%),
-      radial-gradient(1000px 800px at 60% 110%, rgba(250, 204, 110, .18), transparent 60%),
-      #eef0f8;
-    background-attachment: fixed;
-  }
-  html[data-theme="desert"] body { background: var(--bg); }
-  html[data-theme="graphite"] body {
-    background:
-      radial-gradient(1100px 700px at 0% -10%, rgba(95, 191, 159, .10), transparent 60%),
-      radial-gradient(900px 600px at 100% 0%, rgba(90, 170, 255, .06), transparent 55%),
-      #121215;
-    background-attachment: fixed;
-  }
-
-  /* --- Стекло / Осенняя --- */
-  html[data-theme="glass"] #topbar, html[data-theme="desert"] #topbar {
-    background: rgba(var(--sheen-rgb), .5); border-bottom: 1px solid rgba(var(--sheen-rgb), .65);
-    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
-  }
-  html[data-theme="glass"] #marquee-mobile, html[data-theme="desert"] #marquee-mobile {
-    background: rgba(var(--sheen-rgb), .35); border-bottom: 1px solid rgba(var(--sheen-rgb), .55);
-  }
-  html[data-theme="glass"] .m-group-strip, html[data-theme="desert"] .m-group-strip {
-    background: color-mix(in srgb, var(--gc) 22%, rgba(var(--sheen-rgb), .7));
-    color: var(--text);
-    border: 1px solid color-mix(in srgb, var(--gc) 35%, rgba(var(--sheen-rgb), .8));
-    border-radius: 14px;
-    -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%);
-    box-shadow: inset 0 1px 0 rgba(var(--sheen-rgb), .9), 0 8px 24px -10px rgba(var(--shade-rgb), .25);
-  }
-  html[data-theme="glass"] .m-group-body, html[data-theme="desert"] .m-group-body {
-    background: rgba(var(--sheen-rgb), .35);
-    border: 1px solid rgba(var(--sheen-rgb), .6);
-    border-radius: 18px;
-    box-shadow: inset 0 1px 0 rgba(var(--sheen-rgb), .7), 0 8px 24px -14px rgba(var(--shade-rgb), .2);
-  }
-  html[data-theme="glass"] .m-stage-header, html[data-theme="desert"] .m-stage-header {
-    border-top-color: color-mix(in srgb, var(--gc) 30%, transparent);
-  }
-  html[data-theme="glass"] .m-card, html[data-theme="desert"] .m-card {
-    background: rgba(var(--sheen-rgb), .78);
-    border: 1px solid rgba(var(--sheen-rgb), .9);
-    border-radius: 14px;
-    box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(var(--shade-rgb), .06), 0 10px 24px -12px rgba(var(--shade-rgb), .22);
-  }
-  html[data-theme="glass"] .m-card-dup, html[data-theme="desert"] .m-card-dup {
-    background: color-mix(in srgb, #e0a020 10%, rgba(var(--sheen-rgb), .8)); border: 1.5px solid rgba(224, 160, 32, .45);
-  }
-  html[data-theme="glass"] .m-card-won, html[data-theme="desert"] .m-card-won {
-    background: color-mix(in srgb, #2e9147 10%, rgba(var(--sheen-rgb), .8)); border-color: rgba(46, 145, 71, .4);
-  }
-  html[data-theme="glass"] .m-card .dup-badge, html[data-theme="desert"] .m-card .dup-badge { color: #8a5a00; background: rgba(224, 160, 32, .18); }
-  html[data-theme="glass"] .m-panel-header, html[data-theme="desert"] .m-panel-header {
-    background: rgba(var(--sheen-rgb), .5); color: var(--text);
-    border-bottom: 1px solid rgba(var(--sheen-rgb), .65);
-    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
-  }
-  html[data-theme="glass"] .m-back, html[data-theme="desert"] .m-back { color: var(--muted); }
-  html[data-theme="glass"] .m-stage-block, html[data-theme="desert"] .m-stage-block {
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 8px 20px -10px rgba(var(--shade-rgb), .35);
-  }
-  html[data-theme="glass"] .m-section, html[data-theme="desert"] .m-section,
-  html[data-theme="glass"] .m-dash-search, html[data-theme="desert"] .m-dash-search {
-    background: rgba(var(--sheen-rgb), .5); border: 1px solid rgba(var(--sheen-rgb), .8); border-radius: 16px;
-    -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
-    box-shadow: inset 0 1px 0 rgba(var(--sheen-rgb), .9), 0 6px 18px -10px rgba(var(--shade-rgb), .18);
-  }
-  html[data-theme="glass"] .m-item, html[data-theme="desert"] .m-item { border-radius: 12px; }
-  html[data-theme="glass"] .m-theme-btn, html[data-theme="desert"] .m-theme-btn {
-    background: rgba(var(--sheen-rgb), .55); border: 1px solid rgba(var(--sheen-rgb), .8);
-    box-shadow: inset 0 1px 0 #fff, 0 4px 12px -6px rgba(var(--shade-rgb), .2);
-  }
-  html[data-theme="glass"] ::selection { background: rgba(31, 122, 99, .22); }
-  html[data-theme="desert"] #marquee-mobile { display: none; }
-  html[data-theme="desert"] #topbar, html[data-theme="desert"] #tabbar { background: var(--panel-bg); }
-  html[data-theme="desert"] .m-group-strip { background: #c6dbd4; border: 1px solid transparent; border-radius: 8px; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
-  html[data-theme="desert"] .m-group:nth-child(2) .m-group-strip { background: #d2d9e4; }
-  html[data-theme="desert"] .m-group:nth-child(3) .m-group-strip { background: var(--bg); border: 1px dashed var(--border); }
-  html[data-theme="desert"] .m-board-finance button { background: var(--card); }
-  html[data-theme="desert"] .m-board-finance { background: transparent; padding: 0; border: 0; }
-  html[data-theme="desert"] #boardPurchaseAmount, html[data-theme="desert"] #boardBonusCount { color: #a53b2c; }
-  html[data-theme="desert"] #boardView > .m-hero { padding-top: 8px; }
-  html[data-theme="desert"] #boardView > .m-hero .m-hero-title { font-size: 24px; }
-  html[data-theme="desert"] ::selection { background: rgba(79, 122, 69, .22); }
-
-  /* --- Графит (выпуклый, как десктоп v4.0.1: световой градиент сверху
-     вниз + блик по верхней кромке и тёмная кромка снизу) --- */
-  html[data-theme="graphite"] #topbar {
-    background: rgba(18, 18, 21, .72); border-bottom: 1px solid var(--border);
-    -webkit-backdrop-filter: blur(20px) saturate(150%); backdrop-filter: blur(20px) saturate(150%);
-  }
-  html[data-theme="graphite"] #marquee-mobile { background: rgba(18, 18, 21, .5); }
-  html[data-theme="graphite"] .m-group-strip {
-    background: linear-gradient(180deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, 0) 70%), color-mix(in srgb, var(--gc) 26%, #1c1c20);
-    color: #f2f2f6;
-    border: 1px solid color-mix(in srgb, var(--gc) 40%, transparent);
-    border-radius: 12px;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), inset 0 -1px 0 rgba(0, 0, 0, .3), 0 8px 20px -8px rgba(0, 0, 0, .65);
-  }
-  html[data-theme="graphite"] .m-group-body {
-    background: linear-gradient(180deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, 0) 30%), rgba(255, 255, 255, .015);
-    border: 1px solid rgba(255, 255, 255, .05);
-    border-radius: 16px;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07);
-  }
-  html[data-theme="graphite"] .m-stage-header { border-top-color: color-mix(in srgb, var(--gc) 45%, transparent); }
-  html[data-theme="graphite"] .m-card {
-    background: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .01) 55%), #1f1f23;
-    border: 1px solid rgba(255, 255, 255, .06);
-    border-radius: 12px;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .11), inset 0 -1px 0 rgba(0, 0, 0, .35),
-      0 1px 2px rgba(0, 0, 0, .4), 0 12px 26px -10px rgba(0, 0, 0, .6);
-  }
-  html[data-theme="graphite"] .m-card-dup {
-    background: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .01) 55%), color-mix(in srgb, #e0a020 9%, #1f1f23);
-    border: 1.5px solid rgba(224, 160, 32, .45);
-  }
-  html[data-theme="graphite"] .m-card-won {
-    background: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .01) 55%), color-mix(in srgb, #2e9147 12%, #1f1f23);
-    border-color: rgba(46, 145, 71, .45);
-  }
-  html[data-theme="graphite"] .m-card .dup-badge { color: #f3cd78; background: rgba(224, 160, 32, .16); }
-  html[data-theme="graphite"] .m-panel-header {
-    background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, 0) 60%), rgba(26, 26, 30, .9);
-    border-bottom: 1px solid var(--border);
-    box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .35);
-  }
-  html[data-theme="graphite"] .m-stage-block {
-    background: linear-gradient(180deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, 0) 70%), color-mix(in srgb, var(--stage-color, var(--accent)) 45%, #1c1c20);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), inset 0 -1px 0 rgba(0, 0, 0, .3);
-  }
-  html[data-theme="graphite"] .m-section, html[data-theme="graphite"] .m-dash-search {
-    background: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .015) 40%), #19191d;
-    border: 1px solid rgba(255, 255, 255, .06); border-radius: 14px;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .09), 0 8px 20px -12px rgba(0, 0, 0, .6);
-  }
-  html[data-theme="graphite"] .m-item { border-radius: 12px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05); }
-  html[data-theme="graphite"] .m-chk.progress { color: #f3cd78; }
-  html[data-theme="graphite"] .m-theme-btn {
-    background: linear-gradient(180deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .03));
-    border: 1px solid rgba(255, 255, 255, .08);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), inset 0 -1px 0 rgba(0, 0, 0, .3);
-  }
-  html[data-theme="graphite"] ::selection { background: rgba(95, 191, 159, .35); }
+  #marquee-mobile { display: none; }
+  :is(#topbar, #tabbar, .m-panel-header) { background: var(--panel-bg); border-color: var(--border); color: var(--text); }
+  .m-group-strip { background: var(--rail-sales); border: 1px solid transparent; border-radius: 8px; color: var(--text); }
+  .m-group:nth-child(2) .m-group-strip { background: var(--rail-development); }
+  .m-group:nth-child(3) .m-group-strip { background: var(--rail-production); }
+  .m-group-strip .g-count { color: var(--muted); opacity: 1; }
+  .m-board-finance button { background: var(--card); }
+  .m-board-finance { background: transparent; padding: 0; border: 0; }
+  :is(#boardPurchaseAmount, #boardBonusCount, .m-ppay .due) { color: var(--alert); }
+  .m-board-plan .m-seg { border: 1px solid var(--border); }
+  .m-board-plan .m-seg button.on { background: var(--seg-active); color: var(--seg-active-text); box-shadow: none; }
+  #boardView > .m-hero { padding-top: 8px; }
+  #boardView > .m-hero .m-hero-title { font-size: 24px; }
+  .m-dash-search { box-shadow: none; }
 
   /* mobile-v2.25: подпись автора itivan (как в «Монетках») — первые 4 с в шапке вместо версии (v2.26; подпись внизу доски убрана).
      V всегда розовая; на светлых темах — чёрная окантовка V, на «Графите» нет.
      Зазор между T и V — var(--bg). */
   .sig .vo { stroke: #0E0F12; }
-  html[data-theme="graphite"] .sig .vo { stroke: none; }
+  html[data-theme="sand-dark"] .sig .vo { stroke: none; }
   .m-hdr-sig { display: inline-flex; align-items: center; color: var(--text); }
   .m-hdr-sig .sig { height: 18px !important; }
   /* mobile-v2.27: заставка при запуске (как в «Монетках»): лого всплывает, блик, гаснет ~1 с; убирается из DOM в init */
@@ -788,15 +642,15 @@
   #topbar .version-badge[hidden] { display: none; }
 </style>
 <!-- Тема ставится до отрисовки страницы, чтобы не мигала старая палитра -->
-<script>(function () { var t = null; try { t = localStorage.getItem('dmcrm_m_theme3'); } catch (e) { console.error(e); } if (['glass', 'graphite', 'desert'].indexOf(t) === -1) { t = 'desert'; } document.documentElement.setAttribute('data-theme', t); })();</script>
+<script>(function () { var t = null; try { t = localStorage.getItem('dmcrm_m_theme4'); } catch (e) { console.error(e); } var dark = t === 'sand-dark' || (t !== 'sand-light' && window.matchMedia('(prefers-color-scheme: dark)').matches); document.documentElement.setAttribute('data-theme', dark ? 'sand-dark' : 'sand-light'); var bar = document.querySelector('meta[name="theme-color"]'); if (bar) bar.setAttribute('content', dark ? '#2b2923' : '#f1e7d5'); })();</script>
 </head>
 <body>
 <div id="app">
 
   <div id="topbar">
-    <h1 onclick="zhutTap_()">DM_CRM<span class="version-badge">v3.16 · pwa</span><span class="m-hdr-sig" id="hdrSig" hidden></span></h1>
+    <h1 onclick="zhutTap_()">DM_CRM<span class="version-badge">v3.17 · pwa</span><span class="m-hdr-sig" id="hdrSig" hidden></span></h1>
     <div class="m-topbar-right">
-      <button type="button" class="m-theme-btn" data-theme-toggle onclick="toggleTheme()" title="Тема"></button>
+      <button type="button" class="m-theme-btn" data-theme-toggle onclick="openThemePicker_()" aria-haspopup="dialog" title="Тема"></button>
     </div>
   </div>
   <div id="marquee-mobile"></div>
@@ -816,7 +670,7 @@
           Джованни
         </button>
       </div>
-      <button type="button" class="m-theme-btn m-pwa-only" data-theme-toggle onclick="toggleTheme()" aria-label="Сменить тему" title="Тема"></button>
+      <button type="button" class="m-theme-btn m-pwa-only" data-theme-toggle onclick="openThemePicker_()" aria-haspopup="dialog" aria-label="Сменить тему" title="Тема"></button>
     </div>
     <div id="boardBody"><div class="state-msg">Загрузка сделок…</div></div>
     <div class="m-board-extras" id="boardExtras" hidden>
@@ -955,6 +809,18 @@
   </div>
 
   <!-- mobile-v2.28: голосовой помощник (только PWA, только чтение) -->
+  <dialog id="themePicker" aria-labelledby="themePickerTitle">
+    <div class="m-theme-picker-head">
+      <h2 id="themePickerTitle">Тема</h2>
+      <button type="button" class="m-theme-btn" onclick="closeThemePicker_()" aria-label="Закрыть">×</button>
+    </div>
+    <div class="m-theme-picker-options" role="group" aria-label="Выбор темы">
+      <button type="button" class="m-theme-choice" data-theme-choice="system" onclick="chooseTheme_(this.dataset.themeChoice)">Как в системе</button>
+      <button type="button" class="m-theme-choice" data-theme-choice="sand-light" onclick="chooseTheme_(this.dataset.themeChoice)">Светлая</button>
+      <button type="button" class="m-theme-choice" data-theme-choice="sand-dark" onclick="chooseTheme_(this.dataset.themeChoice)">Тёмная</button>
+    </div>
+  </dialog>
+
   <div id="voiceSheet" hidden>
     <div class="vs-backdrop" onclick="closeVoice_()"></div>
     <div class="vs-panel">
@@ -1140,45 +1006,63 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
   // ---------- темы (mobile-v2.0, как на десктопе v4.0.x) ----------
   // Сам атрибут data-theme ставит маленький скрипт в <head> (до отрисовки);
   // здесь — переключатель и тинты групп. Ключ localStorage свой
-  // (dmcrm_m_theme): у мобильной версии отдельный Apps Script проект.
-  // Тема «Фирменная» (brand, v2.9–v2.11) убрана в v2.12 по просьбе
-  // пользователя; ключ хранения остался dmcrm_m_theme3 — сохранённое 'brand'
-  // Песочная тема по умолчанию, выбор темы сохраняется после переключения.
-  const THEME_CYCLE = ['glass', 'graphite', 'desert'];
-  const THEME_ICON = { glass: '🫧', graphite: '◼️', desert: '🍁' };
-  const THEME_NAME = { glass: 'Стекло', graphite: 'Графит', desert: 'Песочная' };
-  let CURRENT_THEME = document.documentElement.getAttribute('data-theme') || 'desert';
-  function nextTheme_(theme) {
-    return THEME_CYCLE[(THEME_CYCLE.indexOf(theme) + 1) % THEME_CYCLE.length];
-  }
-  // Цвет системной строки (Android / установленный PWA) — под фон темы.
-  // <meta name="theme-color"> есть только в PWA-сборке, в Apps Script его нет.
-  const THEME_BAR_COLOR = { glass: '#eef0f8', graphite: '#121215', desert: '#f1e7d5' };
+  const THEME_ICON = { "sand-light": "☀️", "sand-dark": "🌙" };
+  const THEME_NAME = { "sand-light": "Светлая", "sand-dark": "Тёмная" };
+  const THEME_BAR_COLOR = { "sand-light": "#f1e7d5", "sand-dark": "#2b2923" };
+  const SYSTEM_DARK = window.matchMedia("(prefers-color-scheme: dark)");
+  let CURRENT_THEME = document.documentElement.getAttribute("data-theme");
+  let themeChoice = "system";
+  try {
+    const savedTheme = localStorage.getItem("dmcrm_m_theme4");
+    if (savedTheme === "sand-light" || savedTheme === "sand-dark") themeChoice = savedTheme;
+  } catch (e) { console.error(e); }
   function updateThemeBtn_() {
     const bar = document.querySelector('meta[name="theme-color"]');
-    if (bar) bar.setAttribute('content', THEME_BAR_COLOR[CURRENT_THEME] || '#eef0f8');
-    document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
-      btn.textContent = THEME_ICON[nextTheme_(CURRENT_THEME)];
-      btn.title = 'Тема: ' + THEME_NAME[CURRENT_THEME] + ' → ' + THEME_NAME[nextTheme_(CURRENT_THEME)];
+    if (bar) bar.setAttribute("content", THEME_BAR_COLOR[CURRENT_THEME]);
+    const label = themeChoice === "system" ? "Тема как в системе" : "Тема — " + THEME_NAME[CURRENT_THEME].toLowerCase();
+    document.querySelectorAll("[data-theme-toggle]").forEach(function (btn) {
+      btn.textContent = THEME_ICON[CURRENT_THEME];
+      btn.title = label;
+      btn.setAttribute("aria-label", label + ". Выбрать тему");
+    });
+    document.querySelectorAll("[data-theme-choice]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(btn.dataset.themeChoice === themeChoice));
     });
   }
-  function toggleTheme() {
-    CURRENT_THEME = nextTheme_(CURRENT_THEME);
-    document.documentElement.setAttribute('data-theme', CURRENT_THEME);
-    try { localStorage.setItem('dmcrm_m_theme3', CURRENT_THEME); } catch (e) { console.error(e); }
+  function applyTheme_() {
+    const next = themeChoice === "system" ? (SYSTEM_DARK.matches ? "sand-dark" : "sand-light") : themeChoice;
+    const changed = next !== CURRENT_THEME;
+    CURRENT_THEME = next;
+    document.documentElement.setAttribute("data-theme", CURRENT_THEME);
     updateThemeBtn_();
-    // тинты групп зашиты инлайном в разметку доски — перерисовать,
-    // сохранив развёрнутые группы/этапы и скролл
-    const state = captureBoardState();
-    renderBoard();
-    restoreBoardState(state);
+    if (changed && lastBoardSnapshot) {
+      const state = captureBoardState();
+      renderBoard();
+      restoreBoardState(state);
+    }
   }
-  // Светлый фон лейнов этапа под текущую тему (как themeTint_ десктопа):
-  // Стекло/Осенняя — полупрозрачный (+'99'), Графит — тёмный вариант.
+  function openThemePicker_(fromPopstate) {
+    const picker = document.getElementById("themePicker");
+    if (picker.open) return;
+    updateThemeBtn_();
+    picker.showModal();
+    if (!fromPopstate) navPush_({ dmTheme: true });
+  }
+  function closeThemePicker_(fromPopstate) {
+    const picker = document.getElementById("themePicker");
+    if (!picker.open) return;
+    picker.close();
+    if (!IS_APPS_SCRIPT && !fromPopstate && history.state && history.state.dmTheme) history.back();
+  }
+  function chooseTheme_(choice) {
+    themeChoice = choice;
+    try { localStorage.setItem("dmcrm_m_theme4", choice); } catch (e) { console.error(e); }
+    applyTheme_();
+    closeThemePicker_();
+  }
   function themeTint_(colorSet) {
-    if (CURRENT_THEME === 'graphite') return colorSet.dark || colorSet.light;
-    if (CURRENT_THEME === 'desert') return (colorSet.desert || colorSet.light) + '99';
-    return colorSet.light + '99';
+    if (CURRENT_THEME === "sand-dark") return colorSet.dark || colorSet.light;
+    return (colorSet.desert || colorSet.light) + "99";
   }
 
   function plural_(n, one, few, many) {
@@ -1229,6 +1113,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
   function onNavPop_(e) {
     const st = (e && e.state && e.state.dmNav) ? e.state : { tab: 'board', group: null };
     const voiceShown = !document.getElementById('voiceSheet').hidden;
+    if (!st.dmTheme) closeThemePicker_(true);
     if (voiceShown && !st.dmVoice) closeVoice_(true);
     if (detailOpen && currentDetailId !== st.dmDetail) closeDetail(true);
     const tab = st.tab || 'board';
@@ -1246,9 +1131,10 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     }
     if (st.dmDetail && !detailOpen) openDetail(st.dmDetail, true);
     if (st.dmVoice && !voiceShown) openVoice_('', true);
+    if (st.dmTheme) openThemePicker_(true);
   }
   function isNavRoot_() {
-    return !detailOpen && !boardGroup && !boardSearchQuery.trim() && currentTab === 'board' && document.getElementById('voiceSheet').hidden;
+    return !detailOpen && !boardGroup && !boardSearchQuery.trim() && currentTab === 'board' && document.getElementById('voiceSheet').hidden && !document.getElementById('themePicker').open;
   }
 
   // ---------- реестры «Закупка» и «Бонусы» (mobile-v2.4) ----------
@@ -3249,7 +3135,12 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     });
   }
 
-  updateThemeBtn_();
+  applyTheme_();
+  SYSTEM_DARK.addEventListener("change", applyTheme_);
+  document.getElementById("themePicker").addEventListener("cancel", function (e) {
+    e.preventDefault();
+    closeThemePicker_();
+  });
   initMarquee();
   loadBoard();
   if (IS_APPS_SCRIPT) {
