@@ -5,7 +5,7 @@
 <title>DM_CRM Mobile</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#eef0f8">
+<meta name="theme-color" content="#f1e7d5">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -33,7 +33,7 @@
     font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif;
     color: var(--text);
   }
-  #app { min-height: 100vh; display: flex; flex-direction: column; }
+  #app { width: 100%; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
 
   /* ---------- шапка ---------- */
   #topbar {
@@ -85,29 +85,39 @@
   }
   .summary-bar { font-size: 13px; color: var(--muted); }
 
-  #boardView, #detailView, #purchaseView, #bonusView { flex: 1; padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+  #boardView, #detailView, #purchaseView, #bonusView, #callsView { flex: 1; padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
   [hidden] { display: none !important; }
 
   .state-msg { padding: 30px 16px; text-align: center; color: var(--muted); font-size: 13px; }
 
   /* ---------- доска: группы-кнопки ---------- */
-  .m-group { margin: 10px 12px 0; }
+  .m-board-groups { display: grid; gap: 6px; margin: 8px 12px 0; }
   .m-group-strip {
-    padding: 10px 14px;
-    background: var(--gc);
-    color: #fff;
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    cursor: pointer;
-    user-select: none;
-    border-radius: 16px;
-    box-shadow: 0 2px 8px rgba(0,0,0,.12);
+    display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px;
+    width: 100%; min-height: 48px; padding: 10px; border: 0; border-radius: 12px;
+    background: var(--gc); color: #fff; font: inherit; text-align: left; cursor: pointer;
   }
-  .m-group-strip .g-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .m-group-strip .title { font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .3px; }
-  .m-group-strip .g-meta { font-size: 11px; opacity: .9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .m-group-strip .chev { font-size: 12px; opacity: .85; flex-shrink: 0; }
+  .m-group-strip .title, .m-group-strip .g-total { font-size: 13px; font-weight: 750; }
+  .m-group-strip .g-total, .m-group-strip .g-count { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .m-group-strip .g-count { font-size: 12px; opacity: .85; }
+  .m-board-finance { margin: 8px 0 0; padding: 10px; border: 1px solid var(--border); border-radius: 14px; background: var(--card); }
+  .m-board-finance h2 { margin: 0 0 7px; font-size: 13px; }
+  .m-board-finance-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .m-board-calls { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 10px; color: var(--text); background: var(--card); font: inherit; text-align: left; cursor: pointer; }
+  .m-board-calls span { font-size: 12px; color: var(--muted); }
+  .m-board-extras { margin: 8px max(12px, env(safe-area-inset-right, 0px)) 0 max(12px, env(safe-area-inset-left, 0px)); }
+  .m-board-shortcuts { display: flex; margin-top: 4px; }
+  .m-board-shortcuts button { border: 0; background: none; color: var(--link); padding: 0 8px; min-height: 44px; font: inherit; cursor: pointer; }
+  .m-board-plan { padding: 9px 10px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
+  .m-plan-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .m-board-plan .m-seg { margin: 0; }
+  .m-board-plan progress { display: block; width: 100%; height: 6px; margin: 5px 0; accent-color: var(--accent); }
+  .m-board-plan .m-seg button { min-height: 36px; }
+  .m-board-finance button { display: grid; gap: 3px; min-height: 44px; padding: 7px 9px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+  .m-board-finance button span { font-size: 12px; color: var(--muted); }
+  .m-board-finance button strong { font-size: 14px; font-variant-numeric: tabular-nums; }
+  .m-board-finance .m-board-bonus { grid-template-columns: 1fr auto; align-items: center; width: 100%; margin-top: 6px; }
+  .m-group-strip:focus-visible, .m-board-finance button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .m-group-body {
     margin-top: 8px;
     background: var(--card);
@@ -427,7 +437,6 @@
   .m-dgroup-sum { font-size: 12px; font-weight: 700; color: var(--accent); white-space: nowrap; }
 
   /* ---------- доска (mobile-v2.13): группа → кнопки этапов → компактный список ---------- */
-  .m-g-stages { margin-top: 2px; opacity: .75; }
   .m-gview-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 12px 6px; }
   /* v2.15: «назад к группам» — заметная кнопка-плашка (просьба «более явная») */
   .m-gback {
@@ -543,11 +552,11 @@
     color-scheme: light;
   }
   html[data-theme="desert"] {
-    --accent: #4f7a45; --accent-light: #7fa86a; --bg: #f2e8d5;
-    --card: rgba(255, 250, 240, .74); --panel-bg: rgba(252, 246, 236, .84);
-    --border: rgba(90, 55, 20, .14); --text: #3f2e20; --muted: #86694c; --link: #8a4f1c;
-    --badge-bg: rgba(79, 122, 69, .12);
-    --sheen-rgb: 255, 250, 240; --shade-rgb: 90, 50, 15;
+    --accent: #44683e; --accent-light: #6b885e; --bg: #f1e7d5;
+    --card: #faf4e8; --panel-bg: #faf4e8;
+    --border: #e2d6c2; --text: #3b2d20; --muted: #705739; --link: #654422;
+    --badge-bg: rgba(68, 104, 62, .14);
+    --sheen-rgb: 250, 244, 232; --shade-rgb: 90, 50, 15;
     color-scheme: light;
   }
   html[data-theme="graphite"] {
@@ -567,14 +576,7 @@
       #eef0f8;
     background-attachment: fixed;
   }
-  html[data-theme="desert"] body {
-    background:
-      radial-gradient(1200px 700px at 5% -10%, rgba(217, 119, 6, .28), transparent 60%),
-      radial-gradient(900px 600px at 100% 0%, rgba(190, 70, 30, .18), transparent 55%),
-      radial-gradient(1000px 800px at 55% 110%, rgba(132, 140, 40, .18), transparent 60%),
-      #f2e8d5;
-    background-attachment: fixed;
-  }
+  html[data-theme="desert"] body { background: var(--bg); }
   html[data-theme="graphite"] body {
     background:
       radial-gradient(1100px 700px at 0% -10%, rgba(95, 191, 159, .10), transparent 60%),
@@ -642,6 +644,17 @@
     box-shadow: inset 0 1px 0 #fff, 0 4px 12px -6px rgba(var(--shade-rgb), .2);
   }
   html[data-theme="glass"] ::selection { background: rgba(31, 122, 99, .22); }
+  html[data-theme="desert"] #marquee-mobile { display: none; }
+  html[data-theme="desert"] #topbar, html[data-theme="desert"] #tabbar { background: var(--panel-bg); }
+  html[data-theme="desert"] .m-group-strip { background: #c6dbd4; border: 1px solid transparent; border-radius: 8px; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  html[data-theme="desert"] .m-group:nth-child(2) .m-group-strip { background: #d2d9e4; }
+  html[data-theme="desert"] .m-group:nth-child(3) .m-group-strip { background: var(--bg); border: 1px dashed var(--border); }
+  html[data-theme="desert"] .m-board-finance button { background: var(--card); }
+  html[data-theme="desert"] .m-board-finance { background: transparent; padding: 0; border: 0; }
+  html[data-theme="desert"] #boardPurchaseAmount, html[data-theme="desert"] #boardBonusCount { color: #a53b2c; }
+  html[data-theme="desert"] #boardView > .m-hero { padding-top: 8px; }
+  html[data-theme="desert"] #boardView > .m-hero .m-hero-title { font-size: 24px; }
+  html[data-theme="desert"] .m-voice-logo { margin-top: 8px; width: calc(100% - 24px); min-width: 0; }
   html[data-theme="desert"] ::selection { background: rgba(79, 122, 69, .22); }
 
   /* --- Графит (выпуклый, как десктоп v4.0.1: световой градиент сверху
@@ -776,14 +789,14 @@
   #topbar .version-badge[hidden] { display: none; }
 </style>
 <!-- Тема ставится до отрисовки страницы, чтобы не мигала старая палитра -->
-<script>(function () { var t = null; try { t = localStorage.getItem('dmcrm_m_theme2'); } catch (e) { console.error(e); } if (['glass', 'graphite', 'desert'].indexOf(t) === -1) { t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'graphite' : 'glass'; } document.documentElement.setAttribute('data-theme', t); })();</script>
+<script>(function () { var t = null; try { t = localStorage.getItem('dmcrm_m_theme3'); } catch (e) { console.error(e); } if (['glass', 'graphite', 'desert'].indexOf(t) === -1) { t = 'desert'; } document.documentElement.setAttribute('data-theme', t); })();</script>
 </head>
 <body>
 <div id="splash" aria-hidden="true"><div class="spl-in"><svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" style="height:52px;width:auto;display:block;overflow:visible"><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160"><polyline class="vo" points="64,-20 150,172 236,-20" fill="none" stroke-width="42"/><polyline points="64,-20 150,172 236,-20" fill="none" stroke="#FF2E93" stroke-width="30"/><line x1="52" y1="15" x2="248" y2="15" stroke-width="50" style="stroke:var(--bg)"/><line x1="150" y1="0" x2="150" y2="170" stroke-width="50" style="stroke:var(--bg)"/><line x1="62" y1="15" x2="238" y2="15" stroke-width="30" style="stroke:currentColor"/><line x1="150" y1="0" x2="150" y2="160" stroke-width="30" style="stroke:currentColor"/></svg><path fill="currentColor" d="M102.6 55.6V50.5H109.8V39.9H103.6V34.7H115.2V50.5H121.2V55.6ZM112.1 31.4Q110.6 31.4 109.6 30.6Q108.7 29.8 108.7 28.5Q108.7 27.1 109.6 26.3Q110.6 25.5 112.1 25.5Q113.7 25.5 114.6 26.3Q115.5 27.1 115.5 28.5Q115.5 29.8 114.6 30.6Q113.7 31.4 112.1 31.4Z M134.9 55.6Q131.7 55.6 129.9 53.8Q128.1 52.0 128.1 48.8V39.9H122.6V34.7H128.1V28.8H133.8V34.7H141.6V39.9H133.8V48.8Q133.8 50.5 135.5 50.5H141.2V55.6Z M145.2 55.6V50.5H152.4V39.9H146.1V34.7H157.7V50.5H163.8V55.6ZM154.7 31.4Q153.1 31.4 152.2 30.6Q151.2 29.8 151.2 28.5Q151.2 27.1 152.2 26.3Q153.1 25.5 154.7 25.5Q156.2 25.5 157.2 26.3Q158.1 27.1 158.1 28.5Q158.1 29.8 157.2 30.6Q156.2 31.4 154.7 31.4Z M171.7 55.6 164.8 34.7H170.7L174.2 46.5Q174.5 47.5 174.8 48.8Q175.1 50.0 175.3 50.8Q175.5 50.0 175.7 48.8Q176.0 47.5 176.3 46.5L179.8 34.7H185.6L178.8 55.6Z M193.8 56.0Q190.6 56.0 188.8 54.3Q186.9 52.6 186.9 49.7Q186.9 46.5 189.1 44.8Q191.3 43.1 195.4 43.1H199.7V41.6Q199.7 40.4 198.9 39.6Q198.0 38.9 196.6 38.9Q195.3 38.9 194.4 39.5Q193.5 40.1 193.3 41.2H187.8Q188.1 38.0 190.6 36.2Q193.0 34.3 196.8 34.3Q200.8 34.3 203.1 36.3Q205.4 38.3 205.4 41.6V55.6H199.9V52.2H199.8Q199.5 53.7 198.3 54.6Q196.6 56.0 193.8 56.0ZM195.9 51.8Q197.6 51.8 198.7 50.9Q199.7 50.0 199.7 48.6V46.4H195.5Q194.2 46.4 193.4 47.1Q192.6 47.8 192.6 49.1Q192.6 50.3 193.5 51.1Q194.4 51.8 195.9 51.8Z M208.9 55.6V34.7H214.4V38.7H214.5Q214.8 37.0 215.9 35.9Q217.4 34.3 220.0 34.3Q223.0 34.3 224.9 36.5Q226.7 38.6 226.7 42.1V55.6H221.0V42.7Q221.0 41.1 220.2 40.2Q219.3 39.3 217.8 39.3Q216.2 39.3 215.4 40.2Q214.6 41.1 214.6 42.7V55.6Z"/></svg><svg class="sig shine" viewBox="0 2 229 80" role="img" aria-label="itivan" style="height:52px;width:auto;display:block;overflow:visible"><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160"><polyline class="vo" points="64,-20 150,172 236,-20" fill="none" stroke-width="42"/><polyline points="64,-20 150,172 236,-20" fill="none" stroke="#FF2E93" stroke-width="30"/><line x1="52" y1="15" x2="248" y2="15" stroke-width="50" style="stroke:var(--bg)"/><line x1="150" y1="0" x2="150" y2="170" stroke-width="50" style="stroke:var(--bg)"/><line x1="62" y1="15" x2="238" y2="15" stroke-width="30" style="stroke:currentColor"/><line x1="150" y1="0" x2="150" y2="160" stroke-width="30" style="stroke:currentColor"/></svg><path fill="currentColor" d="M102.6 55.6V50.5H109.8V39.9H103.6V34.7H115.2V50.5H121.2V55.6ZM112.1 31.4Q110.6 31.4 109.6 30.6Q108.7 29.8 108.7 28.5Q108.7 27.1 109.6 26.3Q110.6 25.5 112.1 25.5Q113.7 25.5 114.6 26.3Q115.5 27.1 115.5 28.5Q115.5 29.8 114.6 30.6Q113.7 31.4 112.1 31.4Z M134.9 55.6Q131.7 55.6 129.9 53.8Q128.1 52.0 128.1 48.8V39.9H122.6V34.7H128.1V28.8H133.8V34.7H141.6V39.9H133.8V48.8Q133.8 50.5 135.5 50.5H141.2V55.6Z M145.2 55.6V50.5H152.4V39.9H146.1V34.7H157.7V50.5H163.8V55.6ZM154.7 31.4Q153.1 31.4 152.2 30.6Q151.2 29.8 151.2 28.5Q151.2 27.1 152.2 26.3Q153.1 25.5 154.7 25.5Q156.2 25.5 157.2 26.3Q158.1 27.1 158.1 28.5Q158.1 29.8 157.2 30.6Q156.2 31.4 154.7 31.4Z M171.7 55.6 164.8 34.7H170.7L174.2 46.5Q174.5 47.5 174.8 48.8Q175.1 50.0 175.3 50.8Q175.5 50.0 175.7 48.8Q176.0 47.5 176.3 46.5L179.8 34.7H185.6L178.8 55.6Z M193.8 56.0Q190.6 56.0 188.8 54.3Q186.9 52.6 186.9 49.7Q186.9 46.5 189.1 44.8Q191.3 43.1 195.4 43.1H199.7V41.6Q199.7 40.4 198.9 39.6Q198.0 38.9 196.6 38.9Q195.3 38.9 194.4 39.5Q193.5 40.1 193.3 41.2H187.8Q188.1 38.0 190.6 36.2Q193.0 34.3 196.8 34.3Q200.8 34.3 203.1 36.3Q205.4 38.3 205.4 41.6V55.6H199.9V52.2H199.8Q199.5 53.7 198.3 54.6Q196.6 56.0 193.8 56.0ZM195.9 51.8Q197.6 51.8 198.7 50.9Q199.7 50.0 199.7 48.6V46.4H195.5Q194.2 46.4 193.4 47.1Q192.6 47.8 192.6 49.1Q192.6 50.3 193.5 51.1Q194.4 51.8 195.9 51.8Z M208.9 55.6V34.7H214.4V38.7H214.5Q214.8 37.0 215.9 35.9Q217.4 34.3 220.0 34.3Q223.0 34.3 224.9 36.5Q226.7 38.6 226.7 42.1V55.6H221.0V42.7Q221.0 41.1 220.2 40.2Q219.3 39.3 217.8 39.3Q216.2 39.3 215.4 40.2Q214.6 41.1 214.6 42.7V55.6Z"/></svg></div></div>
 <div id="app">
 
   <div id="topbar">
-    <h1 onclick="zhutTap_()">DM_CRM<span class="version-badge">v3.14 · pwa</span><span class="m-hdr-sig" id="hdrSig" hidden></span></h1>
+    <h1 onclick="zhutTap_()">DM_CRM<span class="version-badge">v3.15 · pwa</span><span class="m-hdr-sig" id="hdrSig" hidden></span></h1>
     <div class="m-topbar-right">
       <button type="button" class="m-theme-btn" id="themeToggle" onclick="toggleTheme()" title="Тема"></button>
     </div>
@@ -803,7 +816,37 @@
       </div>
     </div>
     <div id="boardBody"><div class="state-msg">Загрузка сделок…</div></div>
+    <div class="m-board-extras" id="boardExtras" hidden>
+      <button class="m-board-calls" type="button" onclick="switchTab('calls')"><strong>Звонки</strong><span id="boardCallsCount">—</span></button>
+      <section class="m-board-finance" aria-labelledby="boardFinanceTitle">
+        <h2 id="boardFinanceTitle">Финансы</h2>
+        <div class="m-board-finance-pair">
+          <button type="button" onclick="switchTab('purchase')"><span>Закупка</span><strong id="boardPurchaseAmount">—</strong><span id="boardPurchaseCount" hidden></span></button>
+          <button type="button" onclick="switchTab('debts')"><span>Остатки</span><strong id="boardDebtsAmount">—</strong><span>долг клиентов</span></button>
+        </div>
+        <button type="button" class="m-board-bonus" onclick="switchTab('bonus')"><span>Бонусы</span><strong id="boardBonusCount">—</strong></button>
+      </section>
+      <div class="m-board-shortcuts"><button type="button" onclick="openZhut_()">Жуть</button></div>
+      <section class="m-board-plan" aria-labelledby="boardPlanTitle">
+        <div class="m-plan-line"><strong id="boardPlanTitle">План</strong>
+          <div class="m-seg" id="boardPlanSeg" role="group" aria-label="Период плана">
+            <button type="button" data-period="month" aria-pressed="false" onclick="setBoardPlanPeriod_('month')">Месяц</button>
+            <button type="button" data-period="year" class="on" aria-pressed="true" onclick="setBoardPlanPeriod_('year')">Год</button>
+          </div>
+        </div>
+        <div id="boardPlanValues" aria-live="polite">
+          <div class="m-plan-line"><strong id="boardPlanAmount">—</strong><span class="summary-bar" id="boardPlanDate"></span></div>
+          <progress id="boardPlanProgress" value="0" max="100" aria-label="Выполнение плана" hidden></progress>
+          <div class="summary-bar" id="boardPlanStatus">Загрузка плана…</div>
+        </div>
+      </section>
+    </div>
     <button type="button" class="m-voice-logo" id="voiceLogo" onclick="openVoice_()" hidden><span class="vl-tag">// голосовой ассистент</span><span class="vl-row"><span class="vl-eq"><i></i><i></i><i></i><i></i><i></i></span><span class="vl-title">ДЖОВАННИ<span class="vl-cur">_</span></span></span><span class="vl-sub">&gt; что нам делать? куда бежать?</span></button>
+  </div>
+
+  <div id="callsView" hidden>
+    <div class="m-hero m-reg-hero"><div class="m-hero-title">Звонки</div><button class="m-gback" type="button" onclick="switchTab('board')">К сделкам</button></div>
+    <div id="callsBody"></div>
   </div>
 
   <!-- Экран «Закупка» (mobile-v2.4): все счета по всем сделкам -->
@@ -1097,18 +1140,18 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
   // здесь — переключатель и тинты групп. Ключ localStorage свой
   // (dmcrm_m_theme): у мобильной версии отдельный Apps Script проект.
   // Тема «Фирменная» (brand, v2.9–v2.11) убрана в v2.12 по просьбе
-  // пользователя; ключ хранения остался dmcrm_m_theme2 — сохранённое 'brand'
-  // скрипт в <head> сам заменит на Стекло (или Графит при тёмной системе).
+  // пользователя; ключ хранения остался dmcrm_m_theme3 — сохранённое 'brand'
+  // Песочная тема по умолчанию, выбор темы сохраняется после переключения.
   const THEME_CYCLE = ['glass', 'graphite', 'desert'];
   const THEME_ICON = { glass: '🫧', graphite: '◼️', desert: '🍁' };
-  const THEME_NAME = { glass: 'Стекло', graphite: 'Графит', desert: 'Осенняя' };
-  let CURRENT_THEME = document.documentElement.getAttribute('data-theme') || 'glass';
+  const THEME_NAME = { glass: 'Стекло', graphite: 'Графит', desert: 'Песочная' };
+  let CURRENT_THEME = document.documentElement.getAttribute('data-theme') || 'desert';
   function nextTheme_(theme) {
     return THEME_CYCLE[(THEME_CYCLE.indexOf(theme) + 1) % THEME_CYCLE.length];
   }
   // Цвет системной строки (Android / установленный PWA) — под фон темы.
   // <meta name="theme-color"> есть только в PWA-сборке, в Apps Script его нет.
-  const THEME_BAR_COLOR = { glass: '#eef0f8', graphite: '#121215', desert: '#f2e8d5' };
+  const THEME_BAR_COLOR = { glass: '#eef0f8', graphite: '#121215', desert: '#f1e7d5' };
   function updateThemeBtn_() {
     const bar = document.querySelector('meta[name="theme-color"]');
     if (bar) bar.setAttribute('content', THEME_BAR_COLOR[CURRENT_THEME] || '#eef0f8');
@@ -1120,7 +1163,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
   function toggleTheme() {
     CURRENT_THEME = nextTheme_(CURRENT_THEME);
     document.documentElement.setAttribute('data-theme', CURRENT_THEME);
-    try { localStorage.setItem('dmcrm_m_theme2', CURRENT_THEME); } catch (e) { console.error(e); }
+    try { localStorage.setItem('dmcrm_m_theme3', CURRENT_THEME); } catch (e) { console.error(e); }
     updateThemeBtn_();
     // тинты групп зашиты инлайном в разметку доски — перерисовать,
     // сохранив развёрнутые группы/этапы и скролл
@@ -1145,8 +1188,8 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
 
   // ---------- вкладки (mobile-v2.4) ----------
   const EDGE_SWIPE_PX = 24; // ширина зоны у левого края для жеста «назад» (iPhone)
-  const VIEW_IDS = ['boardView', 'purchaseView', 'bonusView', 'debtsView', 'zhutView'];
-  const VIEW_BY_TAB = { board: 'boardView', purchase: 'purchaseView', bonus: 'bonusView', debts: 'debtsView', zhut: 'zhutView' }; // zhut — без кнопки внизу
+  const VIEW_IDS = ['boardView', 'purchaseView', 'bonusView', 'debtsView', 'callsView', 'zhutView'];
+  const VIEW_BY_TAB = { board: 'boardView', purchase: 'purchaseView', bonus: 'bonusView', debts: 'debtsView', calls: 'callsView', zhut: 'zhutView' }; // zhut — без кнопки внизу
   let currentTab = 'board';
   // fromPopstate — переключение пришло из «назад» (историю не трогаем).
   function switchTab(tab, fromPopstate) {
@@ -1161,6 +1204,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     document.querySelectorAll('#tabbar .m-tab').forEach(function (b) { b.classList.toggle('on', b.dataset.tab === tab); });
     window.scrollTo(0, 0);
     if (REG[tab]) loadRegistry_(tab, true);
+    if (tab === 'calls') renderCalls_();
     if (!fromPopstate) navPush_({});
   }
 
@@ -1297,7 +1341,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     document.querySelectorAll('#' + kind + 'Seg button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === v); });
     renderRegistry_(kind);
   }
-  function isPurchaseDue_(p) { return p.amount > 0 && p.remainder > 0; }
+  function isPurchaseDue_(p) { return !p.cancel && p.remainder > 0; }
   function isBonusDue_(b) { return !b.noBonus && b.remainder > 0; }
   function isDebtDue_(d) { return debtRow_(d).due > 0; }
   function renderRegistry_(kind) {
@@ -1312,6 +1356,21 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
       badge.textContent = n > 99 ? '99+' : String(n);
       badge.hidden = !n;
     });
+    const purchase = REG.purchase.rows;
+    const canShowBalances = !GATE_ON || gateToken_();
+    const debts = canShowBalances ? REG.debts.rows : null;
+    const bonuses = canShowBalances ? REG.bonus.rows : null;
+    const unpaid = purchase ? purchase.filter(isPurchaseDue_) : [];
+    const balance = function (sum, row) { return sum + Math.max(0, Number(row.remainder) || 0); };
+    document.getElementById('boardPurchaseAmount').textContent = purchase ? boardMoney_(unpaid.reduce(balance, 0)) : '—';
+    const count = document.getElementById('boardPurchaseCount');
+    count.hidden = !purchase;
+    count.textContent = unpaid.length + ' ' + plural_(unpaid.length, 'неоплаченный счёт', 'неоплаченных счёта', 'неоплаченных счетов');
+    document.getElementById('boardDebtsAmount').textContent = debts ? boardMoney_(debts.reduce(balance, 0)) : '—';
+    document.getElementById('boardBonusCount').textContent = bonuses ? bonuses.filter(isBonusDue_).length + ' к выплате' : '—';
+  }
+  function boardMoney_(amount) {
+    return Math.abs(amount) >= 1e6 ? fmtMoneyShort(amount) : fmtMoney(amount);
   }
   // ---------- «Остатки» (mobile-v2.12) — как окно десктопа v4.42 ----------
   // «По графику должны» — схема оплаты 70/20/10: до цеха 70%, цех/монтаж 90%,
@@ -1429,7 +1488,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
   function renderPurchase_() {
     const r = REG.purchase;
     if (!r.rows) return;
-    const unpaid = r.rows.filter(function (p) { return !p.cancel && p.remainder > 0; });
+    const unpaid = r.rows.filter(isPurchaseDue_);
     document.getElementById('purchaseTotal').textContent = fmtMoney(unpaid.reduce(function (sum, p) { return sum + p.remainder; }, 0));
     PURCHASE_LIST = (r.filter === 'all' ? r.rows.slice() : unpaid)
       .sort(function (a, b) { return (b.seq || 0) - (a.seq || 0); });
@@ -1732,6 +1791,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
   }
 
   function showLoadError(err) {
+    document.getElementById('boardExtras').hidden = true;
     document.getElementById('boardBody').innerHTML =
       '<div class="state-msg">Не удалось загрузить данные.<br>' + esc(err && err.message ? err.message : err) +
       (IS_APPS_SCRIPT ? '' : '<br><br><button type="button" class="m-pwa-btn" onclick="loadBoard()">Повторить</button>' +
@@ -1806,6 +1866,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
   })();
   function showPwaSetup_() {
     document.getElementById('boardDash').hidden = true;
+    document.getElementById('boardExtras').hidden = true;
     document.getElementById('tabbar').hidden = true;
     document.getElementById('summaryBar').textContent = 'Нужна ссылка на веб-приложение';
     document.getElementById('boardBody').innerHTML =
@@ -1894,6 +1955,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
       clearTimeout(slowHint);
       setBusy_(false);
       startRegistries_();
+      loadBoardPlan_();
     });
   }
   // mobile-v2.24: реестры («Закупка», «Бонусы», «Остатки») — после доски:
@@ -1905,6 +1967,58 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     registriesStarted = true;
     loadRegistry_('purchase', false);
     if (!GATE_ON || gateToken_()) GATED_KINDS.forEach(function (k) { loadRegistry_(k, false); }); // с паролем — счётчики только после него
+  }
+
+  const BOARD_PLAN_MONTH = new Intl.DateTimeFormat('ru-RU', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const BOARD_MOSCOW_DAY = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Moscow', year: 'numeric', month: '2-digit', day: '2-digit' });
+  let boardPlan = null, boardPlanPeriod = 'year', boardPlanRefreshing = false;
+  function setBoardPlanPeriod_(period) {
+    boardPlanPeriod = period;
+    document.querySelectorAll('#boardPlanSeg button').forEach(function (button) {
+      const active = button.dataset.period === period;
+      button.classList.toggle('on', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+    renderBoardPlan_();
+  }
+  function renderBoardPlan_() {
+    if (!boardPlan) return;
+    const year = boardPlanPeriod === 'year';
+    const amount = year ? boardPlan.yearSum : boardPlan.monthSum;
+    const target = boardPlan.monthTarget * (year ? 12 : 1);
+    const pct = Math.max(0, Math.round(amount / target * 100));
+    document.getElementById('boardPlanAmount').textContent = boardMoney_(amount);
+    document.getElementById('boardPlanDate').textContent = year ? boardPlan.year : BOARD_PLAN_MONTH.format(new Date(boardPlan.month + '-01T00:00:00Z'));
+    document.getElementById('boardPlanStatus').textContent = pct + '% от ' + boardMoney_(target);
+    const progress = document.getElementById('boardPlanProgress');
+    progress.value = Math.min(pct, 100);
+    progress.hidden = false;
+  }
+  function loadBoardPlan_() {
+    if (boardPlanRefreshing || !(IS_APPS_SCRIPT || getApiUrl_())) return;
+    boardPlanRefreshing = true;
+    api('getBoardPlan').then(function (plan) {
+      boardPlan = plan;
+      renderBoardPlan_();
+    }).catch(function (err) {
+      console.error('getBoardPlan:', err);
+      if (!boardPlan) document.getElementById('boardPlanStatus').textContent = 'Не удалось загрузить план';
+    }).then(function () { boardPlanRefreshing = false; });
+  }
+  function renderCalls_() {
+    const today = BOARD_MOSCOW_DAY.format(new Date());
+    const calls = ALL_DEALS.filter(function (d) { return /^\d{4}-\d{2}-\d{2}$/.test(d.callDate || ''); })
+      .sort(function (a, b) { return a.callDate.localeCompare(b.callDate); });
+    const late = calls.filter(function (d) { return d.callDate < today; }).length;
+    document.getElementById('boardCallsCount').textContent = late ? 'Просрочено: ' + late : (calls.length ? 'Запланировано: ' + calls.length : 'Нет запланированных');
+    if (currentTab !== 'calls') return;
+    document.getElementById('callsBody').innerHTML = calls.length ? calls.map(function (d) {
+      const date = d.callDate.split('-').reverse().join('.');
+      const label = d.callDate < today ? 'Просрочен · ' + date : date;
+      return '<div class="m-section m-reg-item" data-deal="' + esc(d.id) + '" onclick="openDetail(this.dataset.deal)">' +
+        '<div class="m-reg-top"><span class="m-reg-name">' + esc(d.name || '—') + '</span></div>' +
+        '<div class="m-reg-meta">' + esc([label, d.stage, d.contractNo].filter(Boolean).join(' · ')) + '</div></div>';
+    }).join('') : '<div class="state-msg">Нет запланированных звонков</div>';
   }
 
   // ---------- доска (mobile-v2.13): группы → этапы кнопками → список ----------
@@ -1989,6 +2103,9 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     document.getElementById('summaryBar').textContent = totalCount + ' ' + plural_(totalCount, 'сделка', 'сделки', 'сделок') + ' · ' + fmtMoney(sumOf_(ALL_DEALS));
     const body = document.getElementById('boardBody');
     const q = boardSearchQuery.trim().toLowerCase();
+    const g = boardGroup && groupByName_(boardGroup);
+    document.getElementById('boardExtras').hidden = !!(q || g);
+    if ((!q && !g) || currentTab === 'calls') renderCalls_();
 
     // Поиск — общий список по всем этапам, с подписью этапа.
     if (q) {
@@ -2001,30 +2118,17 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
       return;
     }
 
-    const g = boardGroup && groupByName_(boardGroup);
     if (!g) {
       boardGroup = null;
-      // Экран групп. Сводка плашки — только по «своим» этапам группы
-      // (excludedFromGroupSum — как на десктопе v3.7.90).
-      body.innerHTML = STAGE_GROUPS.map(function (gr) {
-        const counted = gr.excludedFromGroupSum ? gr.stages.filter(function (s) { return gr.excludedFromGroupSum.indexOf(s) === -1; }) : gr.stages;
-        const groupDeals = ALL_DEALS.filter(function (d) { return counted.some(function (s) { return dealAtStage_(d, s); }); });
-        let meta = groupDeals.length + ' ' + plural_(groupDeals.length, 'сделка', 'сделки', 'сделок') + ' · ' + fmtMoneyShort(sumOf_(groupDeals));
-        if (GROUPS_WITH_REMAINDER.indexOf(gr.name) !== -1) {
-          meta += ' · остаток ' + fmtMoney(groupDeals.reduce(function (s, d) { return s + (Number(d.remainder) || 0); }, 0));
-        }
-        const archN = gr.stages.filter(function (s) { return COLLAPSIBLE_STAGES.indexOf(s) !== -1; })
-          .reduce(function (n, s) { return n + stageDeals_(s).length; }, 0);
-        const stagesLine = gr.stages.filter(function (s) { return COLLAPSIBLE_STAGES.indexOf(s) === -1; })
-          .map(function (s) { const n = stageDeals_(s).length; return n ? s + ' ' + n : ''; })
-          .concat(archN ? ['архив ' + archN] : []).filter(Boolean).join(' · ');
+      body.innerHTML = '<div class="m-board-groups">' + STAGE_GROUPS.map(function (gr) {
+        const counted = gr.stages.filter(function (s) { return !(gr.excludedFromGroupSum || []).includes(s); });
+        const deals = ALL_DEALS.filter(function (d) { return counted.some(function (s) { return dealAtStage_(d, s); }); });
+        const count = deals.length + ' ' + plural_(deals.length, 'сделка', 'сделки', 'сделок');
         return '<div class="m-group" style="--gc:' + gr.color + '; --gc-light:' + themeTint_(gr) + ';">' +
-          '<div class="m-group-strip" onclick="openGroup_(\'' + esc(gr.name) + '\')">' +
-          '<div class="g-top"><div class="title">' + esc(gr.name) + '</div><div class="chev">›</div></div>' +
-          '<div class="g-meta">' + esc(meta) + '</div>' +
-          (stagesLine ? '<div class="g-meta m-g-stages">' + esc(stagesLine) + '</div>' : '') +
-          '</div></div>';
-      }).join('') || '<div class="state-msg">Сделок пока нет</div>';
+          '<button type="button" class="m-group-strip" data-group="' + esc(gr.name) + '" onclick="openGroup_(this.dataset.group)">' +
+          '<span class="title">' + esc(gr.name) + '</span><span class="g-total">' + esc(boardMoney_(sumOf_(deals))) + '</span>' +
+          '<span class="g-count">' + esc(count) + '</span></button></div>';
+      }).join('') + '</div>';
       return;
     }
 
@@ -3137,6 +3241,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     if (r.rows) renderRegistry_(k); // экран готов заранее — открывается сразу
   });
   setInterval(function () { backgroundRefresh(false); }, REFRESH_MS);
+  setInterval(loadBoardPlan_, 60000);
 
   if (!IS_APPS_SCRIPT) {
     try { history.replaceState(navSnapshot_(), ''); } catch (e) { console.error(e); }
