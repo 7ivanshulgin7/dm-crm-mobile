@@ -98,6 +98,33 @@
   .m-release-footer .m-release-mark { display: block; width: 13px; height: 15px; }
   .m-wallet-balance { font-variant-numeric: tabular-nums; white-space: nowrap; }
   .m-wallet-balance.negative { color: var(--alert); }
+  .m-wallet-group { margin: 10px 12px; }
+  .m-wallet-group h2 { font-size: 14px; margin: 0 2px 6px; }
+  .m-wallet-rows { background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
+  .m-wallet-row { padding: 8px 10px; }
+  .m-wallet-row + .m-wallet-row { border-top: 1px solid var(--border); }
+  .m-wallet-total { margin: 10px 12px; padding: 12px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
+  .m-wallet-total .m-wallet-balance { font-size: 20px; }
+  #walletView:has(.m-wallet-safe) { display: flex; flex-direction: column; }
+  #walletBody:has(.m-wallet-safe) { flex: 1; display: grid; place-items: center; padding: 12px 18px; }
+  .m-wallet-safe { position: relative; width: min(100%, 290px); margin: 0; padding: 14px 17px 12px; text-align: center; border: 2px solid var(--border); border-radius: 19px; box-shadow: inset 0 0 0 4px var(--bg); }
+  .m-wallet-safe::before, .m-wallet-safe::after { content: ""; position: absolute; left: -5px; width: 9px; height: 21px; border: 1px solid var(--border); border-radius: 3px; background: var(--panel-bg); pointer-events: none; }
+  .m-wallet-safe::before { top: 21%; }
+  .m-wallet-safe::after { bottom: 21%; }
+  .m-wallet-safe-lock { position: relative; display: block; margin: 0 auto 4px; width: 32px; height: 32px; color: var(--accent); border: 1px solid var(--border); border-radius: 50%; background: var(--bg); }
+  .m-wallet-safe-lock::before { content: ""; position: absolute; top: 6px; left: 10px; width: 10px; height: 10px; border: 2px solid currentColor; border-radius: 6px 6px 0 0; }
+  .m-wallet-safe-lock::after { content: ""; position: absolute; inset: 13px 7px 7px; border-radius: 3px; background: currentColor; }
+  .m-wallet-safe .m-pwa-setup-title { margin: 2px 0 6px; }
+  .m-wallet-safe #walletPassword { text-align: center; letter-spacing: .16em; margin: 0 0 6px; }
+  .m-wallet-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 6px; }
+  .m-wallet-pad button { min-height: 44px; padding: 0; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 8px; font: 600 17px system-ui; cursor: pointer; }
+  .m-wallet-pad button:active { background: var(--badge-bg); }
+  .m-wallet-pad .m-wallet-enter { background: var(--seg-active); color: var(--seg-active-text); font-size: 13px; }
+  .m-wallet-keyboard { min-height: 36px; padding: 0 6px; margin-top: 3px; color: var(--link); border: 0; background: none; font: inherit; cursor: pointer; }
+  @media (max-height: 620px) {
+    #walletBody:has(.m-wallet-safe) { padding-block: 5px; }
+    .m-wallet-safe { padding-block: 9px 5px; }
+  }
   .m-release-version { font-variant-numeric: tabular-nums; }
   html[data-build="pwa"] .m-pwa-heading { display: flex; align-items: center; gap: 4px; }
   .m-pwa-back { min-width: 36px; min-height: 44px; border: 0; padding: 0; background: transparent; color: var(--link); font: 400 24px/1 system-ui; cursor: pointer; }
@@ -703,7 +730,7 @@ undefined  .m-tab {
 <div id="app">
 
   <div id="topbar">
-    <h1 onclick="zhutTap_()">DM_CRM<span class="version-badge">v3.21 · pwa</span><span class="m-hdr-sig" id="hdrSig" hidden></span></h1>
+    <h1 onclick="zhutTap_()">DM_CRM<span class="version-badge">v3.22 · pwa</span><span class="m-hdr-sig" id="hdrSig" hidden></span></h1>
     <div class="m-topbar-right">
       <button type="button" class="m-theme-btn" data-theme-toggle onclick="openThemePicker_()" aria-haspopup="dialog" title="Тема"></button>
     </div>
@@ -947,7 +974,7 @@ undefined  .m-tab {
     </button>
   </nav>
   <footer class="m-release-footer m-pwa-only">
-    <svg class="m-release-mark" viewBox="0 -18 86 101" role="img" aria-label="itivan"><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160"><polyline stroke="none" points="64,-20 150,172 236,-20" fill="none" stroke-width="42"/><polyline points="64,-20 150,172 236,-20" fill="none" stroke="#FF2E93" stroke-width="30"/></svg><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160" style="overflow:visible"><g style="fill:var(--bg);stroke:var(--bg)" stroke-width="20" stroke-linejoin="round"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g><g fill="currentColor"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g></svg></svg><span>DM CRM</span><span class="m-release-version">v3.21</span>
+    <svg class="m-release-mark" viewBox="0 -18 86 101" role="img" aria-label="itivan"><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160"><polyline stroke="none" points="64,-20 150,172 236,-20" fill="none" stroke-width="42"/><polyline points="64,-20 150,172 236,-20" fill="none" stroke="#FF2E93" stroke-width="30"/></svg><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160" style="overflow:visible"><g style="fill:var(--bg);stroke:var(--bg)" stroke-width="20" stroke-linejoin="round"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g><g fill="currentColor"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g></svg></svg><span>DM CRM</span><span class="m-release-version">v3.22</span>
   </footer>
 </div>
 <script>
@@ -2189,12 +2216,54 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
   }
   function lockWallet_(error) {
     clearWallet_();
+    const digits = '123456789'.split('').map(function (key) {
+      return '<button type="button" data-key="' + key + '" onclick="walletPadKey_(this.dataset.key)">' + key + '</button>';
+    }).join('');
     document.getElementById('walletBody').innerHTML =
-      '<form class="m-pwa-setup" onsubmit="submitWalletPassword_(event)">' +
+      '<form class="m-pwa-setup m-wallet-safe" onsubmit="submitWalletPassword_(event)">' +
+      '<span class="m-wallet-safe-lock" aria-hidden="true"></span>' +
       '<label class="m-pwa-setup-title" for="walletPassword">Пароль доступа</label>' +
-      '<input type="password" id="walletPassword" autocomplete="off" autocapitalize="none" spellcheck="false" required>' +
+      '<input type="password" id="walletPassword" inputmode="none" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="128" required>' +
       (error ? '<div class="m-pwa-setup-err" role="alert">' + esc(error) + '</div>' : '') +
-      '<button type="submit" class="m-pwa-btn">Показать остатки</button></form>';
+      '<div class="m-wallet-pad" role="group" aria-label="Цифровая клавиатура">' + digits +
+      '<button type="button" data-key="erase" onclick="walletPadKey_(this.dataset.key)" aria-label="Стереть последний знак">⌫</button>' +
+      '<button type="button" data-key="0" onclick="walletPadKey_(this.dataset.key)">0</button>' +
+      '<button type="submit" class="m-wallet-enter">Войти</button></div>' +
+      '<button type="button" class="m-wallet-keyboard" onclick="showWalletKeyboard_()">Клавиатура</button></form>';
+  }
+  function walletPadKey_(key) {
+    const input = document.getElementById('walletPassword');
+    if (key === 'erase') input.value = input.value.slice(0, -1);
+    else if (/^[0-9]$/.test(key) && input.value.length < 128) input.value += key;
+  }
+  function showWalletKeyboard_() {
+    const input = document.getElementById('walletPassword');
+    input.inputMode = 'text';
+    input.focus();
+  }
+  function walletBalanceHtml_(value) {
+    return '<strong class="m-wallet-balance' + (value < 0 ? ' negative' : '') + '">' + esc(WALLET_CURRENCY.format(value)) + '</strong>';
+  }
+  function walletRowsHtml_(rows) {
+    return '<div class="m-wallet-rows">' + rows.map(function (wallet) {
+      const date = wallet.updatedDate ? '<span class="m-reg-meta">' + esc(wallet.updatedDate) + '</span>' : '';
+      return '<div class="m-wallet-row"><div class="m-reg-top"><strong class="m-reg-name">' + esc(wallet.name) +
+        '</strong>' + walletBalanceHtml_(wallet.balance) + '</div>' + date + '</div>';
+    }).join('') + '</div>';
+  }
+  function walletSnapshotHtml_(snapshot) {
+    const groups = [['cash', 'Касса'], ['operations', 'Операционные кошельки'], ['review', 'Уточнить'], ['other', 'Другие кошельки']];
+    const balance = typeof snapshot.balance === 'number' ?
+      '<div class="m-wallet-total m-reg-top"><strong>Баланс всего</strong>' + walletBalanceHtml_(snapshot.balance) + '</div>' : '';
+    const wallets = groups.map(function (group) {
+      const rows = snapshot.wallets.filter(function (wallet) { return (wallet.group || 'other') === group[0]; });
+      return rows.length ? '<section class="m-wallet-group"><h2>' + group[1] + '</h2>' + walletRowsHtml_(rows) + '</section>' : '';
+    }).join('');
+    const debts = Array.isArray(snapshot.debts) ?
+      '<section class="m-wallet-group"><h2>Долги</h2><div class="m-wallet-rows m-wallet-row m-reg-top"><strong>Долги всего</strong>' +
+      walletBalanceHtml_(snapshot.debtTotal) + '</div>' + (snapshot.debts.length ? walletRowsHtml_(snapshot.debts) : '') + '</section>' : '';
+    return balance + wallets + debts + '<p class="state-msg">Данные получены из ДДС: ' +
+      esc(WALLET_READ_TIME.format(new Date(snapshot.readAt))) + '</p>';
   }
   async function submitWalletPassword_(event) {
     event.preventDefault();
@@ -2208,12 +2277,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
       const snapshot = await api('mobileWalletBalances', { password: password });
       if (currentTab !== 'wallet' || request !== walletRequest || document.hidden) return;
       document.getElementById('walletLock').hidden = false;
-      document.getElementById('walletBody').innerHTML = snapshot.wallets.map(function (wallet) {
-        const date = wallet.updatedDate ? '<span class="m-reg-meta">' + esc(wallet.updatedDate) + '</span>' : '';
-        return '<article class="m-section m-reg-item"><div class="m-reg-top"><strong class="m-reg-name">' + esc(wallet.name) +
-          '</strong><strong class="m-wallet-balance' + (wallet.balance < 0 ? ' negative' : '') + '">' +
-          esc(WALLET_CURRENCY.format(wallet.balance)) + '</strong></div>' + date + '</article>';
-      }).join('') + '<p class="state-msg">Данные получены из ДДС: ' + esc(WALLET_READ_TIME.format(new Date(snapshot.readAt))) + '</p>';
+      document.getElementById('walletBody').innerHTML = walletSnapshotHtml_(snapshot);
     } catch (err) {
       if (currentTab === 'wallet' && request === walletRequest && !document.hidden) {
         lockWallet_(WALLET_ERRORS[err.message] || 'Не удалось загрузить остатки.');
