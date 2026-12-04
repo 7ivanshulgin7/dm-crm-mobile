@@ -186,9 +186,6 @@
   .m-board-finance-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
   .m-board-calls { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 10px; color: var(--text); background: var(--card); font: inherit; text-align: left; cursor: pointer; }
   .m-board-calls span { font-size: 12px; color: var(--muted); }
-  .m-board-inbox { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-  html:not([data-build="pwa"]) .m-board-inbox { grid-template-columns: 1fr; }
-  .m-board-inbox .m-board-calls { flex-wrap: wrap; justify-content: flex-start; gap: 2px 7px; }
   .m-mail-row { display: block; width: calc(100% - 24px); color: var(--text); font: inherit; text-align: left; overflow-wrap: anywhere; }
   .m-mail-row .m-reg-meta { display: block; }
   .m-mail-body { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
@@ -198,14 +195,14 @@
   .m-board-shortcuts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin: 5px 0; }
   .m-board-shortcuts button { display: grid; justify-items: center; align-content: center; gap: 3px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--link); padding: 3px 2px; min-height: 44px; font: 11px/1.2 system-ui; cursor: pointer; }
   .m-board-shortcuts svg { width: 16px; height: 16px; }
-  .m-board-plan { padding: 9px 10px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
+  .m-board-plan { padding-block: 9px; flex-shrink: 0; }
   .m-plan-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .m-board-plan .m-seg { margin: 0; }
   .m-board-plan progress { display: block; width: 100%; height: 6px; margin: 5px 0; accent-color: var(--accent); }
   .m-board-plan .m-seg button { min-height: 36px; }
-  .m-plan-chart { display: block; width: 100%; height: 72px; margin: 4px 0; padding: 0; border: 0; background: none; color: inherit; }
+  .m-plan-chart { display: block; width: 100%; height: clamp(48px, 10svh, 80px); margin: 4px 0; padding: 0; border: 0; background: none; color: inherit; }
   .m-plan-chart svg { width: 100%; height: 100%; display: block; }
-  .m-plan-axis { display: flex; justify-content: space-between; gap: 3px; color: var(--muted); font-size: 10.5px; }
+  .m-plan-axis { display: flex; justify-content: space-between; gap: 3px; height: 14px; color: var(--muted); font-size: 10.5px; line-height: 14px; }
   .m-plan-chart line, .m-plan-chart polyline { fill: none; vector-effect: non-scaling-stroke; }
   .m-plan-chart .plan-target { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; opacity: .7; }
   .m-plan-chart .plan-bar { fill: var(--muted); fill-opacity: .58; }
@@ -224,33 +221,29 @@
   html[data-build="pwa"] #boardView:is(.m-home, .m-searching) { min-height: 0; padding-bottom: 0; }
   html[data-build="pwa"] #boardView.m-home { overflow-y: auto; }
   html[data-build="pwa"] .m-home :is(#boardDash, #boardBody, #boardExtras), .m-searching #boardDash { flex-shrink: 0; }
-  html[data-build="pwa"] .m-home .m-board-plan { flex: 1; min-height: 118px; display: flex; flex-direction: column; }
-  html[data-build="pwa"] .m-searching #boardBody { flex: 1; overflow-y: auto; }
+  html[data-build="pwa"] .m-searching #boardBody { flex: 1; min-height: 0; overflow-y: auto; }
   html[data-build="pwa"]:has(#boardView.m-searching:not([hidden]) #boardSearch:focus) .m-release-footer { display: none; }
-  html[data-build="pwa"] .m-home #boardPlanValues { flex: 1; display: flex; flex-direction: column; min-height: 0; }
-  html[data-build="pwa"] .m-home .m-plan-chart { flex: 1; min-height: 26px; height: auto; }
-  html[data-build="pwa"] .m-home .m-plan-chart svg { min-height: 0; }
   @media (max-height: 700px) {
     html[data-build="pwa"] .m-home .m-board-groups { margin-top: 2px; gap: 4px; }
     html[data-build="pwa"] .m-home .m-group-strip { min-height: 42px; padding-block: 5px; }
-    html[data-build="pwa"] .m-home #boardDash { padding-top: 4px; }
+    html[data-build="pwa"] #boardDash { padding-top: 4px; }
     html[data-build="pwa"] .m-home #boardExtras { margin-top: 5px; }
     html[data-build="pwa"] .m-home .m-board-finance { margin-top: 5px; }
     html[data-build="pwa"] .m-home .m-board-finance button { padding-block: 4px; gap: 2px; }
-    html[data-build="pwa"] .m-home .m-board-plan { padding-block: 5px; }
-    html[data-build="pwa"] .m-home .m-board-plan .m-seg button { min-height: 30px; padding-block: 4px; }
+    html[data-build="pwa"] #boardPlan { padding-block: 5px; }
+    html[data-build="pwa"] #boardPlan .m-seg button { min-height: 30px; padding-block: 4px; }
   }
   @media (max-height: 620px) {
-    html[data-build="pwa"] .m-home #boardDash { padding-bottom: 2px; }
+    html[data-build="pwa"] #boardDash { padding-bottom: 2px; }
     html[data-build="pwa"] .m-home .m-group-strip { min-height: 40px; }
     html[data-build="pwa"] .m-home .m-board-calls { padding-block: 3px; }
     html[data-build="pwa"] .m-home .m-board-finance h2 { margin-bottom: 4px; }
     html[data-build="pwa"] .m-home .m-board-finance button span { font-size: 11px; }
     html[data-build="pwa"] .m-home .m-board-finance .m-board-bonus { min-height: 38px; margin-top: 4px; }
     html[data-build="pwa"] .m-home .m-board-shortcuts { margin-block: 4px; }
-    html[data-build="pwa"] .m-home .m-board-plan progress { display: none; }
-    html[data-build="pwa"] .m-home .m-plan-axis { display: none; }
-    html[data-build="pwa"] .m-home .m-board-plan .m-seg button { min-height: 26px; }
+    html[data-build="pwa"] #boardPlan progress { display: none; }
+    html[data-build="pwa"] #boardPlanAxis { display: none; }
+    html[data-build="pwa"] #boardPlan .m-seg button { min-height: 26px; }
   }
   .m-board-finance button { display: grid; gap: 3px; min-height: 44px; padding: 7px 9px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
   .m-board-finance button span { font-size: 12px; color: var(--muted); }
@@ -427,7 +420,8 @@
   .m-pwa-btn.secondary { background: transparent; color: var(--accent); border-color: var(--border); }
   html[data-theme="sand-dark"] .m-pwa-btn:not(.secondary) { color: #121215; }
   body.m-busy .summary-bar::after { content: ' · обновляется…'; color: var(--accent); font-weight: 600; }
-  html[data-build="pwa"] body.m-offline #boardDash::after { content: "Нет связи"; grid-column: 1 / -1; padding-inline: 2px; color: var(--muted); font-size: 12px; }
+  html[data-build="pwa"] #boardDash { position: relative; }
+  html[data-build="pwa"] body.m-offline #boardDash:not([hidden])::after { content: "Нет связи"; position: absolute; inset: 3px 8px auto auto; padding-inline: 2px; background: var(--card); color: var(--muted); font-size: 10px; line-height: 1; pointer-events: none; }
   body.m-offline .summary-bar::after { content: ' · нет связи'; color: #c0392b; font-weight: 600; }
   /* бегущая полоска под шапкой, пока идёт запрос (mobile-v2.3) */
   body.m-busy #topbar::after {
@@ -699,14 +693,19 @@ undefined  .m-tab {
   /* mobile-v2.27: заставка при запуске (как в «Монетках»): лого всплывает, блик, гаснет ~1 с; убирается из DOM в init */
   .m-launch { position: fixed; inset: 0; z-index: 998; overflow: hidden; background: var(--bg); pointer-events: none; }
   .m-launch.assembling { background: transparent; }
-  .m-launch-agent { --agent-color: #536440; position: absolute; top: 0; left: 0; color: white; font-size: 11px; }
+  .m-launch-agent { --agent-color: #536440; position: absolute; inset: 0; }
+  .m-launch-outline { position: absolute; border: 1px solid var(--agent-color); background: color-mix(in srgb, var(--agent-color) 12%, transparent); }
+  .m-launch-cursor { position: absolute; z-index: 1; top: 0; left: 0; color: white; font-size: 11px; }
+  .m-launch-target { opacity: 0; }
   .m-launch-agent:nth-child(2) { --agent-color: #a65436; }
   .m-launch-agent:nth-child(3) { --agent-color: #426a9c; }
   .m-launch-agent:nth-child(4) { --agent-color: #79549d; }
-  .m-launch-agent::before { content: ""; display: block; width: 15px; height: 20px; background: var(--agent-color); clip-path: polygon(0 0,100% 64%,57% 68%,73% 96%,53% 100%,37% 73%,0 100%); }
-  .m-launch-agent b { position: absolute; top: 14px; left: 11px; padding: 3px 6px; border-radius: 4px; background: var(--agent-color); }
+  .m-launch-cursor::before { content: ""; display: block; width: 15px; height: 20px; background: var(--agent-color); clip-path: polygon(0 0,100% 64%,57% 68%,73% 96%,53% 100%,37% 73%,0 100%); }
+  .m-launch-cursor b { position: absolute; top: 14px; left: 11px; padding: 3px 6px; border-radius: 4px; background: var(--agent-color); }
   .m-launch-status { position: absolute; bottom: max(14px, env(safe-area-inset-bottom, 0px)); inset-inline: 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); font-size: 13px; }
   .m-launch-status::after { content: ""; display: block; height: 3px; margin-top: 6px; background: var(--accent); border-radius: 3px; transform-origin: left; animation: m-launch-pace 1s ease-in-out infinite alternate; }
+  .m-launch.assembling .m-launch-status::after { display: none; }
+  .m-launch-meter { display: block; width: 100%; height: 4px; margin-top: 6px; accent-color: var(--accent); }
   @keyframes m-launch-pace { from { transform: scaleX(.15); } to { transform: scaleX(1); } }
   @media (prefers-reduced-motion: reduce) { .m-launch-status::after { animation: none; } }
   #splash{position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:var(--bg);color:var(--text);pointer-events:none;animation:spl-out .28s ease-in .78s forwards}
@@ -759,16 +758,16 @@ undefined  .m-tab {
 </head>
 <body>
 <div class="m-launch m-pwa-only" id="boardLaunch" hidden aria-hidden="true">
-  <span class="m-launch-agent"><b>Таня</b></span>
-  <span class="m-launch-agent"><b>Ваня</b></span>
-  <span class="m-launch-agent"><b>Сергей</b></span>
-  <span class="m-launch-agent"><b>Лёша</b></span>
-  <strong class="m-launch-status">Загружаем CRM…</strong>
+  <div class="m-launch-agent"><i class="m-launch-outline" hidden></i><span class="m-launch-cursor"><b>Таня</b></span></div>
+  <div class="m-launch-agent"><i class="m-launch-outline" hidden></i><span class="m-launch-cursor"><b>Ваня</b></span></div>
+  <div class="m-launch-agent"><i class="m-launch-outline" hidden></i><span class="m-launch-cursor"><b>Сергей</b></span></div>
+  <div class="m-launch-agent"><i class="m-launch-outline" hidden></i><span class="m-launch-cursor"><b>Лёша</b></span></div>
+  <div class="m-launch-status"><strong>Загружаем CRM…</strong><progress class="m-launch-meter" value="0" max="1" hidden></progress></div>
 </div>
 <div id="app">
 
   <div id="topbar">
-    <h1 onclick="zhutTap_()">DM_CRM<span class="version-badge">v3.27 · pwa</span><span class="m-hdr-sig" id="hdrSig" hidden></span></h1>
+    <h1 onclick="zhutTap_()">DM_CRM<span class="version-badge">v3.28 · pwa</span><span class="m-hdr-sig" id="hdrSig" hidden></span></h1>
   </div>
   <div id="marquee-mobile"></div>
 
@@ -787,9 +786,9 @@ undefined  .m-tab {
       </div>
       <div id="boardPlanValues" aria-live="polite">
         <div class="m-plan-line"><strong id="boardPlanAmount">—</strong><span class="summary-bar" id="boardPlanDate"></span></div>
-        <div class="m-plan-chart" id="boardPlanChart" hidden></div>
-        <div class="m-plan-axis" id="boardPlanAxis" aria-hidden="true" hidden></div>
-        <progress id="boardPlanProgress" value="0" max="100" aria-label="Выполнение плана" hidden></progress>
+        <div class="m-plan-chart" id="boardPlanChart"></div>
+        <div class="m-plan-axis" id="boardPlanAxis" aria-hidden="true"></div>
+        <progress id="boardPlanProgress" value="0" max="100" aria-label="Выполнение плана"></progress>
         <div class="summary-bar" id="boardPlanStatus">Загрузка плана…</div>
       </div>
     </section>
@@ -805,10 +804,6 @@ undefined  .m-tab {
     </div>
     <div id="boardBody"><div class="state-msg">Загрузка сделок…</div></div>
     <div class="m-board-extras" id="boardExtras" hidden>
-      <div class="m-board-inbox">
-        <button class="m-board-calls" type="button" onclick="switchTab('calls')"><strong>Звонки</strong><span id="boardCallsCount">—</span></button>
-        <button class="m-board-calls m-pwa-only" type="button" onclick="switchTab('mail')"><strong>Почта</strong></button>
-      </div>
       <section class="m-board-finance" aria-labelledby="boardFinanceTitle">
         <h2 id="boardFinanceTitle">Финансы</h2>
         <div class="m-board-finance-pair">
@@ -1001,7 +996,7 @@ undefined  .m-tab {
     </button>
   </nav>
   <footer class="m-release-footer m-pwa-only">
-    <svg class="m-release-mark" viewBox="0 -18 86 101" role="img" aria-label="itivan"><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160"><polyline stroke="none" points="64,-20 150,172 236,-20" fill="none" stroke-width="42"/><polyline points="64,-20 150,172 236,-20" fill="none" stroke="#FF2E93" stroke-width="30"/></svg><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160" style="overflow:visible"><g style="fill:var(--bg);stroke:var(--bg)" stroke-width="20" stroke-linejoin="round"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g><g fill="currentColor"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g></svg></svg><span>DM CRM</span><span class="m-release-version">v3.27</span>
+    <svg class="m-release-mark" viewBox="0 -18 86 101" role="img" aria-label="itivan"><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160"><polyline stroke="none" points="64,-20 150,172 236,-20" fill="none" stroke-width="42"/><polyline points="64,-20 150,172 236,-20" fill="none" stroke="#FF2E93" stroke-width="30"/></svg><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160" style="overflow:visible"><g style="fill:var(--bg);stroke:var(--bg)" stroke-width="20" stroke-linejoin="round"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g><g fill="currentColor"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g></svg></svg><span>DM CRM</span><span class="m-release-version">v3.28</span>
   </footer>
 </div>
 <script>
@@ -1934,6 +1929,10 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
   // Новая доска пришла: сохранить и перерисовать (если изменилась),
   // не сворачивая открытые группы и не сбрасывая скролл.
   function applyFreshBoard_(deals) {
+    if (boardLaunchAssembly) {
+      boardLaunchAssembly.then(function () { applyFreshBoard_(deals); });
+      return;
+    }
     saveBoardCache_(deals);
     setOffline_(false);
     prefetchDetails_();
@@ -1952,43 +1951,81 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
   const boardLaunch = document.getElementById('boardLaunch');
   const launchMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let boardLaunchStarted = false;
+  let boardLaunchAssembly = null;
   function startBoardLaunch_() {
     if (IS_APPS_SCRIPT || boardLaunchStarted || launchMotion.matches || typeof boardLaunch.animate !== 'function') return;
     boardLaunchStarted = true;
     boardLaunch.hidden = false;
-    const agents = Array.from(boardLaunch.querySelectorAll('.m-launch-agent'));
-    agents.forEach(function (agent, i) {
+    const cursors = boardLaunch.querySelectorAll('.m-launch-cursor');
+    cursors.forEach(function (cursor, i) {
       const x = (0.12 + (i % 2) * 0.48) * innerWidth, y = (0.2 + i * 0.14) * innerHeight;
-      agent.style.transform = 'translate(' + x + 'px,' + y + 'px)';
-      agent.animate([{ transform: agent.style.transform }, { transform: 'translate(' + (x + 25) + 'px,' + (y + 22) + 'px)' }],
+      cursor.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+      cursor.animate([{ transform: cursor.style.transform }, { transform: 'translate(' + (x + 25) + 'px,' + (y + 22) + 'px)' }],
         { duration: 850, delay: -i * 170, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' });
     });
   }
   function finishBoardLaunch_(ready) {
-    if (boardLaunch.hidden || boardLaunch.classList.contains('assembling')) return;
-    const agents = Array.from(boardLaunch.querySelectorAll('.m-launch-agent'));
-    const positions = agents.map(function (agent) { return agent.getBoundingClientRect(); });
-    agents.forEach(function (agent) { agent.getAnimations().forEach(function (animation) { animation.cancel(); }); });
+    if (boardLaunch.hidden || boardLaunchAssembly) return;
+    const agents = Array.from(boardLaunch.querySelectorAll('.m-launch-agent'), function (agent) {
+      const cursor = agent.querySelector('.m-launch-cursor');
+      const from = getComputedStyle(cursor).transform;
+      cursor.getAnimations().forEach(function (animation) { animation.cancel(); });
+      cursor.style.transform = from;
+      return { cursor: cursor, outline: agent.querySelector('.m-launch-outline') };
+    });
     if (!ready || launchMotion.matches || currentTab !== 'board' || detailOpen) { boardLaunch.hidden = true; return; }
+    const targets = Array.from(document.querySelectorAll(
+      '#boardPlan, #boardDash .m-dash-search, #boardBody .m-group-strip, #boardExtras .m-board-finance, #boardExtras .m-board-shortcuts button'
+    )).filter(function (target) {
+      const rect = target.getBoundingClientRect();
+      return rect.width && rect.height && rect.bottom > 0 && rect.top < innerHeight;
+    });
+    if (!targets.length) { boardLaunch.hidden = true; return; }
+
+    const board = document.getElementById('boardView');
+    const wasInert = board.inert;
+    board.inert = true;
+    targets.forEach(function (target) { target.classList.add('m-launch-target'); });
     boardLaunch.classList.add('assembling');
-    boardLaunch.querySelector('.m-launch-status').textContent = 'Собираем доску…';
-    const targets = document.querySelectorAll('#boardPlan, #boardBody .m-group, #boardExtras, #boardDash');
-    const reveals = Array.from(targets, function (target, i) {
-      const delay = Math.floor(i / agents.length) * 280;
-      return target.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, delay: delay + 120, fill: 'backwards' });
-    });
-    agents.forEach(function (agent, i) {
-      const from = positions[i];
-      const frames = [{ transform: 'translate(' + from.left + 'px,' + from.top + 'px)' }];
+    boardLaunch.querySelector('.m-launch-status strong').textContent = 'Собираем доску…';
+    const meter = boardLaunch.querySelector('.m-launch-meter');
+    meter.max = targets.length;
+    meter.hidden = false;
+    const point = function (x, y) { return 'translate(' + x + 'px,' + y + 'px)'; };
+
+    const jobs = agents.map(async function ({ cursor, outline }, i) {
       for (let j = i; j < targets.length; j += agents.length) {
-        const rect = targets[j].getBoundingClientRect();
-        frames.push({ transform: 'translate(' + Math.max(12, Math.min(rect.right - 72, innerWidth - 80)) + 'px,' + Math.max(8, rect.top + 6) + 'px)' });
+        const target = targets[j];
+        const rect = target.getBoundingClientRect();
+        const start = point(rect.left, rect.top);
+        await cursor.animate([{ transform: cursor.style.transform }, { transform: start }],
+          { duration: 135, easing: 'ease-out' }).finished;
+        cursor.style.transform = start;
+
+        const end = point(rect.right, rect.bottom);
+        const size = { width: rect.width + 'px', height: rect.height + 'px' };
+        Object.assign(outline.style, {
+          left: rect.left + 'px', top: rect.top + 'px', width: '0px', height: '0px',
+          borderRadius: getComputedStyle(target).borderRadius
+        });
+        outline.hidden = false;
+        const drawing = { duration: 235, easing: 'ease-in-out', fill: 'forwards' };
+        const frame = outline.animate([{ width: '0px', height: '0px' }, size], drawing);
+        const movement = cursor.animate([{ transform: start }, { transform: end }], drawing);
+        await Promise.all([frame.finished, movement.finished]);
+        cursor.style.transform = end;
+        frame.cancel();
+        movement.cancel();
+        outline.hidden = true;
+        target.classList.remove('m-launch-target');
+        meter.value += 1;
       }
-      agent.animate(frames, { duration: 600, easing: 'ease-in-out', fill: 'forwards' });
     });
-    Promise.allSettled(reveals.map(function (animation) { return animation.finished; })).then(function () {
+    boardLaunchAssembly = Promise.allSettled(jobs).then(function () {
+      targets.forEach(function (target) { target.classList.remove('m-launch-target'); });
+      board.inert = wasInert;
       boardLaunch.hidden = true;
-      agents.forEach(function (agent) { agent.getAnimations().forEach(function (animation) { animation.cancel(); }); });
+      boardLaunchAssembly = null;
     });
   }
 
@@ -2116,9 +2153,6 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     const today = BOARD_MOSCOW_DAY.format(new Date());
     const calls = ALL_DEALS.filter(function (d) { return /^\d{4}-\d{2}-\d{2}$/.test(d.callDate || ''); })
       .sort(function (a, b) { return a.callDate.localeCompare(b.callDate); });
-    const late = calls.filter(function (d) { return d.callDate < today; }).length;
-    document.getElementById('boardCallsCount').textContent = late ? 'Просрочено: ' + late : (calls.length ? 'Запланировано: ' + calls.length : 'Нет запланированных');
-    if (currentTab !== 'calls') return;
     document.getElementById('callsBody').innerHTML = calls.length ? calls.map(function (d) {
       const date = d.callDate.split('-').reverse().join('.');
       const label = d.callDate < today ? 'Просрочен · ' + date : date;
@@ -2228,7 +2262,8 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     WALLET_PASSWORD_INVALID: 'Пароль неверный.',
     WALLET_LOCKED: 'Слишком много неверных попыток. Попробуйте позже.',
     WALLET_TRY_AGAIN: 'Сервер занят. Попробуйте ещё раз.',
-    WALLET_SOURCE_UNAVAILABLE: 'Не удалось прочитать остатки из ДДС.'
+    WALLET_SOURCE_UNAVAILABLE: 'CRM не может открыть лист ДДС. Проверьте доступ к таблице.',
+    WALLET_DATA_INVALID: 'Лист ДДС открыт, но не удалось прочитать блоки «Баланс всего» и «Долги всего».'
   };
   const WALLET_CURRENCY = new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB' });
   const WALLET_READ_TIME = new Intl.DateTimeFormat('ru-RU', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Moscow' });
@@ -2265,7 +2300,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     input.focus();
   }
   function walletBalanceHtml_(value) {
-    return '<strong class="m-wallet-balance' + (value < 0 ? ' negative' : '') + '">' + esc(WALLET_CURRENCY.format(value)) + '</strong>';
+    return '<strong class="m-wallet-balance' + (value < 0 ? ' negative' : '') + '">' + esc(Number.isFinite(value) ? WALLET_CURRENCY.format(value) : '—') + '</strong>';
   }
 
   function walletRowsHtml_(rows) {
@@ -2279,7 +2314,8 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     const groups = [['cash', 'Касса'], ['operations', 'Операционные кошельки'], ['review', 'Уточнить'], ['other', 'Другие кошельки']]
       .map(function ([key, label]) {
         const rows = snapshot.wallets.filter(function (wallet) { return (wallet.group || 'other') === key; });
-        const total = rows.reduce(function (sum, wallet) { return sum + wallet.balance; }, 0);
+        const total = rows.every(function (wallet) { return Number.isFinite(wallet.balance); })
+          ? rows.reduce(function (sum, wallet) { return sum + wallet.balance; }, 0) : null;
         return { key: key, label: label, rows: rows, total: total };
       }).filter(function (group) { return group.rows.length; });
     const chevron = '<span class="m-wallet-chevron" aria-hidden="true"></span>';
@@ -2287,7 +2323,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     // Полоска показывает состав итога из ДДС, когда ветки полностью его объясняют.
     const groupTotal = groups.reduce(function (sum, group) { return sum + group.total; }, 0);
     const share = groupTotal > 0 && Math.abs(groupTotal - snapshot.balance) < 0.005 &&
-      groups.every(function (group) { return group.total >= 0; })
+      groups.every(function (group) { return Number.isFinite(group.total) && group.total >= 0; })
       ? '<div class="m-wallet-share" aria-hidden="true">' + groups.filter(function (group) { return group.total > 0; }).map(function (group) {
           return '<span class="m-wallet-' + group.key + '" style="width:' + (group.total / groupTotal * 100) + '%"></span>';
         }).join('') + '</div>' : '';
@@ -2470,9 +2506,9 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     const boardView = document.getElementById('boardView');
     boardView.classList.toggle('m-home', !q && !g);
     boardView.classList.toggle('m-searching', !!q);
-    document.getElementById('boardPlan').hidden = !!(q || g);
+    document.getElementById('boardPlan').hidden = !!g;
     document.getElementById('boardExtras').hidden = !!(q || g);
-    if ((!q && !g) || currentTab === 'calls') renderCalls_();
+    if (currentTab === 'calls') renderCalls_();
 
     // Поиск — общий список по всем этапам, с подписью этапа.
     if (q) {
