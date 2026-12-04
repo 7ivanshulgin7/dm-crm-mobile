@@ -96,15 +96,54 @@
   }
   .m-release-footer { display: flex; justify-content: center; align-items: center; gap: 6px; padding: 5px 12px max(8px, env(safe-area-inset-bottom, 0px)); color: var(--muted); font-size: 11px; line-height: 1.2; }
   .m-release-footer .m-release-mark { display: block; width: 13px; height: 15px; }
-  .m-wallet-balance { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .m-wallet-card {
+    --wallet-branch: color-mix(in srgb, var(--muted) 55%, var(--border));
+    margin: 10px 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--card);
+  }
+  .m-wallet-card h2 { margin: 0; font-size: inherit; }
+  .m-wallet-total, .m-wallet-group > summary, .m-wallet-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .m-wallet-total { font-size: 15px; }
+  .m-wallet-total .m-wallet-balance { font-size: 19px; }
+  .m-wallet-balance { font-variant-numeric: tabular-nums; white-space: nowrap; flex: none; }
   .m-wallet-balance.negative { color: var(--alert); }
-  .m-wallet-group { margin: 10px 12px; }
-  .m-wallet-group h2 { font-size: 14px; margin: 0 2px 6px; }
-  .m-wallet-rows { background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
-  .m-wallet-row { padding: 8px 10px; }
-  .m-wallet-row + .m-wallet-row { border-top: 1px solid var(--border); }
-  .m-wallet-total { margin: 10px 12px; padding: 12px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
-  .m-wallet-total .m-wallet-balance { font-size: 20px; }
+  .m-wallet-cash { --wallet-color: var(--accent); }
+  .m-wallet-operations { --wallet-color: var(--link); }
+  .m-wallet-review { --wallet-color: var(--alert); }
+  .m-wallet-other { --wallet-color: var(--muted); }
+  .m-wallet-share { display: flex; height: 6px; gap: 2px; margin: 8px 0 2px; border-radius: 4px; overflow: hidden; }
+  .m-wallet-share > span, .m-wallet-dot { background: var(--wallet-color); }
+  .m-wallet-dot { flex: none; width: 7px; height: 7px; border-radius: 2px; }
+  .m-wallet-groups, .m-wallet-rows { margin: 0; padding: 0; list-style: none; }
+  .m-wallet-groups { margin-top: 3px; }
+  .m-wallet-groups > li, .m-wallet-rows > li { position: relative; padding-inline-start: 16px; }
+  .m-wallet-groups > li::before, .m-wallet-rows > li::before { content: ""; position: absolute; inset: 0 auto 0 4px; border-inline-start: 1px solid var(--wallet-branch); }
+  .m-wallet-groups > li:last-child::before { bottom: auto; height: 17px; }
+  .m-wallet-rows > li:last-child::before { bottom: auto; height: 13px; }
+  .m-wallet-groups > li::after, .m-wallet-rows > li::after { content: ""; position: absolute; left: 4px; width: 8px; border-top: 1px solid var(--wallet-branch); }
+  .m-wallet-groups > li::after { top: 17px; }
+  .m-wallet-rows > li::after { top: 13px; }
+  .m-wallet-group > summary { align-items: center; min-height: 34px; font-size: 14px; font-weight: 650; }
+  .m-wallet-group > summary, summary.m-wallet-total { list-style: none; cursor: pointer; }
+  .m-wallet-card summary::-webkit-details-marker { display: none; }
+  .m-wallet-card summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  .m-wallet-branch-label { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .m-wallet-chevron { flex: none; display: inline-block; width: 6px; height: 6px; margin: 0 2px; color: var(--muted); border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg); }
+  details[open] > summary .m-wallet-chevron { transform: rotate(45deg); }
+  .m-wallet-rows { margin-inline-start: 8px; }
+  .m-wallet-row { min-height: 26px; padding: 4px 0; font-size: 13px; }
+  .m-wallet-row > span { min-width: 0; overflow-wrap: anywhere; }
+  .m-wallet-date { display: block; color: var(--muted); font-size: 11px; }
+  .m-wallet-debts .m-wallet-rows { margin: 4px 0 0; }
   #walletView:has(.m-wallet-safe) { display: flex; flex-direction: column; }
   #walletBody:has(.m-wallet-safe) { flex: 1; display: grid; place-items: center; padding: 12px 18px; }
   .m-wallet-safe { position: relative; width: min(100%, 290px); margin: 0; padding: 14px 17px 12px; text-align: center; border: 2px solid var(--border); border-radius: 19px; box-shadow: inset 0 0 0 4px var(--bg); }
@@ -295,17 +334,6 @@
   .m-row label { color: var(--muted); white-space: nowrap; flex-shrink: 0; }
   .m-row .val { color: var(--text); text-align: right; font-weight: 500; }
 
-  /* Блок "Файлы" (десктоп v3.7.82) — только чтение, кнопка-ссылка на
-     Яндекс.Диск, без поля ввода (мобильная версия ничего не редактирует). */
-  .m-file-btn {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 11px 12px; margin: 8px 0; border-radius: 8px;
-    background: var(--card-alt, rgba(0,0,0,.04)); color: var(--link);
-    font-size: 13px; font-weight: 600; text-decoration: none;
-  }
-  .m-file-btn:first-child { margin-top: 0; }
-  .m-file-btn:last-child { margin-bottom: 0; }
-
   .m-contact { padding: 10px 0; border-top: 1px solid var(--border); }
   .m-contact:first-of-type { border-top: none; padding-top: 0; }
   .m-contact-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
@@ -319,8 +347,8 @@
   .m-item:last-child { margin-bottom: 0; }
   .m-item-name { font-size: 13px; font-weight: 600; margin-bottom: 8px; }
   .m-item-supplier { margin: -4px 0 8px; }
-  .m-chk-grid { display: flex; flex-wrap: wrap; gap: 6px; }
-  .m-chk { font-size: 11px; padding: 5px 4px; border-radius: 5px; border: 1px solid var(--border); color: var(--muted); background: var(--card); text-align: center; flex: 1 1 30%; min-width: 70px; }
+  .m-chk-grid { display: grid; gap: 6px; }
+  .m-chk { font-size: 11px; padding: 5px 4px; border-radius: 5px; border: 1px solid var(--border); color: var(--muted); background: var(--card);  }
   /* ---------- поиск по доске ---------- */
   .m-dash { padding: 2px 12px 6px; }
   .m-dash-search {
@@ -584,19 +612,19 @@ undefined  .m-tab {
   .m-detail-dups { margin-top: 8px; font-size: 11.5px; color: rgba(255, 255, 255, .85); }
 
   /* ---------- разделы карточки сделки (mobile-v2.16) ---------- */
-  .m-dtabs { display: flex; gap: 4px; overflow-x: auto; padding: 10px 10px 4px; scrollbar-width: none; }
-  .m-dtabs::-webkit-scrollbar { display: none; }
-  .m-dtab {
-    flex: 1 0 auto; min-width: 58px; display: flex; flex-direction: column; align-items: center; gap: 3px;
-    padding: 7px 6px 6px; border-radius: 12px; border: 1px solid transparent; background: transparent;
-    color: var(--muted); font-family: inherit; font-size: 10.5px; font-weight: 600; cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .m-dtab svg { width: 20px; height: 20px; }
-  .m-dtab.on { color: var(--accent); background: var(--card); border-color: var(--border); box-shadow: 0 1px 2px rgba(0, 0, 0, .05), 0 4px 12px -8px rgba(0, 0, 0, .2); }
+  .m-dtabs, .m-detail-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 0 12px; }
+  .m-dtabs { padding: 6px 0 0; }
+  .m-detail-links { padding: 8px 0 0; }
+  .m-dtab-wide, .m-detail-links > a:only-child { grid-column: 1 / -1; }
+  .m-dtab, .m-detail-links > a { font-size: 13px; font-weight: 650; }
+  .m-detail-links > a { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+  .m-dtab.on { background: var(--badge-bg); border-color: var(--accent); color: var(--accent); }
+  .m-detail-links > a:focus-visible, .m-dtab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #detailItems .m-chk { display: flex; justify-content: space-between; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 8px; font-size: 12px; text-align: left; }
+  #detailItems .m-chk span + span { font-size: 11px; }
   .m-dsec-off { display: none; }
   .m-dsec > .m-section-body { padding-top: 12px; }
-  .m-dsec-cap { padding: 12px 14px 0; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; color: var(--muted); }
+  .m-dsec-cap { margin: 0; padding: 12px 14px 0; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; color: var(--muted); }
   .m-dsecs { min-height: 50vh; }
   .m-dsecs.m-slide-next { animation: m-slide-next .22s ease-out; }
   .m-dsecs.m-slide-prev { animation: m-slide-prev .22s ease-out; }
@@ -730,7 +758,7 @@ undefined  .m-tab {
 <div id="app">
 
   <div id="topbar">
-    <h1 onclick="zhutTap_()">DM_CRM<span class="version-badge">v3.23 · pwa</span><span class="m-hdr-sig" id="hdrSig" hidden></span></h1>
+    <h1 onclick="zhutTap_()">DM_CRM<span class="version-badge">v3.24 · pwa</span><span class="m-hdr-sig" id="hdrSig" hidden></span></h1>
     <div class="m-topbar-right">
       <button type="button" class="m-theme-btn" data-theme-toggle onclick="openThemePicker_()" aria-haspopup="dialog" title="Тема"></button>
     </div>
@@ -877,30 +905,35 @@ undefined  .m-tab {
       </div>
     </div>
 
-    <!-- v2.16: разделы карточки — переключатели сверху (иконка + подпись), свайп влево/вправо -->
-    <div class="m-dtabs" id="detailTabs">
-      <button type="button" class="m-dtab" data-sec="main" onclick="showDetailTab_('main')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="11" x2="12" y2="16.5"></line><circle cx="12" cy="7.6" r=".6" fill="currentColor"></circle></svg><span>Основное</span></button>
-      <button type="button" class="m-dtab" data-sec="contacts" onclick="showDetailTab_('contacts')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.5"></circle><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"></path></svg><span>Контакты</span></button>
-      <button type="button" class="m-dtab" data-sec="items" onclick="showDetailTab_('items')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"></path><path d="M4 7.5l8 4.5 8-4.5"></path><line x1="12" y1="12" x2="12" y2="21"></line></svg><span>Изделия</span></button>
-      <button type="button" class="m-dtab" data-sec="purchase" onclick="showDetailTab_('purchase')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L20.5 8H6.2"></path><circle cx="10" cy="20" r="1.3"></circle><circle cx="17" cy="20" r="1.3"></circle></svg><span>Закупка</span></button>
-      <button type="button" class="m-dtab" data-sec="finance" onclick="showDetailTab_('finance')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line><line x1="7" y1="14.5" x2="10" y2="14.5"></line></svg><span>Финансы</span></button>
-      <button type="button" class="m-dtab" data-sec="clients" onclick="showDetailTab_('clients')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3"></circle><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6"></path><circle cx="17" cy="9.5" r="2.4"></circle><path d="M15.5 14.6c2.4-.3 4.4 1.1 5 4"></path></svg><span>Клиент</span></button>
-      <button type="button" class="m-dtab" data-sec="files" onclick="showDetailTab_('files')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg><span>Файлы</span></button>
+    <div class="m-detail-links" id="detailLinks" hidden></div>
+    <div class="m-dtabs" id="detailTabs" role="group" aria-label="Разделы сделки">
+      <button type="button" class="m-board-calls m-dtab" data-sec="main" aria-pressed="true" onclick="showDetailTab_('main')">Общая информация</button>
+      <button type="button" class="m-board-calls m-dtab" data-sec="contacts" aria-pressed="false" onclick="showDetailTab_('contacts')">Контакты</button>
+      <button type="button" class="m-board-calls m-dtab m-dtab-wide" data-sec="items" aria-pressed="false" onclick="showDetailTab_('items')">Изделия</button>
+      <button type="button" class="m-board-calls m-dtab m-dtab-wide" data-sec="finance" aria-pressed="false" onclick="showDetailTab_('finance')">Закупка и финансы</button>
     </div>
     <div class="m-dsecs" id="detailSections">
       <div class="m-section m-dsec" data-sec="main"><div class="m-section-body" id="detailMain"></div></div>
-      <div class="m-section m-dsec" data-sec="finance"><div class="m-section-body" id="detailFinance"></div></div>
-      <div class="m-section m-dsec" data-sec="contacts"><div class="m-section-body" id="detailContacts"></div></div>
-      <div class="m-section m-dsec" data-sec="items"><div class="m-section-body" id="detailItems"></div></div>
-      <div class="m-section m-dsec" data-sec="purchase"><div class="m-section-body" id="detailPurchase"></div></div>
-      <div class="m-section m-dsec" data-sec="files" id="detailFilesSection" hidden><div class="m-section-body" id="detailFiles"></div></div>
-      <div class="m-section m-dsec" data-sec="clients" id="detailClientDealsSection" hidden>
-        <div class="m-dsec-cap">Сделки клиента в работе</div>
-        <div class="m-section-body" id="detailClientDeals"></div>
+      <div class="m-section m-dsec m-dsec-off" data-sec="contacts"><div class="m-section-body" id="detailContacts"></div></div>
+      <div class="m-dsec m-dsec-off" data-sec="items">
+        <div class="m-section"><div class="m-section-body" id="detailItems"></div></div>
+        <section class="m-section" id="detailClientDealsSection" hidden>
+          <div class="m-dsec-cap" id="detailItemClient"></div>
+          <div class="m-section-body" id="detailClientDeals"></div>
+        </section>
+      </div>
+      <div class="m-dsec m-dsec-off" data-sec="finance">
+        <section class="m-section">
+          <h2 class="m-dsec-cap">Закупка</h2>
+          <div class="m-section-body" id="detailPurchase"></div>
+        </section>
+        <section class="m-section">
+          <h2 class="m-dsec-cap">Финансы</h2>
+          <div class="m-section-body" id="detailFinance"></div>
+        </section>
       </div>
     </div>
   </div>
-
 
   <!-- Нижняя панель вкладок (mobile-v2.4) -->
   <!-- Экран «Жуть» (mobile-v2.23): скрытый, без вкладки — 5 тапов по
@@ -974,7 +1007,7 @@ undefined  .m-tab {
     </button>
   </nav>
   <footer class="m-release-footer m-pwa-only">
-    <svg class="m-release-mark" viewBox="0 -18 86 101" role="img" aria-label="itivan"><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160"><polyline stroke="none" points="64,-20 150,172 236,-20" fill="none" stroke-width="42"/><polyline points="64,-20 150,172 236,-20" fill="none" stroke="#FF2E93" stroke-width="30"/></svg><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160" style="overflow:visible"><g style="fill:var(--bg);stroke:var(--bg)" stroke-width="20" stroke-linejoin="round"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g><g fill="currentColor"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g></svg></svg><span>DM CRM</span><span class="m-release-version">v3.23</span>
+    <svg class="m-release-mark" viewBox="0 -18 86 101" role="img" aria-label="itivan"><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160"><polyline stroke="none" points="64,-20 150,172 236,-20" fill="none" stroke-width="42"/><polyline points="64,-20 150,172 236,-20" fill="none" stroke="#FF2E93" stroke-width="30"/></svg><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160" style="overflow:visible"><g style="fill:var(--bg);stroke:var(--bg)" stroke-width="20" stroke-linejoin="round"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g><g fill="currentColor"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g></svg></svg><span>DM CRM</span><span class="m-release-version">v3.24</span>
   </footer>
 </div>
 <script>
@@ -2244,25 +2277,46 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
   function walletBalanceHtml_(value) {
     return '<strong class="m-wallet-balance' + (value < 0 ? ' negative' : '') + '">' + esc(WALLET_CURRENCY.format(value)) + '</strong>';
   }
+
   function walletRowsHtml_(rows) {
-    return '<div class="m-wallet-rows">' + rows.map(function (wallet) {
-      const date = wallet.updatedDate ? '<span class="m-reg-meta">' + esc(wallet.updatedDate) + '</span>' : '';
-      return '<div class="m-wallet-row"><div class="m-reg-top"><strong class="m-reg-name">' + esc(wallet.name) +
-        '</strong>' + walletBalanceHtml_(wallet.balance) + '</div>' + date + '</div>';
-    }).join('') + '</div>';
+    return '<ul class="m-wallet-rows">' + rows.map(function (wallet) {
+      const date = wallet.updatedDate ? '<small class="m-wallet-date">' + esc(wallet.updatedDate) + '</small>' : '';
+      return '<li><div class="m-wallet-row"><span>' + esc(wallet.name) + date + '</span>' +
+        walletBalanceHtml_(wallet.balance) + '</div></li>';
+    }).join('') + '</ul>';
   }
   function walletSnapshotHtml_(snapshot) {
-    const groups = [['cash', 'Касса'], ['operations', 'Операционные кошельки'], ['review', 'Уточнить'], ['other', 'Другие кошельки']];
-    const balance = typeof snapshot.balance === 'number' ?
-      '<div class="m-wallet-total m-reg-top"><strong>Баланс всего</strong>' + walletBalanceHtml_(snapshot.balance) + '</div>' : '';
-    const wallets = groups.map(function (group) {
-      const rows = snapshot.wallets.filter(function (wallet) { return (wallet.group || 'other') === group[0]; });
-      return rows.length ? '<section class="m-wallet-group"><h2>' + group[1] + '</h2>' + walletRowsHtml_(rows) + '</section>' : '';
-    }).join('');
-    const debts = Array.isArray(snapshot.debts) ?
-      '<section class="m-wallet-group"><h2>Долги</h2><div class="m-wallet-rows m-wallet-row m-reg-top"><strong>Долги всего</strong>' +
-      walletBalanceHtml_(snapshot.debtTotal) + '</div>' + (snapshot.debts.length ? walletRowsHtml_(snapshot.debts) : '') + '</section>' : '';
-    return balance + wallets + debts + '<p class="state-msg">Данные получены из ДДС: ' +
+    const groups = [['cash', 'Касса'], ['operations', 'Операционные кошельки'], ['review', 'Уточнить'], ['other', 'Другие кошельки']]
+      .map(function ([key, label]) {
+        const rows = snapshot.wallets.filter(function (wallet) { return (wallet.group || 'other') === key; });
+        const total = rows.reduce(function (sum, wallet) { return sum + wallet.balance; }, 0);
+        return { key: key, label: label, rows: rows, total: total };
+      }).filter(function (group) { return group.rows.length; });
+    const chevron = '<span class="m-wallet-chevron" aria-hidden="true"></span>';
+    const balance = typeof snapshot.balance === 'number' ? walletBalanceHtml_(snapshot.balance) : '';
+    // Полоска показывает состав итога из ДДС, когда ветки полностью его объясняют.
+    const groupTotal = groups.reduce(function (sum, group) { return sum + group.total; }, 0);
+    const share = groupTotal > 0 && Math.abs(groupTotal - snapshot.balance) < 0.005 &&
+      groups.every(function (group) { return group.total >= 0; })
+      ? '<div class="m-wallet-share" aria-hidden="true">' + groups.filter(function (group) { return group.total > 0; }).map(function (group) {
+          return '<span class="m-wallet-' + group.key + '" style="width:' + (group.total / groupTotal * 100) + '%"></span>';
+        }).join('') + '</div>' : '';
+    const wallets = '<section class="m-wallet-card" aria-labelledby="walletBalanceTitle">' +
+      '<div class="m-wallet-total"><h2 id="walletBalanceTitle">Баланс всего</h2>' + balance + '</div>' + share +
+      '<ul class="m-wallet-groups">' + groups.map(function (group) {
+        return '<li><details class="m-wallet-group m-wallet-' + group.key + '" open><summary>' +
+          '<span class="m-wallet-branch-label">' + chevron + '<span class="m-wallet-dot" aria-hidden="true"></span>' +
+          group.label + '</span>' + walletBalanceHtml_(group.total) + '</summary>' + walletRowsHtml_(group.rows) + '</details></li>';
+      }).join('') + '</ul></section>';
+    let debts = '';
+    if (Array.isArray(snapshot.debts)) {
+      const debtTotal = walletBalanceHtml_(snapshot.debtTotal);
+      debts = snapshot.debts.length ?
+        '<details class="m-wallet-card m-wallet-debts" open><summary class="m-wallet-total"><span class="m-wallet-branch-label">' +
+        chevron + '<strong>Долги всего</strong></span>' + debtTotal + '</summary>' + walletRowsHtml_(snapshot.debts) + '</details>' :
+        '<section class="m-wallet-card m-wallet-debts"><div class="m-wallet-total"><h2>Долги всего</h2>' + debtTotal + '</div></section>';
+    }
+    return wallets + debts + '<p class="state-msg">Данные получены из ДДС: ' +
       esc(WALLET_READ_TIME.format(new Date(snapshot.readAt))) + '</p>';
   }
   async function submitWalletPassword_(event) {
@@ -2555,26 +2609,16 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     try { history.replaceState(navSnapshot_({ dmSearch: true }), ''); } catch (e) { console.error(e); }
   }
 
-  // ---------- разделы карточки сделки (mobile-v2.16) ----------
-  // Виден один раздел; «Файлы» и «Сделки клиента» — только если они есть у
-  // сделки (их секции прячет renderDetail через hidden). Свайп — соседний.
-  const DETAIL_SECS = ['main', 'contacts', 'items', 'purchase', 'finance', 'clients', 'files'];
+  const DETAIL_SECS = ['main', 'contacts', 'items', 'finance'];
   let detailSec = 'main';
-  function detailSecAvailable_(key) {
-    const el = document.querySelector('#detailSections .m-dsec[data-sec="' + key + '"]');
-    return !!el && !el.hidden;
-  }
   function showDetailTab_(key, dir) {
-    if (!detailSecAvailable_(key)) key = 'main';
     detailSec = key;
     document.querySelectorAll('#detailSections .m-dsec').forEach(function (el) { el.classList.toggle('m-dsec-off', el.dataset.sec !== key); });
-    document.querySelectorAll('#detailTabs .m-dtab').forEach(function (b) {
-      b.hidden = !detailSecAvailable_(b.dataset.sec);
-      b.classList.toggle('on', b.dataset.sec === key);
+    document.querySelectorAll('#detailTabs .m-dtab').forEach(function (button) {
+      const active = button.dataset.sec === key;
+      button.classList.toggle('on', active);
+      button.setAttribute('aria-pressed', String(active));
     });
-    const on = document.querySelector('#detailTabs .m-dtab.on');
-    const row = document.getElementById('detailTabs');
-    if (on && row) row.scrollLeft = on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2;
     const secs = document.getElementById('detailSections');
     secs.classList.remove('m-slide-next', 'm-slide-prev');
     if (dir) { void secs.offsetWidth; secs.classList.add(dir > 0 ? 'm-slide-next' : 'm-slide-prev'); }
@@ -2591,9 +2635,8 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
       const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
       sx = null;
       if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-      const avail = DETAIL_SECS.filter(detailSecAvailable_);
-      const j = avail.indexOf(detailSec) + (dx < 0 ? 1 : -1);
-      if (j >= 0 && j < avail.length) showDetailTab_(avail[j], dx < 0 ? 1 : -1);
+      const j = DETAIL_SECS.indexOf(detailSec) + (dx < 0 ? 1 : -1);
+      if (j >= 0 && j < DETAIL_SECS.length) showDetailTab_(DETAIL_SECS[j], dx < 0 ? 1 : -1);
     }, { passive: true });
   })();
 
@@ -2605,7 +2648,10 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     document.getElementById('detailMain').innerHTML = '';
     document.getElementById('detailFinance').innerHTML = '';
     document.getElementById('detailClientDealsSection').hidden = true;
-    document.getElementById('detailFilesSection').hidden = true;
+    const links = document.getElementById('detailLinks');
+    links.replaceChildren();
+    links.hidden = true;
+    document.querySelector('#detailTabs [data-sec=items]').textContent = 'Изделия';
     showDetailTab_('main');
     document.getElementById('detailClientDeals').innerHTML = '';
     document.getElementById('detailContacts').innerHTML = '';
@@ -3386,7 +3432,6 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     }
     const d = data.deal;
     document.getElementById('detailTitle').textContent = d.name;
-    setTimeout(function () { showDetailTab_(detailSec); }, 0); // вкладки «Файлы»/«Клиент» — по наличию
 
     const group = groupForStage(d.stage);
     document.getElementById('detailStageBlock').style.setProperty('--stage-color', group ? group.color : '#2e5b4f');
@@ -3419,21 +3464,12 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
       return '<div class="m-row"><label>' + esc(row[0]) + '</label><div class="val">' + esc(row[1] || '—') + '</div></div>';
     }).join('');
 
-    // Файлы — ссылки на Яндекс.Диск (десктоп v3.7.82). Только чтение: кнопка
-    // открывает ссылку в новой вкладке, поля ввода нет — мобильная версия
-    // ничего не пишет в таблицу (см. комментарий у getDealDetail в Code.gs).
-    const filesSection = document.getElementById('detailFilesSection');
-    const fileLinks = [];
-    if (d.dealLink) fileLinks.push(['Ссылка на сделку', d.dealLink]);
-    if (d.calcLink) fileLinks.push(['Ссылка на расчёт', d.calcLink]);
-    if (fileLinks.length) {
-      filesSection.hidden = false;
-      document.getElementById('detailFiles').innerHTML = fileLinks.map(function (row) {
-        return '<a class="m-file-btn" href="' + esc(row[1]) + '" target="_blank" rel="noopener"><span>' + esc(row[0]) + '</span><span>↗</span></a>';
-      }).join('');
-    } else {
-      filesSection.hidden = true;
-    }
+    const links = document.getElementById('detailLinks');
+    const fileLinks = [['Сделка', d.dealLink], ['Расчёт', d.calcLink]].filter(function (row) { return row[1]; });
+    links.innerHTML = fileLinks.map(function ([label, url]) {
+      return '<a class="m-board-calls" href="' + esc(url) + '" target="_blank" rel="noopener">' + label + '<span aria-hidden="true">↗</span></a>';
+    }).join('');
+    links.hidden = !fileLinks.length;
 
     // Финансы — список датированных платежей (Аванс/Остаток в "Основном" —
     // просто зеркальный вывод той же суммы, см. getDealDetail).
@@ -3449,8 +3485,11 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     // Сделки клиента в работе — только если сделка привязана к клиенту.
     const clientDeals = data.clientDeals || [];
     const cdSection = document.getElementById('detailClientDealsSection');
+    const hasClient = !!d.client || clientDeals.length > 0;
+    cdSection.hidden = !hasClient;
+    document.querySelector('#detailTabs [data-sec=items]').textContent = hasClient ? 'Клиент и изделия' : 'Изделия';
+    document.getElementById('detailItemClient').textContent = d.client && d.client.name ? 'Клиент · ' + d.client.name : 'Сделки клиента в работе';
     if (clientDeals.length) {
-      cdSection.hidden = false;
       document.getElementById('detailClientDeals').innerHTML = clientDeals.map(function (cd) {
         const isCurrent = String(cd.id) === String(d.id);
         return '<div class="m-cd-row' + (isCurrent ? ' current' : '') + '">' +
@@ -3459,7 +3498,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
           '</div>';
       }).join('');
     } else {
-      cdSection.hidden = true;
+      document.getElementById('detailClientDeals').replaceChildren();
     }
 
     const contacts = data.contacts || [];
@@ -3478,7 +3517,9 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     document.getElementById('detailItems').innerHTML = items.length
       ? items.map(function (item) {
           const chk = ITEM_STAGES.map(function (s) {
-            return '<div class="m-chk' + stageStateClass(item[s.key]) + '">' + esc(s.label) + '</div>';
+            const state = item[s.key];
+            const status = state === 'done' ? 'Готово' : (state === 'progress' ? 'В работе' : 'Не начато');
+            return '<div class="m-chk' + stageStateClass(state) + '"><span>' + esc(s.label) + '</span><span>' + status + '</span></div>';
           }).join('');
           return '<div class="m-item"><div class="m-item-name">' + esc(item.name) + '</div><div class="m-chk-grid">' + chk + '</div></div>';
         }).join('')
