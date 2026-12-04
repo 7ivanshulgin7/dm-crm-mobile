@@ -625,9 +625,13 @@ undefined  .m-tab {
   .m-dsec-off { display: none; }
   .m-dsec > .m-section-body { padding-top: 12px; }
   .m-dsec-cap { margin: 0; padding: 12px 14px 0; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; color: var(--muted); }
-  .m-dsecs { min-height: 50vh; }
-  .m-dsecs.m-slide-next { animation: m-slide-next .22s ease-out; }
-  .m-dsecs.m-slide-prev { animation: m-slide-prev .22s ease-out; }
+  #detailView { overflow-x: hidden; overflow-x: clip; }
+  .m-dsecs { min-height: 50vh; touch-action: pan-y pinch-zoom; }
+  .m-dsecs.m-slide-next, .m-dsecs.m-slide-prev { animation: m-detail-fade .18s ease-out; }
+  @keyframes m-detail-fade { from { opacity: .45; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .m-dsecs.m-slide-next, .m-dsecs.m-slide-prev { animation: none; }
+  }
 
   /* ---------- «Остатки» (mobile-v2.12): этапы-фильтры, полоска оплаты ---------- */
   .m-dstages { display: flex; gap: 8px; overflow-x: auto; padding: 2px 12px 8px; scrollbar-width: none; }
@@ -758,7 +762,7 @@ undefined  .m-tab {
 <div id="app">
 
   <div id="topbar">
-    <h1 onclick="zhutTap_()">DM_CRM<span class="version-badge">v3.24 · pwa</span><span class="m-hdr-sig" id="hdrSig" hidden></span></h1>
+    <h1 onclick="zhutTap_()">DM_CRM<span class="version-badge">v3.25 · pwa</span><span class="m-hdr-sig" id="hdrSig" hidden></span></h1>
     <div class="m-topbar-right">
       <button type="button" class="m-theme-btn" data-theme-toggle onclick="openThemePicker_()" aria-haspopup="dialog" title="Тема"></button>
     </div>
@@ -1007,7 +1011,7 @@ undefined  .m-tab {
     </button>
   </nav>
   <footer class="m-release-footer m-pwa-only">
-    <svg class="m-release-mark" viewBox="0 -18 86 101" role="img" aria-label="itivan"><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160"><polyline stroke="none" points="64,-20 150,172 236,-20" fill="none" stroke-width="42"/><polyline points="64,-20 150,172 236,-20" fill="none" stroke="#FF2E93" stroke-width="30"/></svg><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160" style="overflow:visible"><g style="fill:var(--bg);stroke:var(--bg)" stroke-width="20" stroke-linejoin="round"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g><g fill="currentColor"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g></svg></svg><span>DM CRM</span><span class="m-release-version">v3.24</span>
+    <svg class="m-release-mark" viewBox="0 -18 86 101" role="img" aria-label="itivan"><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160"><polyline stroke="none" points="64,-20 150,172 236,-20" fill="none" stroke-width="42"/><polyline points="64,-20 150,172 236,-20" fill="none" stroke="#FF2E93" stroke-width="30"/></svg><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160" style="overflow:visible"><g style="fill:var(--bg);stroke:var(--bg)" stroke-width="20" stroke-linejoin="round"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g><g fill="currentColor"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g></svg></svg><span>DM CRM</span><span class="m-release-version">v3.25</span>
   </footer>
 </div>
 <script>
@@ -2627,8 +2631,9 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     const el = document.getElementById('detailSections');
     let sx = null, sy = null;
     el.addEventListener('touchstart', function (e) {
-      sx = e.touches[0].clientX <= EDGE_SWIPE_PX ? null : e.touches[0].clientX; // край — жест «назад»
-      sy = e.touches[0].clientY;
+      const touch = e.touches[0];
+      sx = e.touches.length === 1 && touch.clientX > EDGE_SWIPE_PX ? touch.clientX : null;
+      sy = touch.clientY; // левый край остаётся для жеста «назад»
     }, { passive: true });
     el.addEventListener('touchend', function (e) {
       if (sx === null) return;
@@ -2638,6 +2643,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
       const j = DETAIL_SECS.indexOf(detailSec) + (dx < 0 ? 1 : -1);
       if (j >= 0 && j < DETAIL_SECS.length) showDetailTab_(DETAIL_SECS[j], dx < 0 ? 1 : -1);
     }, { passive: true });
+    el.addEventListener('touchcancel', function () { sx = null; }, { passive: true });
   })();
 
   function openDetail(dealId, fromPopstate) {
