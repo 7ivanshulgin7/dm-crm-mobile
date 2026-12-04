@@ -172,7 +172,7 @@
   .state-msg { padding: 30px 16px; text-align: center; color: var(--muted); font-size: 13px; }
 
   /* ---------- доска: группы-кнопки ---------- */
-  .m-board-groups { display: grid; gap: 6px; margin: 8px 12px 0; }
+  .m-board-groups { display: grid; gap: 6px; margin-block: 8px 0; }
   .m-group-strip {
     display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px;
     width: 100%; min-height: 48px; padding: 10px; border: 0; border-radius: 12px;
@@ -194,7 +194,7 @@
   .m-mail-body { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
   .m-mail-files { padding-left: 20px; overflow-wrap: anywhere; }
   .m-mail-files a { color: var(--link); }
-  .m-board-extras { margin: 8px max(12px, env(safe-area-inset-right, 0px)) 0 max(12px, env(safe-area-inset-left, 0px)); }
+  .m-board-extras { margin-top: 8px; }
   .m-board-shortcuts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin: 5px 0; }
   .m-board-shortcuts button { display: grid; justify-items: center; align-content: center; gap: 3px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--link); padding: 3px 2px; min-height: 44px; font: 11px/1.2 system-ui; cursor: pointer; }
   .m-board-shortcuts svg { width: 16px; height: 16px; }
@@ -212,9 +212,13 @@
   .m-plan-chart .plan-bar.on, .m-plan-chart .plan-point { fill: var(--accent); }
   .m-plan-chart .plan-area { fill: var(--accent); fill-opacity: .15; }
   .m-plan-chart .plan-actual { stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
-  #boardPlan { margin: 6px max(12px, env(safe-area-inset-right, 0px)) 0 max(12px, env(safe-area-inset-left, 0px)); }
+  #boardPlan { margin-top: 6px; }
+  #boardView :is(#boardPlan, #boardDash, .m-board-groups, #boardExtras) {
+    margin-left: max(12px, env(safe-area-inset-left, 0px));
+    margin-right: max(12px, env(safe-area-inset-right, 0px));
+    min-width: 0;
+  }
   #boardView { display: flex; flex-direction: column; }
-  #boardView:not(.m-home, .m-searching) #boardDash { order: -1; }
   html[data-build="pwa"]:has(#boardView:is(.m-home, .m-searching):not([hidden])) { overflow: hidden; }
   html[data-build="pwa"] #app:has(#boardView:is(.m-home, .m-searching):not([hidden])) { height: var(--board-viewport, 100dvh); min-height: 0; }
   html[data-build="pwa"] #boardView:is(.m-home, .m-searching) { min-height: 0; padding-bottom: 0; }
@@ -222,8 +226,6 @@
   html[data-build="pwa"] .m-home :is(#boardDash, #boardBody, #boardExtras), .m-searching #boardDash { flex-shrink: 0; }
   html[data-build="pwa"] .m-home .m-board-plan { flex: 1; min-height: 118px; display: flex; flex-direction: column; }
   html[data-build="pwa"] .m-searching #boardBody { flex: 1; overflow-y: auto; }
-  .m-home #boardDash { margin-top: auto; }
-  html[data-build="pwa"] .m-home:focus-within #boardDash { position: sticky; bottom: 0; background: var(--bg); }
   html[data-build="pwa"]:has(#boardView.m-searching:not([hidden]) #boardSearch:focus) .m-release-footer { display: none; }
   html[data-build="pwa"] .m-home #boardPlanValues { flex: 1; display: flex; flex-direction: column; min-height: 0; }
   html[data-build="pwa"] .m-home .m-plan-chart { flex: 1; min-height: 26px; height: auto; }
@@ -355,7 +357,7 @@
   .m-item-name { font-size: 13px; font-weight: 600; margin-bottom: 8px; }
   .m-item-supplier { margin: -4px 0 8px; }
   /* ---------- поиск по доске ---------- */
-  .m-dash { padding: 2px 12px 6px; }
+  .m-dash { padding-block: 2px 6px; }
   .m-dash-search {
     display: flex; align-items: center; gap: 8px;
     background: var(--card); border: 1px solid var(--border); border-radius: 12px;
@@ -364,7 +366,7 @@
   .m-dash-search svg { flex-shrink: 0; color: var(--muted); }
   .m-dash-search input { border: none; outline: none; font-size: 12.5px; color: var(--text); background: transparent; flex: 1; min-width: 0; font-family: inherit; }
   .m-dash-search input::placeholder { color: var(--muted); }
-  html[data-build="pwa"] #boardDash { display: grid; padding-top: 8px; }
+  html[data-build="pwa"] #boardDash { display: grid; grid-template-columns: minmax(0, 1fr); padding-top: 8px; }
   html[data-build="pwa"] #boardDash .m-dash-search { min-height: 46px; padding: 2px 3px 2px 10px; gap: 7px; }
   html[data-build="pwa"] #boardDash .m-dash-search input { font-size: 16px; min-height: 40px; }
   #boardDash .m-dash-search { background: var(--card); border-color: var(--border); box-shadow: none; }
@@ -766,7 +768,7 @@ undefined  .m-tab {
 <div id="app">
 
   <div id="topbar">
-    <h1 onclick="zhutTap_()">DM_CRM<span class="version-badge">v3.26 · pwa</span><span class="m-hdr-sig" id="hdrSig" hidden></span></h1>
+    <h1 onclick="zhutTap_()">DM_CRM<span class="version-badge">v3.27 · pwa</span><span class="m-hdr-sig" id="hdrSig" hidden></span></h1>
   </div>
   <div id="marquee-mobile"></div>
 
@@ -791,6 +793,16 @@ undefined  .m-tab {
         <div class="summary-bar" id="boardPlanStatus">Загрузка плана…</div>
       </div>
     </section>
+    <div class="m-dash" id="boardDash">
+      <div class="m-dash-search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.2" y2="16.2"></line></svg>
+        <input type="text" id="boardSearch" aria-label="Поиск по сделкам" placeholder="Найти сделку…" oninput="onBoardSearch(this.value)">
+        <button type="button" class="m-search-voice m-pwa-only" id="voiceLogo" onclick="openVoice_(document.getElementById('boardSearch').value)" aria-label="Спросить Джованни">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3"/></svg>
+          Джованни
+        </button>
+      </div>
+    </div>
     <div id="boardBody"><div class="state-msg">Загрузка сделок…</div></div>
     <div class="m-board-extras" id="boardExtras" hidden>
       <div class="m-board-inbox">
@@ -810,16 +822,6 @@ undefined  .m-tab {
         <button type="button" onclick="openZhut_()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10a7 7 0 0 1 14 0v10l-2.5-2-2.5 2-2-2-2 2-2.5-2Z"/><path d="M10 10h.01M14 10h.01"/></svg>Жуть</button>
         <button type="button" class="m-pwa-only" onclick="openMobileTool_('requisites')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zm8 0v5h4M9 12h6m-6 4h6"/></svg>Реквизиты</button>
         <button type="button" class="m-pwa-only" onclick="switchTab('wallet')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M21 10h-6a2 2 0 0 0 0 4h6m-5-2h.01"/></svg>Кошельки</button>
-      </div>
-    </div>
-    <div class="m-dash" id="boardDash">
-      <div class="m-dash-search">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.2" y2="16.2"></line></svg>
-        <input type="text" id="boardSearch" aria-label="Поиск по сделкам" placeholder="Найти сделку…" oninput="onBoardSearch(this.value)">
-        <button type="button" class="m-search-voice m-pwa-only" id="voiceLogo" onclick="openVoice_(document.getElementById('boardSearch').value)" aria-label="Спросить Джованни">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3"/></svg>
-          Джованни
-        </button>
       </div>
     </div>
   </div>
@@ -999,7 +1001,7 @@ undefined  .m-tab {
     </button>
   </nav>
   <footer class="m-release-footer m-pwa-only">
-    <svg class="m-release-mark" viewBox="0 -18 86 101" role="img" aria-label="itivan"><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160"><polyline stroke="none" points="64,-20 150,172 236,-20" fill="none" stroke-width="42"/><polyline points="64,-20 150,172 236,-20" fill="none" stroke="#FF2E93" stroke-width="30"/></svg><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160" style="overflow:visible"><g style="fill:var(--bg);stroke:var(--bg)" stroke-width="20" stroke-linejoin="round"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g><g fill="currentColor"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g></svg></svg><span>DM CRM</span><span class="m-release-version">v3.26</span>
+    <svg class="m-release-mark" viewBox="0 -18 86 101" role="img" aria-label="itivan"><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160"><polyline stroke="none" points="64,-20 150,172 236,-20" fill="none" stroke-width="42"/><polyline points="64,-20 150,172 236,-20" fill="none" stroke="#FF2E93" stroke-width="30"/></svg><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160" style="overflow:visible"><g style="fill:var(--bg);stroke:var(--bg)" stroke-width="20" stroke-linejoin="round"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g><g fill="currentColor"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g></svg></svg><span>DM CRM</span><span class="m-release-version">v3.27</span>
   </footer>
 </div>
 <script>
