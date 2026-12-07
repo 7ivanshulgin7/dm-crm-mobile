@@ -316,6 +316,14 @@
   .m-panel-top { display: flex; align-items: flex-start; gap: 10px; }
   .m-back { color: rgba(255,255,255,.7); font-size: 18px; flex-shrink: 0; cursor: pointer; padding: 0 2px; }
   .m-title { font-size: 15px; font-weight: 700; line-height: 1.3; flex: 1; }
+  .m-detail-summary {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+    margin: 10px 0 0; padding: 8px 0; border-block: 1px solid var(--border);
+  }
+  .m-detail-summary dt { color: var(--muted); font-size: 11px; }
+  .m-detail-summary dd { margin: 3px 0 0; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  #detailRemainder { color: var(--accent); }
+  .m-detail-item-list { list-style: none; margin: 0; padding: 0; }
   .m-stage-block { background: var(--stage-color, var(--accent)); border-radius: 12px; padding: 10px 12px; margin-top: 10px; }
   .m-stage-name { font-size: 12px; font-weight: 700; letter-spacing: .3px; margin-bottom: 6px; color: #fff; }
   .m-stage-track { height: 4px; background: rgba(255,255,255,.3); border-radius: 2px; overflow: hidden; }
@@ -796,7 +804,7 @@ undefined  .m-tab {
 <div id="app">
 
   <div id="topbar">
-    <h1 onclick="zhutTap_()">DM_CRM<span class="version-badge">v3.31 · pwa</span><span class="m-hdr-sig" id="hdrSig" hidden></span></h1>
+    <h1 onclick="zhutTap_()">DM_CRM<span class="version-badge">v3.32 · pwa</span><span class="m-hdr-sig" id="hdrSig" hidden></span></h1>
   </div>
   <div id="marquee-mobile"></div>
 
@@ -928,6 +936,11 @@ undefined  .m-tab {
         <div class="m-back" onclick="closeDetail()">←</div>
         <div class="m-title" id="detailTitle"></div>
       </div>
+      <dl class="m-detail-summary" id="detailSummary" hidden>
+        <div><dt>Договор №</dt><dd id="detailContractNo"></dd></div>
+        <div><dt>Сумма</dt><dd id="detailAmount"></dd></div>
+        <div><dt>Остаток</dt><dd id="detailRemainder"></dd></div>
+      </dl>
       <div class="m-stage-block" id="detailStageBlock">
         <div class="m-stage-name" id="detailStageName"></div>
         <div class="m-stage-track"><div class="m-stage-fill" id="detailStageFill" style="width:0%"></div></div>
@@ -937,7 +950,7 @@ undefined  .m-tab {
 
     <div class="m-detail-links" id="detailLinks" hidden></div>
     <div class="m-dtabs" id="detailTabs" role="group" aria-label="Разделы сделки">
-      <button type="button" class="m-board-calls m-dtab" data-sec="main" aria-pressed="true" onclick="showDetailTab_('main')">Общая информация</button>
+      <button type="button" class="m-board-calls m-dtab" data-sec="main" aria-pressed="true" onclick="showDetailTab_('main')">Подробнее</button>
       <button type="button" class="m-board-calls m-dtab" data-sec="contacts" aria-pressed="false" onclick="showDetailTab_('contacts')">Контакты</button>
       <button type="button" class="m-board-calls m-dtab m-dtab-wide" data-sec="items" aria-pressed="false" onclick="showDetailTab_('items')">Изделия</button>
       <button type="button" class="m-board-calls m-dtab m-dtab-wide" data-sec="finance" aria-pressed="false" onclick="showDetailTab_('finance')">Закупка и финансы</button>
@@ -1025,7 +1038,7 @@ undefined  .m-tab {
     </button>
   </nav>
   <footer class="m-release-footer m-pwa-only">
-    <svg class="m-release-mark" viewBox="0 -18 86 101" role="img" aria-label="itivan"><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160"><polyline stroke="none" points="64,-20 150,172 236,-20" fill="none" stroke-width="42"/><polyline points="64,-20 150,172 236,-20" fill="none" stroke="#FF2E93" stroke-width="30"/></svg><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160" style="overflow:visible"><g style="fill:var(--bg);stroke:var(--bg)" stroke-width="20" stroke-linejoin="round"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g><g fill="currentColor"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g></svg></svg><span>DM CRM</span><span class="m-release-version">v3.31</span>
+    <svg class="m-release-mark" viewBox="0 -18 86 101" role="img" aria-label="itivan"><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160"><polyline stroke="none" points="64,-20 150,172 236,-20" fill="none" stroke-width="42"/><polyline points="64,-20 150,172 236,-20" fill="none" stroke="#FF2E93" stroke-width="30"/></svg><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160" style="overflow:visible"><g style="fill:var(--bg);stroke:var(--bg)" stroke-width="20" stroke-linejoin="round"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g><g fill="currentColor"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g></svg></svg><span>DM CRM</span><span class="m-release-version">v3.32</span>
   </footer>
 </div>
 <script>
@@ -1082,15 +1095,6 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
   // "остаток" в полосе группы показываем только у этих групп — см.
   // прототипы/makety-instrukciya.md, раздел "Правило: «остаток» в полосе группы этапов"
   const GROUPS_WITH_REMAINDER = ['Производство'];
-
-  const ITEM_STAGES = [
-    { key: 'stageEskiz', label: 'Эскиз' },
-    { key: 'stageZamer', label: 'Замер' },
-    { key: 'stageModel', label: 'Модель' },
-    { key: 'stageListovye', label: 'Листовые' },
-    { key: 'stageFurnitura', label: 'Фурнитура' },
-    { key: 'stageVydacha', label: 'Выдача' }
-  ];
 
   // Те же хвалебные фразы бегущей строки, что в десктопном Index.html —
   // мобильная версия не крутит строку (нет анимации), а один раз при
@@ -2738,6 +2742,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     VIEW_IDS.forEach(function (id) { document.getElementById(id).hidden = true; });
     document.getElementById('detailView').hidden = false;
     document.getElementById('detailTitle').textContent = 'Загрузка…';
+    document.getElementById('detailSummary').hidden = true;
     document.getElementById('detailMain').innerHTML = '';
     document.getElementById('detailFinance').innerHTML = '';
     document.getElementById('detailClientDealsSection').hidden = true;
@@ -3525,6 +3530,10 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     }
     const d = data.deal;
     document.getElementById('detailTitle').textContent = d.name;
+    document.getElementById('detailContractNo').textContent = String(d.contractNo ?? '').trim() || '—';
+    document.getElementById('detailAmount').textContent = d.sum == null || d.sum === '' ? '—' : fmtMoney(d.sum);
+    document.getElementById('detailRemainder').textContent = d.remainder == null || d.remainder === '' ? '—' : fmtMoney(d.remainder);
+    document.getElementById('detailSummary').hidden = false;
 
     const group = groupForStage(d.stage);
     document.getElementById('detailStageBlock').style.setProperty('--stage-color', group ? group.color : '#2e5b4f');
@@ -3538,12 +3547,9 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     dupsEl.textContent = extra.length ? 'Также на этапах: ' + extra.join(', ') : '';
 
     const mainRows = [
-      ['Договор №', d.contractNo],
       ['Дата подписания', d.signDate],
-      ['Сумма', fmtMoney(d.sum)],
       ['Оплата', d.payment],
       ['Аванс', fmtMoney(d.prepay)],
-      ['Остаток', fmtMoney(d.remainder)],
       ['Бонус дизайнеру отдали', fmtMoney(d.bonus)],
       ['Адрес', d.address]
     ];
@@ -3608,14 +3614,9 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
 
     const items = data.items || [];
     document.getElementById('detailItems').innerHTML = items.length
-      ? items.map(function (item) {
-          const stages = ITEM_STAGES.map(function (s) {
-            const state = item[s.key];
-            const status = state === 'done' ? 'Готово' : (state === 'progress' ? 'В работе' : 'Не начато');
-            return '<div class="m-row"><span>' + esc(s.label) + '</span><span class="val">' + status + '</span></div>';
-          }).join('');
-          return '<div class="m-item"><div class="m-item-name">' + esc(item.name) + '</div><div>' + stages + '</div></div>';
-        }).join('')
+      ? '<ul class="m-detail-item-list">' + items.map(function (item) {
+          return '<li class="m-row">' + esc(item.name || 'Без названия') + '</li>';
+        }).join('') + '</ul>'
       : '<div class="state-msg">Изделия не добавлены</div>';
 
     // Закупка — единый список позиций (категория на строке, 4-ступенчатый
