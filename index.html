@@ -597,12 +597,19 @@ undefined  .m-tab {
   .m-dlist { padding: 0; }
   .m-drow { display: flex; align-items: center; gap: 10px; padding: 10px 14px; cursor: pointer; }
   .m-drow + .m-drow { border-top: 1px solid var(--border); }
-  .m-address-deck { margin: 6px; border: 1px dashed var(--border); border-radius: 9px; overflow: hidden; }
-  .m-address-deck-title { display: flex; align-items: center; gap: 7px; padding: 8px 10px; background: var(--badge-bg); color: var(--text); font-size: 12px; }
+  .m-address-deck {
+    margin: 8px; border: 1px solid var(--address-border); border-inline-start-width: 3px;
+    border-radius: 9px; overflow: hidden; background: var(--address-bg);
+  }
+  .m-address-deck-title {
+    display: flex; align-items: center; gap: 7px; padding: 8px 10px;
+    border-bottom: 1px solid var(--address-border); background: var(--address-heading); color: var(--text); font-size: 13px;
+  }
   .m-address-deck-title svg { flex: none; color: var(--accent); }
   .m-address-deck-title strong { flex: 1; min-width: 0; overflow-wrap: anywhere; }
   .m-address-deck-title span { flex: none; color: var(--muted); font-size: 11px; }
   .m-address-deck > .m-drow { padding-inline: 10px; }
+  .m-address-deck > .m-drow + .m-drow { border-color: color-mix(in srgb, var(--address-border) 45%, var(--address-bg)); }
   .m-drow:active { background: var(--badge-bg); }
   .m-drow-main { flex: 1; min-width: 0; }
   .m-drow-name { font-size: 13.5px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -666,6 +673,7 @@ undefined  .m-tab {
     --card: #faf4e8; --panel-bg: #faf4e8; --border: #d8c9ad;
     --text: #3b2d20; --muted: #705739; --link: #624420;
     --badge-bg: #e9dfce; --alert: #a53b2c;
+    --address-bg: #efe3cd; --address-heading: #e2d0ad; --address-border: #8d744a;
     --rail-sales: #c6dbd4; --rail-development: #d2d9e4; --rail-production: #e5d3ad;
     --seg-active: #3b2d20; --seg-active-text: #faf4e8;
     color-scheme: light;
@@ -675,6 +683,7 @@ undefined  .m-tab {
     --card: #363228; --panel-bg: #363228; --border: #4a4233;
     --text: #f3e9d8; --muted: #c7b699; --link: #c7b699;
     --badge-bg: #2b2923; --alert: #f5a492;
+    --address-bg: #29271f; --address-heading: #47402e; --address-border: #a59170;
     --rail-sales: #24413c; --rail-development: #323d52; --rail-production: #443b2a;
     --seg-active: #f3e9d8; --seg-active-text: #2b2923;
     color-scheme: dark;
@@ -787,7 +796,7 @@ undefined  .m-tab {
 <div id="app">
 
   <div id="topbar">
-    <h1 onclick="zhutTap_()">DM_CRM<span class="version-badge">v3.30 · pwa</span><span class="m-hdr-sig" id="hdrSig" hidden></span></h1>
+    <h1 onclick="zhutTap_()">DM_CRM<span class="version-badge">v3.31 · pwa</span><span class="m-hdr-sig" id="hdrSig" hidden></span></h1>
   </div>
   <div id="marquee-mobile"></div>
 
@@ -1016,7 +1025,7 @@ undefined  .m-tab {
     </button>
   </nav>
   <footer class="m-release-footer m-pwa-only">
-    <svg class="m-release-mark" viewBox="0 -18 86 101" role="img" aria-label="itivan"><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160"><polyline stroke="none" points="64,-20 150,172 236,-20" fill="none" stroke-width="42"/><polyline points="64,-20 150,172 236,-20" fill="none" stroke="#FF2E93" stroke-width="30"/></svg><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160" style="overflow:visible"><g style="fill:var(--bg);stroke:var(--bg)" stroke-width="20" stroke-linejoin="round"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g><g fill="currentColor"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g></svg></svg><span>DM CRM</span><span class="m-release-version">v3.30</span>
+    <svg class="m-release-mark" viewBox="0 -18 86 101" role="img" aria-label="itivan"><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160"><polyline stroke="none" points="64,-20 150,172 236,-20" fill="none" stroke-width="42"/><polyline points="64,-20 150,172 236,-20" fill="none" stroke="#FF2E93" stroke-width="30"/></svg><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160" style="overflow:visible"><g style="fill:var(--bg);stroke:var(--bg)" stroke-width="20" stroke-linejoin="round"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g><g fill="currentColor"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g></svg></svg><span>DM CRM</span><span class="m-release-version">v3.31</span>
   </footer>
 </div>
 <script>
