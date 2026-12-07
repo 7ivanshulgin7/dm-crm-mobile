@@ -178,11 +178,14 @@
   }
   .m-board-groups { display: grid; gap: var(--home-gap); margin-top: var(--home-section-gap); }
   .m-group-strip {
-    display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px;
-    width: 100%; min-height: clamp(44px, calc(13svh - 49px), 78px); padding: 8px 12px; border: 0; border-radius: 12px;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "label total" "count total";
+    align-content: center; align-items: center; gap: 1px 10px;
+    width: 100%; min-height: clamp(44px, calc(13svh - 49px), 78px); padding: 5px 12px; border: 0; border-radius: 12px;
     background: var(--gc); color: #fff; font: inherit; text-align: left; cursor: pointer;
   }
-  .m-group-strip .title, .m-group-strip .g-total { font-size: 13px; font-weight: 750; }
+  .m-group-strip .title { grid-area: label; font-size: 14px; font-weight: 750; }
+  .m-group-strip .g-total { grid-area: total; font-size: 16px; font-weight: 750; }
+  .m-group-strip .g-count { grid-area: count; }
   .m-group-strip .g-total, .m-group-strip .g-count { white-space: nowrap; font-variant-numeric: tabular-nums; }
   .m-group-strip .g-count { font-size: 12px; opacity: .85; }
   .m-board-finance { margin: 0; padding: 10px; border: 1px solid var(--border); border-radius: 14px; background: var(--card); }
@@ -594,6 +597,12 @@ undefined  .m-tab {
   .m-dlist { padding: 0; }
   .m-drow { display: flex; align-items: center; gap: 10px; padding: 10px 14px; cursor: pointer; }
   .m-drow + .m-drow { border-top: 1px solid var(--border); }
+  .m-address-deck { margin: 6px; border: 1px dashed var(--border); border-radius: 9px; overflow: hidden; }
+  .m-address-deck-title { display: flex; align-items: center; gap: 7px; padding: 8px 10px; background: var(--badge-bg); color: var(--text); font-size: 12px; }
+  .m-address-deck-title svg { flex: none; color: var(--accent); }
+  .m-address-deck-title strong { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .m-address-deck-title span { flex: none; color: var(--muted); font-size: 11px; }
+  .m-address-deck > .m-drow { padding-inline: 10px; }
   .m-drow:active { background: var(--badge-bg); }
   .m-drow-main { flex: 1; min-width: 0; }
   .m-drow-name { font-size: 13.5px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -651,7 +660,6 @@ undefined  .m-tab {
   .m-debt-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: var(--accent); }
   .m-debt-mark { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; border-radius: 1px; background: var(--text); opacity: .45; }
 
-  /* ---------- кнопка темы в шапке ---------- */
   /* Светлая и тёмная версии песочной темы. */
   html[data-theme="sand-light"] {
     --accent: #44683e; --accent-light: #6b885e; --bg: #f1e7d5;
@@ -673,12 +681,21 @@ undefined  .m-tab {
   }
   #marquee-mobile { display: none; }
   :is(#topbar, #tabbar, .m-panel-header) { background: var(--panel-bg); border-color: var(--border); color: var(--text); }
-  .m-group-strip { background: var(--rail-sales); border: 1px solid transparent; border-radius: 8px; color: var(--text); }
+  .m-group-strip { background: var(--rail-sales); border: 1px solid transparent; border-inline-start: 4px solid var(--gc); border-radius: 9px; color: var(--text); }
   .m-group:nth-child(2) .m-group-strip { background: var(--rail-development); }
   .m-group:nth-child(3) .m-group-strip { background: var(--rail-production); }
   .m-group-strip .g-count { color: var(--muted); opacity: 1; }
+  .m-board-finance { background: transparent; padding: 4px 0 0; border: 0; border-top: 1px solid var(--border); border-radius: 0; }
+  .m-board-finance h2 { font-size: 14px; color: var(--text); }
   .m-board-finance button { background: var(--card); }
-  .m-board-finance { background: transparent; padding: 0; border: 0; }
+  .m-board-finance button strong { font-size: 16px; }
+  .m-board-finance-pair button:first-child { background: color-mix(in srgb, var(--alert) 8%, var(--card)); }
+  .m-board-finance-pair button:nth-child(2) { background: color-mix(in srgb, var(--accent) 10%, var(--card)); }
+  #boardDebtsAmount { color: var(--accent); }
+  .m-board-shortcuts button { background: transparent; }
+  .m-board-shortcuts svg { color: var(--accent); }
+  #boardPlanTitle { color: var(--accent); }
+  #boardPlanAmount { font-size: 18px; line-height: 22px; font-variant-numeric: tabular-nums; }
   :is(#boardPurchaseAmount, #boardBonusCount, .m-ppay .due) { color: var(--alert); }
   .m-board-plan .m-seg { border: 1px solid var(--border); }
   .m-board-plan .m-seg button.on { background: var(--seg-active); color: var(--seg-active-text); box-shadow: none; }
@@ -770,7 +787,7 @@ undefined  .m-tab {
 <div id="app">
 
   <div id="topbar">
-    <h1 onclick="zhutTap_()">DM_CRM<span class="version-badge">v3.29 · pwa</span><span class="m-hdr-sig" id="hdrSig" hidden></span></h1>
+    <h1 onclick="zhutTap_()">DM_CRM<span class="version-badge">v3.30 · pwa</span><span class="m-hdr-sig" id="hdrSig" hidden></span></h1>
   </div>
   <div id="marquee-mobile"></div>
 
@@ -815,7 +832,7 @@ undefined  .m-tab {
         </div>
         <button type="button" class="m-board-bonus" onclick="switchTab('bonus')"><span>Бонусы</span><strong id="boardBonusCount">—</strong></button>
       </section>
-      <div class="m-board-shortcuts">
+      <div class="m-board-shortcuts" role="group" aria-label="Быстрые действия">
         <button type="button" class="m-pwa-only" onclick="openMobileTool_('vacations')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Отпуска</button>
         <button type="button" onclick="openZhut_()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10a7 7 0 0 1 14 0v10l-2.5-2-2.5 2-2-2-2 2-2.5-2Z"/><path d="M10 10h.01M14 10h.01"/></svg>Жуть</button>
         <button type="button" class="m-pwa-only" onclick="openMobileTool_('requisites')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zm8 0v5h4M9 12h6m-6 4h6"/></svg>Реквизиты</button>
@@ -999,7 +1016,7 @@ undefined  .m-tab {
     </button>
   </nav>
   <footer class="m-release-footer m-pwa-only">
-    <svg class="m-release-mark" viewBox="0 -18 86 101" role="img" aria-label="itivan"><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160"><polyline stroke="none" points="64,-20 150,172 236,-20" fill="none" stroke-width="42"/><polyline points="64,-20 150,172 236,-20" fill="none" stroke="#FF2E93" stroke-width="30"/></svg><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160" style="overflow:visible"><g style="fill:var(--bg);stroke:var(--bg)" stroke-width="20" stroke-linejoin="round"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g><g fill="currentColor"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g></svg></svg><span>DM CRM</span><span class="m-release-version">v3.29</span>
+    <svg class="m-release-mark" viewBox="0 -18 86 101" role="img" aria-label="itivan"><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160"><polyline stroke="none" points="64,-20 150,172 236,-20" fill="none" stroke-width="42"/><polyline points="64,-20 150,172 236,-20" fill="none" stroke="#FF2E93" stroke-width="30"/></svg><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160" style="overflow:visible"><g style="fill:var(--bg);stroke:var(--bg)" stroke-width="20" stroke-linejoin="round"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g><g fill="currentColor"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g></svg></svg><span>DM CRM</span><span class="m-release-version">v3.30</span>
   </footer>
 </div>
 <script>
@@ -2501,6 +2518,38 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
       '<div class="m-drow-sum">' + fmtMoney(d.sum) + '</div></div>';
   }
 
+  // Как на десктопе: один адрес внутри этапа, с сохранением порядка первого появления.
+  const ADDRESS_STOP_WORDS = new Set(['ул', 'улица', 'д', 'дом', 'пр-т', 'пр', 'проспект', 'г', 'город']);
+  function boardAddressKey_(address) {
+    return String(address || '').toLowerCase().replace(/ё/g, 'е').replace(/[.,]/g, ' ').split(/\s+/)
+      .filter(function (word) { return word && !ADDRESS_STOP_WORDS.has(word); }).join(' ');
+  }
+
+  function stageDealRowsHtml_(deals, stage, withRemainder) {
+    const rowHtml = function (deal) { return dealRowHtml_(deal, stage, false, withRemainder); };
+    if (stage === 'Реализовано') return deals.map(rowHtml).join('');
+    const groups = [];
+    const byAddress = new Map();
+    deals.forEach(function (deal) {
+      const key = boardAddressKey_(deal.address);
+      if (!key) { groups.push([deal]); return; }
+      if (!byAddress.has(key)) {
+        const group = [];
+        byAddress.set(key, group);
+        groups.push(group);
+      }
+      byAddress.get(key).push(deal);
+    });
+    return groups.map(function (group) {
+      const rows = group.map(rowHtml).join('');
+      if (group.length === 1) return rows;
+      const count = group.length + ' ' + plural_(group.length, 'сделка', 'сделки', 'сделок');
+      return '<section class="m-address-deck"><div class="m-address-deck-title">' +
+        '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 14.5s-4.5-4.6-4.5-8a4.5 4.5 0 0 1 9 0c0 3.4-4.5 8-4.5 8Z"/><circle cx="8" cy="6.5" r="1.5"/></svg>' +
+        '<strong>' + esc(group[0].address) + '</strong><span>' + count + '</span></div>' + rows + '</section>';
+    }).join('');
+  }
+
   function renderBoard() {
     const totalCount = ALL_DEALS.length;
     document.getElementById('summaryBar').textContent = totalCount + ' ' + plural_(totalCount, 'сделка', 'сделки', 'сделок') + ' · ' + fmtMoney(sumOf_(ALL_DEALS));
@@ -2563,7 +2612,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
       '<div class="m-dstages" id="boardStages">' + chips + '</div>' +
       '<div class="m-gview-list" id="boardStageList">' +
       (deals.length
-        ? '<div class="m-section m-dlist">' + deals.map(function (d) { return dealRowHtml_(d, sel, false, withRem); }).join('') + '</div>'
+        ? '<div class="m-section m-dlist">' + stageDealRowsHtml_(deals, sel, withRem) + '</div>'
         : '<div class="state-msg">Нет сделок на этапе «' + esc(sel) + '»</div>') +
       '</div></div>';
   }
