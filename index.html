@@ -434,9 +434,13 @@
   .m-pwa-btn.secondary { background: transparent; color: var(--accent); border-color: var(--border); }
   html[data-theme="sand-dark"] .m-pwa-btn:not(.secondary) { color: #121215; }
   body.m-busy .summary-bar::after { content: ' · обновляется…'; color: var(--accent); font-weight: 600; }
-  html[data-build="pwa"] #boardDash { position: relative; }
-  html[data-build="pwa"] body.m-offline #boardDash:not([hidden])::after { content: "Нет связи"; position: absolute; inset: 3px 8px auto auto; padding-inline: 2px; background: var(--card); color: var(--muted); font-size: 10px; line-height: 1; pointer-events: none; }
-  body.m-offline .summary-bar::after { content: ' · нет связи'; color: #c0392b; font-weight: 600; }
+  .m-offline-status {
+    position: fixed; z-index: 20; right: max(8px, env(safe-area-inset-right, 0px));
+    bottom: max(5px, env(safe-area-inset-bottom, 0px)); padding: 3px 7px;
+    color: var(--alert); background: var(--card); border: 1px solid var(--border);
+    border-radius: 6px; font-size: 11px; font-weight: 700; pointer-events: none;
+  }
+  .m-offline-status:empty { display: none; }
   /* бегущая полоска под шапкой, пока идёт запрос (mobile-v2.3) */
   body.m-busy #topbar::after {
     content: ''; position: absolute; left: 0; bottom: -1px; height: 2px; width: 35%;
@@ -801,10 +805,11 @@ undefined  .m-tab {
   <div class="m-launch-agent"><i class="m-launch-outline" hidden></i><span class="m-launch-cursor"><b>Лёша</b></span></div>
   <div class="m-launch-status"><strong>Загружаем CRM…</strong><progress class="m-launch-meter" value="0" max="1" hidden></progress></div>
 </div>
+<div id="offlineStatus" class="m-offline-status m-pwa-only" role="status"></div>
 <div id="app">
 
   <div id="topbar">
-    <h1 onclick="zhutTap_()">DM_CRM<span class="version-badge">v3.32 · pwa</span><span class="m-hdr-sig" id="hdrSig" hidden></span></h1>
+    <h1 onclick="zhutTap_()">DM_CRM<span class="version-badge">v3.33 · pwa</span><span class="m-hdr-sig" id="hdrSig" hidden></span></h1>
   </div>
   <div id="marquee-mobile"></div>
 
@@ -1038,7 +1043,7 @@ undefined  .m-tab {
     </button>
   </nav>
   <footer class="m-release-footer m-pwa-only">
-    <svg class="m-release-mark" viewBox="0 -18 86 101" role="img" aria-label="itivan"><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160"><polyline stroke="none" points="64,-20 150,172 236,-20" fill="none" stroke-width="42"/><polyline points="64,-20 150,172 236,-20" fill="none" stroke="#FF2E93" stroke-width="30"/></svg><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160" style="overflow:visible"><g style="fill:var(--bg);stroke:var(--bg)" stroke-width="20" stroke-linejoin="round"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g><g fill="currentColor"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g></svg></svg><span>DM CRM</span><span class="m-release-version">v3.32</span>
+    <svg class="m-release-mark" viewBox="0 -18 86 101" role="img" aria-label="itivan"><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160"><polyline stroke="none" points="64,-20 150,172 236,-20" fill="none" stroke-width="42"/><polyline points="64,-20 150,172 236,-20" fill="none" stroke="#FF2E93" stroke-width="30"/></svg><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160" style="overflow:visible"><g style="fill:var(--bg);stroke:var(--bg)" stroke-width="20" stroke-linejoin="round"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g><g fill="currentColor"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g></svg></svg><span>DM CRM</span><span class="m-release-version">v3.33</span>
   </footer>
 </div>
 <script>
@@ -1850,6 +1855,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
   const IS_APPS_SCRIPT = !!(window.google && google.script && google.script.run);
   const API_URL_KEY = 'dmcrm_m_api_url';
   const API_TIMEOUT_MS = 30000;
+  const OFFLINE_MESSAGE = 'Офлайн. Для загрузки новых данных нужен интернет.';
   function getApiUrl_() {
     try { return localStorage.getItem(API_URL_KEY) || ''; } catch (e) { console.error(e); return ''; }
   }
@@ -1871,11 +1877,12 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
         else reject(new Error('Неизвестное действие: ' + action));
       });
     }
+    if (navigator.onLine === false) return Promise.reject(new Error(OFFLINE_MESSAGE));
     // Не ждать вечно: через API_TIMEOUT_MS — понятная ошибка с «Повторить».
     const ctrl = window.AbortController ? new AbortController() : null;
     const timer = ctrl ? setTimeout(function () { ctrl.abort(); }, API_TIMEOUT_MS) : null;
-    const opts = ctrl ? { signal: ctrl.signal } : {};
-    if (PRIVATE_ACTIONS.includes(action)) opts.cache = 'no-store';
+    const opts = { cache: 'no-store' };
+    if (ctrl) opts.signal = ctrl.signal;
     // Пароль — только POST-ом (в адрес запроса не кладём), остальное — GET.
     const req = POST_ACTIONS.indexOf(action) !== -1
       ? fetch(getApiUrl_(), Object.assign({ method: 'POST', body: JSON.stringify(Object.assign({ action: action }, params || {})) }, opts))
@@ -1886,14 +1893,13 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
         throw err;
       })
       .then(function (res) {
-        clearTimeout(timer);
         if (!res.ok) throw new Error('Сервер ответил ' + res.status);
         return res.json();
       })
       .then(function (json) {
         if (!json || !json.ok) throw new Error((json && json.error) || 'Сервер вернул ошибку');
         return json.data;
-      });
+      }).finally(function () { clearTimeout(timer); });
   }
   // Ссылка из адреса (#exec=...) — сохранить и убрать из адресной строки.
   (function takeExecFromHash_() {
@@ -1932,10 +1938,10 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     document.getElementById('boardBody').innerHTML = '<div class="state-msg">Загрузка сделок…</div>';
     loadBoard();
   }
-  // Пометка «нет связи» в строке сводки (SW в это время отдаёт последний
-  // сохранённый ответ, если он есть).
   function setOffline_(off) {
-    document.body.classList.toggle('m-offline', !!off);
+    const status = document.getElementById('offlineStatus');
+    const label = off ? 'Офлайн' : '';
+    if (status.textContent !== label) status.textContent = label;
   }
 
   // ---------- быстрый старт (mobile-v2.3) ----------
@@ -2064,7 +2070,9 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
 
   function loadBoard() {
     if (!IS_APPS_SCRIPT && !getApiUrl_()) { showPwaSetup_(); return; }
-    startBoardLaunch_();
+    restoreBoardPlan_();
+    if (IS_APPS_SCRIPT || navigator.onLine !== false) startBoardLaunch_();
+    else setOffline_(true);
     const cached = readBoardCache_();
     let slowHint = null;
     if (cached && !document.querySelector('.m-group')) {
@@ -2098,15 +2106,29 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
   // Их счётчики на вкладках до этого — из сохранённого на телефоне.
   let registriesStarted = false;
   function startRegistries_() {
-    if (registriesStarted || !(IS_APPS_SCRIPT || getApiUrl_())) return;
+    if (registriesStarted || !(IS_APPS_SCRIPT || (getApiUrl_() && navigator.onLine !== false))) return;
     registriesStarted = true;
+    refreshHomeRegistries_();
+  }
+  function refreshHomeRegistries_() {
     loadRegistry_('purchase', false);
     if (!GATE_ON || gateToken_()) GATED_KINDS.forEach(function (k) { loadRegistry_(k, false); }); // с паролем — счётчики только после него
   }
 
   const BOARD_PLAN_MONTH = new Intl.DateTimeFormat('ru-RU', { month: 'long', year: 'numeric', timeZone: 'UTC' });
   const BOARD_MOSCOW_DAY = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Moscow', year: 'numeric', month: '2-digit', day: '2-digit' });
+  const BOARD_PLAN_LS = 'dmcrm_m_plan_cache';
   let boardPlan = null, boardPlanPeriod = 'year', boardPlanRefreshing = false;
+  function restoreBoardPlan_() {
+    if (IS_APPS_SCRIPT || boardPlan) return;
+    try {
+      const saved = JSON.parse(localStorage.getItem(BOARD_PLAN_LS) || 'null');
+      if (saved && saved.url === getApiUrl_() && saved.plan) {
+        boardPlan = saved.plan;
+        renderBoardPlan_();
+      }
+    } catch (err) { console.error('restoreBoardPlan:', err); }
+  }
   function setBoardPlanPeriod_(period) {
     boardPlanPeriod = period;
     document.querySelectorAll('#boardPlanSeg button').forEach(function (button) {
@@ -2173,9 +2195,19 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
   }
   function loadBoardPlan_() {
     if (boardPlanRefreshing || !(IS_APPS_SCRIPT || getApiUrl_())) return;
+    if (!IS_APPS_SCRIPT && navigator.onLine === false) {
+      if (!boardPlan) document.getElementById('boardPlanStatus').textContent = 'План ещё не сохранён';
+      return;
+    }
     boardPlanRefreshing = true;
+    const source = getApiUrl_();
     api('getBoardPlan').then(function (plan) {
+      if (!IS_APPS_SCRIPT && source !== getApiUrl_()) return;
       boardPlan = plan;
+      if (!IS_APPS_SCRIPT && plan) {
+        try { localStorage.setItem(BOARD_PLAN_LS, JSON.stringify({ url: source, plan: plan })); }
+        catch (err) { console.error('saveBoardPlan:', err); }
+      }
       renderBoardPlan_();
     }).catch(function (err) {
       console.error('getBoardPlan:', err);
@@ -2394,7 +2426,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
       document.getElementById('walletBody').innerHTML = walletSnapshotHtml_(snapshot);
     } catch (err) {
       if (currentTab === 'wallet' && request === walletRequest && !document.hidden) {
-        lockWallet_(WALLET_ERRORS[err.message] || 'Не удалось загрузить остатки.');
+        lockWallet_(WALLET_ERRORS[err.message] || (err.message === OFFLINE_MESSAGE ? OFFLINE_MESSAGE : 'Не удалось загрузить остатки.'));
       }
     }
   }
@@ -3672,9 +3704,9 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
   // showBusy — показать полоску загрузки (возврат в приложение); плановое
   // обновление раз в 20с идёт тихо, чтобы полоска не мигала постоянно.
   function backgroundRefresh(showBusy) {
-    if (detailOpen) return;
-    if (!IS_APPS_SCRIPT && !getApiUrl_()) return;
-    if (!document.querySelector('.m-group')) return; // первая загрузка ещё идёт или упала — это loadBoard
+    if (detailOpen && !showBusy) return;
+    if (!IS_APPS_SCRIPT && (!getApiUrl_() || navigator.onLine === false)) return;
+    if (!lastBoardSnapshot) return; // первая загрузка ещё идёт или упала — это loadBoard
     if (showBusy) setBusy_(true);
     api('getBoard').then(function (deals) {
       if (detailOpen) { saveBoardCache_(deals); setOffline_(false); return; }
@@ -3725,6 +3757,15 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
   if (!IS_APPS_SCRIPT) {
     try { history.replaceState(navSnapshot_(), ''); } catch (e) { console.error(e); }
     window.addEventListener('popstate', onNavPop_);
+    window.addEventListener('offline', function () { setOffline_(true); });
+    window.addEventListener('online', function () {
+      if (!getApiUrl_()) { setOffline_(false); return; }
+      if (!lastBoardSnapshot) { loadBoard(); return; }
+      backgroundRefresh(true);
+      loadBoardPlan_();
+      if (registriesStarted) refreshHomeRegistries_();
+      else startRegistries_();
+    });
     // iPhone (приложение на экране «Домой»): своего «назад» нет, а системный
     // свайп от края в таком режиме не работает — делаем свой: от левого края
     // (24px) вправо на 70px+ — шаг назад. На Android — системный жест/кнопка.
