@@ -207,7 +207,7 @@
   .m-board-plan .m-seg { margin: 0; }
   .m-board-plan progress { display: block; width: 100%; height: 6px; margin: 5px 0; accent-color: var(--accent); }
   .m-board-plan .m-seg button { min-height: 36px; }
-  .m-plan-chart { display: block; width: 100%; height: clamp(48px, 10svh, 92px); margin: 4px 0; padding: 0; border: 0; background: none; color: inherit; }
+  .m-plan-chart { display: block; width: 100%; height: clamp(38px, 9.2svh, 84px); margin: 4px 0; padding: 0; border: 0; background: none; color: inherit; }
   .m-plan-chart svg { width: 100%; height: 100%; display: block; }
   .m-plan-axis { display: flex; justify-content: space-between; gap: 3px; height: 14px; color: var(--muted); font-size: 10.5px; line-height: 14px; }
   .m-plan-chart line, .m-plan-chart polyline { fill: none; vector-effect: non-scaling-stroke; }
@@ -226,29 +226,34 @@
   html[data-build="pwa"]:has(#boardView:is(.m-home, .m-searching):not([hidden])) { overflow: hidden; }
   html[data-build="pwa"] #app:has(#boardView:is(.m-home, .m-searching):not([hidden])) { height: var(--board-viewport, 100dvh); min-height: 0; }
   html[data-build="pwa"] #boardView:is(.m-home, .m-searching) { min-height: 0; padding-bottom: 0; }
-  html[data-build="pwa"] #boardView.m-home { overflow-y: auto; }
+  html[data-build="pwa"] #boardView.m-home { overflow: clip; container-type: size; }
   html[data-build="pwa"] .m-home :is(#boardDash, #boardBody, #boardExtras), .m-searching #boardDash { flex-shrink: 0; }
   html[data-build="pwa"] .m-searching #boardBody { flex: 1; min-height: 0; overflow-y: auto; }
   html[data-build="pwa"]:has(#boardView.m-searching:not([hidden]) #boardSearch:focus) .m-release-footer { display: none; }
-  @media (max-height: 700px) {
-    html[data-build="pwa"] #boardDash { padding-block: 4px; }
+  @media (max-height: 720px) {
     html[data-build="pwa"] #boardPlan { padding-block: 5px; }
-    html[data-build="pwa"] #boardPlan .m-seg button { min-height: 30px; padding-block: 4px; }
     html[data-build="pwa"] #boardPlan progress, html[data-build="pwa"] #boardPlanAxis { display: none; }
+    html[data-build="pwa"] #boardPlan .m-seg button { min-height: 30px; padding-block: 4px; }
+    html[data-build="pwa"] #boardPlan .m-plan-chart { height: clamp(36px, 6.6svh, 48px); }
+    html[data-build="pwa"] #boardDash { padding-block: 4px; }
   }
   @media (max-height: 620px) {
-    html[data-build="pwa"] .m-home { --home-gap: 6px; --home-section-gap: 6px; }
-    html[data-build="pwa"] #boardPlan .m-plan-chart { height: 36px; }
+    html[data-build="pwa"] .m-home { --home-gap: 5px; --home-section-gap: 5px; }
+    html[data-build="pwa"] #boardPlan { margin-top: 4px; padding-block: 0 2px; }
+    html[data-build="pwa"] #boardPlan .m-plan-chart { height: 32px; margin-block: 2px; }
     html[data-build="pwa"] #boardPlan .m-seg button { min-height: 26px; }
+    html[data-build="pwa"] #boardDash { padding-block: 2px; }
+    html[data-build="pwa"] #boardDash .m-dash-search { min-height: 44px; }
+    html[data-build="pwa"] #app:has(#boardView.m-home:not([hidden])) > .m-release-footer { padding-block: 0 max(2px, env(safe-area-inset-bottom, 0px)); }
   }
   @media (min-height: 701px) and (max-height: 809px) {
     html[data-build="pwa"] .m-board-shortcuts button { min-height: clamp(48px, 7.8svh, 62px); }
   }
-  @media (min-height: 810px) {
+  @container (min-height: 780px) {
     html[data-build="pwa"] .m-board-shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 0; }
     html[data-build="pwa"] .m-board-shortcuts button {
       grid-template-columns: auto 1fr; align-items: center; justify-items: start;
-      gap: 8px; min-height: clamp(48px, 6.4svh, 58px); padding-inline: 12px; font-size: 13px;
+      gap: 8px; min-height: clamp(44px, calc(10cqh - 33px), 58px); padding-inline: 12px; font-size: 13px;
     }
   }
   .m-board-finance button { display: grid; align-content: center; gap: 3px; min-height: clamp(48px, calc(12svh - 35px), 80px); padding: 7px 11px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
@@ -436,9 +441,15 @@
   body.m-busy .summary-bar::after { content: ' · обновляется…'; color: var(--accent); font-weight: 600; }
   .m-offline-status {
     position: sticky; z-index: 20; top: env(safe-area-inset-top, 0px);
-    align-self: flex-end; flex-shrink: 0; margin: 4px max(12px, env(safe-area-inset-right, 0px)) 2px 0; padding: 4px 8px;
+    align-self: center; flex-shrink: 0; margin: 4px 0 2px; padding: 4px 8px;
     color: var(--alert); background: var(--card); border: 1px solid var(--border);
     border-radius: 6px; font-size: 11px; font-weight: 700; pointer-events: none;
+  }
+  #app:has(#boardView.m-home:not([hidden])) > .m-offline-status {
+    position: absolute; top: calc(env(safe-area-inset-top, 0px) + 18px); margin: 0; padding-block: 2px;
+  }
+  @media (max-height: 720px) {
+    #app:has(#boardView.m-home:not([hidden])) > .m-offline-status { top: calc(env(safe-area-inset-top, 0px) + 12px); }
   }
   .m-offline-status:empty { display: none; }
   /* бегущая полоска под шапкой, пока идёт запрос (mobile-v2.3) */
@@ -713,6 +724,11 @@ undefined  .m-tab {
   .m-board-finance-pair button:first-child { background: color-mix(in srgb, var(--alert) 8%, var(--card)); }
   .m-board-finance-pair button:nth-child(2) { background: color-mix(in srgb, var(--accent) 10%, var(--card)); }
   #boardDebtsAmount { color: var(--accent); }
+  @media (max-height: 720px) {
+    html[data-build="pwa"] .m-board-finance { padding-top: 2px; }
+    html[data-build="pwa"] .m-board-finance h2 { margin-bottom: 4px; }
+    html[data-build="pwa"] .m-board-finance button { gap: 0; padding-block: 3px; }
+  }
   .m-board-shortcuts button { background: transparent; }
   .m-board-shortcuts svg { color: var(--accent); }
   #boardPlanTitle { color: var(--accent); }
@@ -809,7 +825,7 @@ undefined  .m-tab {
   <div id="offlineStatus" class="m-offline-status m-pwa-only" role="status"></div>
 
   <div id="topbar">
-    <h1 onclick="zhutTap_()">DM_CRM<span class="version-badge">v3.34 · pwa</span><span class="m-hdr-sig" id="hdrSig" hidden></span></h1>
+    <h1 onclick="zhutTap_()">DM_CRM<span class="version-badge">v3.35 · pwa</span><span class="m-hdr-sig" id="hdrSig" hidden></span></h1>
   </div>
   <div id="marquee-mobile"></div>
 
@@ -1043,7 +1059,7 @@ undefined  .m-tab {
     </button>
   </nav>
   <footer class="m-release-footer m-pwa-only">
-    <svg class="m-release-mark" viewBox="0 -18 86 101" role="img" aria-label="itivan"><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160"><polyline stroke="none" points="64,-20 150,172 236,-20" fill="none" stroke-width="42"/><polyline points="64,-20 150,172 236,-20" fill="none" stroke="#FF2E93" stroke-width="30"/></svg><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160" style="overflow:visible"><g style="fill:var(--bg);stroke:var(--bg)" stroke-width="20" stroke-linejoin="round"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g><g fill="currentColor"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g></svg></svg><span>DM CRM</span><span class="m-release-version">v3.34</span>
+    <svg class="m-release-mark" viewBox="0 -18 86 101" role="img" aria-label="itivan"><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160"><polyline stroke="none" points="64,-20 150,172 236,-20" fill="none" stroke-width="42"/><polyline points="64,-20 150,172 236,-20" fill="none" stroke="#FF2E93" stroke-width="30"/></svg><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160" style="overflow:visible"><g style="fill:var(--bg);stroke:var(--bg)" stroke-width="20" stroke-linejoin="round"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g><g fill="currentColor"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g></svg></svg><span>DM CRM</span><span class="m-release-version">v3.35</span>
   </footer>
 </div>
 <script>

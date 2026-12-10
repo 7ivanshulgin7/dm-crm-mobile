@@ -1,5 +1,5 @@
 // Версию CACHE_NAME обновляет build-pwa.js.
-const CACHE_NAME = 'dmcrm-mobile-v3.34';
+const CACHE_NAME = 'dmcrm-mobile-v3.35';
 const CACHE_PREFIX = 'dmcrm-mobile-';
 const BACKUP_CACHE = CACHE_PREFIX + 'fallback';
 const APP_SHELL = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png'];
