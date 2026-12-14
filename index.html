@@ -352,6 +352,17 @@
   .m-section-body { padding: 0 14px 14px; }
   .m-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
   .m-row:last-child { border-bottom: none; }
+  .m-detail-copy {
+    width: 100%; min-height: 44px; align-items: center; padding-inline: 0;
+    border: 0; border-bottom: 1px solid var(--border); background: transparent;
+    color: var(--text); font: inherit; font-size: 13px; text-align: left; cursor: pointer;
+  }
+  .m-detail-copy > :first-child { color: var(--muted); }
+  .m-detail-copy .val { margin-inline-start: auto; overflow-wrap: anywhere; }
+  .m-detail-copy:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .m-detail-copy-icon { flex: none; color: var(--accent); font-size: 16px; }
+  .m-detail-copy-status { margin: 4px 0 0; color: var(--accent); font-size: 12px; }
+  .m-detail-copy-status:empty { display: none; }
   .m-row label { color: var(--muted); white-space: nowrap; flex-shrink: 0; }
   .m-row .val { color: var(--text); text-align: right; font-weight: 500; }
 
@@ -825,7 +836,7 @@ undefined  .m-tab {
   <div id="offlineStatus" class="m-offline-status m-pwa-only" role="status"></div>
 
   <div id="topbar">
-    <h1 onclick="zhutTap_()">DM_CRM<span class="version-badge">v3.35 · pwa</span><span class="m-hdr-sig" id="hdrSig" hidden></span></h1>
+    <h1 onclick="zhutTap_()">DM_CRM<span class="version-badge">v3.36 · pwa</span><span class="m-hdr-sig" id="hdrSig" hidden></span></h1>
   </div>
   <div id="marquee-mobile"></div>
 
@@ -977,7 +988,10 @@ undefined  .m-tab {
       <button type="button" class="m-board-calls m-dtab m-dtab-wide" data-sec="finance" aria-pressed="false" onclick="showDetailTab_('finance')">Закупка и финансы</button>
     </div>
     <div class="m-dsecs" id="detailSections">
-      <div class="m-section m-dsec" data-sec="main"><div class="m-section-body" id="detailMain"></div></div>
+      <div class="m-section m-dsec" data-sec="main">
+        <div class="m-section-body" id="detailMain"></div>
+        <div class="m-section-body m-detail-copy-status" id="detailCopyStatus" role="status"></div>
+      </div>
       <div class="m-section m-dsec m-dsec-off" data-sec="contacts"><div class="m-section-body" id="detailContacts"></div></div>
       <div class="m-dsec m-dsec-off" data-sec="items">
         <div class="m-section"><div class="m-section-body" id="detailItems"></div></div>
@@ -1059,7 +1073,7 @@ undefined  .m-tab {
     </button>
   </nav>
   <footer class="m-release-footer m-pwa-only">
-    <svg class="m-release-mark" viewBox="0 -18 86 101" role="img" aria-label="itivan"><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160"><polyline stroke="none" points="64,-20 150,172 236,-20" fill="none" stroke-width="42"/><polyline points="64,-20 150,172 236,-20" fill="none" stroke="#FF2E93" stroke-width="30"/></svg><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160" style="overflow:visible"><g style="fill:var(--bg);stroke:var(--bg)" stroke-width="20" stroke-linejoin="round"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g><g fill="currentColor"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g></svg></svg><span>DM CRM</span><span class="m-release-version">v3.35</span>
+    <svg class="m-release-mark" viewBox="0 -18 86 101" role="img" aria-label="itivan"><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160"><polyline stroke="none" points="64,-20 150,172 236,-20" fill="none" stroke-width="42"/><polyline points="64,-20 150,172 236,-20" fill="none" stroke="#FF2E93" stroke-width="30"/></svg><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160" style="overflow:visible"><g style="fill:var(--bg);stroke:var(--bg)" stroke-width="20" stroke-linejoin="round"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g><g fill="currentColor"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g></svg></svg><span>DM CRM</span><span class="m-release-version">v3.36</span>
   </footer>
 </div>
 <script>
@@ -2792,6 +2806,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     document.getElementById('detailTitle').textContent = 'Загрузка…';
     document.getElementById('detailSummary').hidden = true;
     document.getElementById('detailMain').innerHTML = '';
+    document.getElementById('detailCopyStatus').textContent = '';
     document.getElementById('detailFinance').innerHTML = '';
     document.getElementById('detailClientDealsSection').hidden = true;
     const links = document.getElementById('detailLinks');
@@ -3571,6 +3586,43 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     }
   }
 
+  async function copyDetailValue_(button) {
+    const value = button.dataset.copy;
+    let copied = false;
+    try {
+      if (navigator.clipboard) {
+        try { await navigator.clipboard.writeText(value); copied = true; }
+        catch (_) { /* Встроенный браузер может запретить Clipboard API. */ }
+      }
+      if (!copied) {
+        const input = document.createElement('textarea');
+        input.value = value;
+        input.readOnly = true;
+        input.style.cssText = 'position:fixed;inset:0 auto auto 0;opacity:0;pointer-events:none';
+        document.body.appendChild(input);
+        try {
+          input.select();
+          copied = document.execCommand('copy');
+        } finally {
+          input.remove();
+          if (button.isConnected) button.focus({ preventScroll: true });
+        }
+      }
+    } catch (err) { console.error('copyDetailValue:', err); }
+    if (!button.isConnected) return;
+    button.querySelector('.m-detail-copy-icon').textContent = copied ? '✓' : '⧉';
+    document.getElementById('detailCopyStatus').textContent = (copied ? 'Скопировано: ' : 'Не удалось скопировать: ') + button.dataset.label;
+  }
+
+  function detailMainRowHtml_(label, value, note) {
+    const content = String(value ?? '').trim();
+    if (!content) return '<div class="m-row"><label>' + esc(label) + '</label><span class="val">—</span></div>';
+    return '<button type="button" class="m-row m-detail-copy" data-label="' + esc(label) + '" data-copy="' + esc(content) +
+      '" title="Скопировать" onclick="copyDetailValue_(this)"><span>' + esc(label) + '</span><span class="val">' +
+      esc(content) + (note ? ' <span style="color:var(--muted)">#' + esc(note) + '</span>' : '') +
+      '</span><span class="m-detail-copy-icon" aria-hidden="true">⧉</span></button>';
+  }
+
   function renderDetail(data) {
     if (!data) {
       document.getElementById('detailTitle').textContent = 'Сделка не найдена';
@@ -3594,21 +3646,25 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     dupsEl.hidden = !extra.length;
     dupsEl.textContent = extra.length ? 'Также на этапах: ' + extra.join(', ') : '';
 
+    const client = d.client || {};
+    const contacts = data.contacts || [];
+    const contactWith = function (field) {
+      return contacts.find(function (contact) { return contact.role === 'Клиент' && contact[field]; }) || {};
+    };
+    const phone = client.phone || contactWith('phone').phone;
+    const email = client.email || contactWith('email').email;
     const mainRows = [
+      ['Клиент', client.name, client.id],
+      ['Адрес', d.address],
+      ['Телефон', phone],
+      ...(email ? [['Email', email]] : []),
       ['Дата подписания', d.signDate],
       ['Оплата', d.payment],
       ['Аванс', fmtMoney(d.prepay)],
-      ['Бонус дизайнеру отдали', fmtMoney(d.bonus)],
-      ['Адрес', d.address]
+      ['Бонус дизайнеру отдали', fmtMoney(d.bonus)]
     ];
-    // "Клиент" — плательщик (сущность со своим id, лист "Клиенты"), первой
-    // строкой, как в десктопной панели (clientFieldHtml).
-    const clientRowHtml = d.client
-      ? '<div class="m-row"><label>Клиент</label><div class="val" style="color:var(--link); font-weight:600;">' +
-        esc(d.client.name || '—') + ' <span style="color:var(--muted); font-weight:400;">#' + esc(d.client.id) + '</span></div></div>'
-      : '<div class="m-row"><label>Клиент</label><div class="val">—</div></div>';
-    document.getElementById('detailMain').innerHTML = clientRowHtml + mainRows.map(function (row) {
-      return '<div class="m-row"><label>' + esc(row[0]) + '</label><div class="val">' + esc(row[1] || '—') + '</div></div>';
+    document.getElementById('detailMain').innerHTML = mainRows.map(function (row) {
+      return detailMainRowHtml_(...row);
     }).join('');
 
     const links = document.getElementById('detailLinks');
@@ -3648,7 +3704,6 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
       document.getElementById('detailClientDeals').replaceChildren();
     }
 
-    const contacts = data.contacts || [];
     document.getElementById('detailContacts').innerHTML = contacts.length
       ? contacts.map(function (c) {
           return '<div class="m-contact">' +
