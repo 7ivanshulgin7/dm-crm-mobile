@@ -352,15 +352,21 @@
   .m-section-body { padding: 0 14px 14px; }
   .m-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
   .m-row:last-child { border-bottom: none; }
-  .m-detail-copy {
-    width: 100%; min-height: 44px; align-items: center; padding-inline: 0;
-    border: 0; border-bottom: 1px solid var(--border); background: transparent;
-    color: var(--text); font: inherit; font-size: 13px; text-align: left; cursor: pointer;
+  .m-detail-action-row { align-items: center; gap: 4px; padding-block: 0; }
+  .m-detail-value { flex: 1; min-width: 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 44px; }
+  .m-detail-value .val { overflow-wrap: anywhere; }
+  .m-detail-value:is(a, button), .m-detail-copy {
+    border: 0; background: transparent; padding: 0; color: var(--text); font: inherit; text-decoration: none; cursor: pointer;
   }
-  .m-detail-copy > :first-child { color: var(--muted); }
-  .m-detail-copy .val { margin-inline-start: auto; overflow-wrap: anywhere; }
-  .m-detail-copy:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-  .m-detail-copy-icon { flex: none; color: var(--accent); font-size: 16px; }
+  .m-detail-value:is(a, button) .val { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+  .m-detail-copy { flex: none; width: 44px; min-height: 44px; color: var(--accent); font-size: 16px; }
+  :is(.m-detail-value, .m-detail-copy):focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .m-detail-navigation { width: min(340px, calc(100% - 24px)); padding: 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--panel-bg); color: var(--text); }
+  .m-detail-navigation::backdrop { background: rgb(0 0 0 / 40%); }
+  .m-detail-navigation h2 { margin: 0 0 8px; font-size: 16px; }
+  .m-detail-navigation p { margin: 0 0 10px; overflow-wrap: anywhere; }
+  .m-detail-navigation form { display: grid; gap: 6px; }
+  .m-detail-navigation a { text-decoration: none; }
   .m-detail-copy-status { margin: 4px 0 0; color: var(--accent); font-size: 12px; }
   .m-detail-copy-status:empty { display: none; }
   .m-row label { color: var(--muted); white-space: nowrap; flex-shrink: 0; }
@@ -836,7 +842,7 @@ undefined  .m-tab {
   <div id="offlineStatus" class="m-offline-status m-pwa-only" role="status"></div>
 
   <div id="topbar">
-    <h1 onclick="zhutTap_()">DM_CRM<span class="version-badge">v3.36 · pwa</span><span class="m-hdr-sig" id="hdrSig" hidden></span></h1>
+    <h1 onclick="zhutTap_()">DM_CRM<span class="version-badge">v3.37 · pwa</span><span class="m-hdr-sig" id="hdrSig" hidden></span></h1>
   </div>
   <div id="marquee-mobile"></div>
 
@@ -1011,6 +1017,15 @@ undefined  .m-tab {
         </section>
       </div>
     </div>
+    <dialog id="detailNavigation" class="m-detail-navigation" aria-labelledby="detailNavigationTitle">
+      <h2 id="detailNavigationTitle">Открыть адрес</h2>
+      <p id="detailNavigationAddress"></p>
+      <form method="dialog">
+        <a id="detailNavigatorLink" class="m-board-calls" onclick="this.closest('dialog').close()">Яндекс Навигатор</a>
+        <a id="detailMapsLink" class="m-board-calls" target="_blank" rel="noopener noreferrer" onclick="this.closest('dialog').close()">Яндекс Карты в браузере</a>
+        <button type="submit" class="m-board-calls">Отмена</button>
+      </form>
+    </dialog>
   </div>
 
   <!-- Нижняя панель вкладок (mobile-v2.4) -->
@@ -1073,7 +1088,7 @@ undefined  .m-tab {
     </button>
   </nav>
   <footer class="m-release-footer m-pwa-only">
-    <svg class="m-release-mark" viewBox="0 -18 86 101" role="img" aria-label="itivan"><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160"><polyline stroke="none" points="64,-20 150,172 236,-20" fill="none" stroke-width="42"/><polyline points="64,-20 150,172 236,-20" fill="none" stroke="#FF2E93" stroke-width="30"/></svg><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160" style="overflow:visible"><g style="fill:var(--bg);stroke:var(--bg)" stroke-width="20" stroke-linejoin="round"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g><g fill="currentColor"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g></svg></svg><span>DM CRM</span><span class="m-release-version">v3.36</span>
+    <svg class="m-release-mark" viewBox="0 -18 86 101" role="img" aria-label="itivan"><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160"><polyline stroke="none" points="64,-20 150,172 236,-20" fill="none" stroke-width="42"/><polyline points="64,-20 150,172 236,-20" fill="none" stroke="#FF2E93" stroke-width="30"/></svg><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160" style="overflow:visible"><g style="fill:var(--bg);stroke:var(--bg)" stroke-width="20" stroke-linejoin="round"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g><g fill="currentColor"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g></svg></svg><span>DM CRM</span><span class="m-release-version">v3.37</span>
   </footer>
 </div>
 <script>
@@ -3578,6 +3593,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
   // повторно history.back() не звать.
   function closeDetail(fromPopstate) {
     if (!detailOpen) return;
+    document.getElementById('detailNavigation').close();
     detailOpen = false;
     document.getElementById('detailView').hidden = true;
     document.getElementById(VIEW_BY_TAB[currentTab]).hidden = false;
@@ -3614,13 +3630,32 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     document.getElementById('detailCopyStatus').textContent = (copied ? 'Скопировано: ' : 'Не удалось скопировать: ') + button.dataset.label;
   }
 
-  function detailMainRowHtml_(label, value, note) {
+  function openDetailNavigation_(button) {
+    const address = button.dataset.address;
+    const search = encodeURIComponent(address);
+    document.getElementById('detailNavigationAddress').textContent = address;
+    document.getElementById('detailNavigatorLink').href = 'yandexnavi://map_search?text=' + search;
+    document.getElementById('detailMapsLink').href = 'https://yandex.ru/maps/?text=' + search;
+    document.getElementById('detailNavigation').showModal();
+  }
+
+  function detailMainRowHtml_(label, value, note, action) {
     const content = String(value ?? '').trim();
-    if (!content) return '<div class="m-row"><label>' + esc(label) + '</label><span class="val">—</span></div>';
-    return '<button type="button" class="m-row m-detail-copy" data-label="' + esc(label) + '" data-copy="' + esc(content) +
-      '" title="Скопировать" onclick="copyDetailValue_(this)"><span>' + esc(label) + '</span><span class="val">' +
-      esc(content) + (note ? ' <span style="color:var(--muted)">#' + esc(note) + '</span>' : '') +
-      '</span><span class="m-detail-copy-icon" aria-hidden="true">⧉</span></button>';
+    const labelHtml = '<label>' + esc(label) + '</label>';
+    const valueHtml = '<span class="val">' + esc(content || '—') +
+      (content && note ? ' <span style="color:var(--muted)">#' + esc(note) + '</span>' : '') + '</span>';
+    if (!content || !action) return '<div class="m-row">' + labelHtml + valueHtml + '</div>';
+
+    const actionText = '<span>' + esc(label) + '</span>' + valueHtml;
+    const phone = content.replace(/[^\d+]/g, '');
+    const control = action === 'address'
+      ? '<button type="button" class="m-detail-value" data-address="' + esc(content) + '" onclick="openDetailNavigation_(this)">' + actionText + '</button>'
+      : (/^\+?\d+$/.test(phone) ? '<a class="m-detail-value" href="tel:' + phone + '">' + actionText + '</a>'
+        : '<div class="m-detail-value">' + actionText + '</div>');
+    return '<div class="m-row m-detail-action-row">' + control +
+      '<button type="button" class="m-detail-copy" data-label="' + esc(label) + '" data-copy="' + esc(content) +
+      '" aria-label="Скопировать: ' + esc(label) + '" title="Скопировать" onclick="copyDetailValue_(this)">' +
+      '<span class="m-detail-copy-icon" aria-hidden="true">⧉</span></button></div>';
   }
 
   function renderDetail(data) {
@@ -3655,8 +3690,8 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     const email = client.email || contactWith('email').email;
     const mainRows = [
       ['Клиент', client.name, client.id],
-      ['Адрес', d.address],
-      ['Телефон', phone],
+      ['Адрес', d.address, null, 'address'],
+      ['Телефон', phone, null, 'phone'],
       ...(email ? [['Email', email]] : []),
       ['Дата подписания', d.signDate],
       ['Оплата', d.payment],
