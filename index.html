@@ -431,13 +431,9 @@
   .m-cat.contractor { background: #b06a00; }
   .m-cat.sheet { background: #6b4fbb; }
   .m-cat.facade { background: #c2185b; }
-  .m-pstatus-grid { display: flex; gap: 5px; margin: 6px 0; }
-  .m-pstatus-grid .m-pstatus { flex: 1; font-size: 9.5px; padding: 4px 2px; border-radius: 5px; border: 1px solid var(--border); color: var(--muted); background: var(--card); text-align: center; }
-  .m-pstatus-grid .m-pstatus.active { border-color: var(--accent-light); background: var(--badge-bg); color: var(--accent); font-weight: 700; }
   .m-pay-sub { margin-top: 6px; padding: 8px 10px; background: var(--bg); border-radius: 6px; }
   .m-pay-sub .m-fin-row { padding: 4px 0; font-size: 12px; }
   .m-pay-sub .m-fin-row:last-of-type { border-bottom: none; }
-  .m-pay-sub .m-fin-remainder { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); padding-top: 4px; font-weight: 600; }
 
   /* ---------- PWA: экран подключения, пометка «нет связи» ---------- */
   .m-pwa-setup { margin: 16px 12px; padding: 16px 14px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; }
@@ -534,12 +530,16 @@ undefined  .m-tab {
   .m-reg-meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
   .m-reg-deal { font-size: 12px; color: var(--link); margin-top: 3px; font-weight: 600; }
   .m-reg-bottom { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
-  .m-ppay { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; margin-top: 6px; color: var(--muted); }
-  .m-ppay .due { color: #c0392b; font-weight: 700; }
-  .m-pchips { display: flex; gap: 5px; margin-top: 8px; flex-wrap: wrap; }
-  .m-pchip { font-size: 11px; padding: 3px 9px; border-radius: 10px; border: 1px solid var(--border); color: var(--muted); }
-  .m-pchip.on { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
-  .m-pchip.cancel { border-color: #c0392b; color: #c0392b; }
+  .m-purchase-meta { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .m-purchase-amount { white-space: nowrap; text-align: right; }
+  .m-purchase-amount small { display: block; font-size: 10px; font-weight: 600; color: var(--muted); }
+  .m-purchase-amount.due { color: var(--alert); }
+  .m-purchase-group { margin: 14px 12px 6px; color: var(--text); font-size: 13px; overflow-wrap: anywhere; }
+  .m-purchase-select { margin: 2px 12px 8px; }
+  .m-purchase-select select {
+    width: 100%; min-height: 36px; padding: 4px 8px; border: 1px solid var(--border);
+    border-radius: 9px; background: var(--card); color: var(--text); font: inherit; font-size: 14px;
+  }
   .m-pfiles { display: flex; gap: 6px; margin-top: 8px; }
   .m-pfile { flex: 1; text-align: center; padding: 6px 4px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 12px; font-weight: 600; text-decoration: none; font-family: inherit; cursor: pointer; }
   .m-reg-item.m-pcancelled { opacity: .55; }
@@ -750,7 +750,7 @@ undefined  .m-tab {
   .m-board-shortcuts svg { color: var(--accent); }
   #boardPlanTitle { color: var(--accent); }
   #boardPlanAmount { font-size: 18px; line-height: 22px; font-variant-numeric: tabular-nums; }
-  :is(#boardPurchaseAmount, #boardBonusCount, .m-ppay .due) { color: var(--alert); }
+  :is(#boardPurchaseAmount, #boardBonusCount) { color: var(--alert); }
   .m-board-plan .m-seg { border: 1px solid var(--border); }
   .m-board-plan .m-seg button.on { background: var(--seg-active); color: var(--seg-active-text); box-shadow: none; }
   #boardView > .m-hero { padding-top: 8px; }
@@ -842,7 +842,7 @@ undefined  .m-tab {
   <div id="offlineStatus" class="m-offline-status m-pwa-only" role="status"></div>
 
   <div id="topbar">
-    <h1 onclick="zhutTap_()">DM_CRM<span class="version-badge">v3.37 · pwa</span><span class="m-hdr-sig" id="hdrSig" hidden></span></h1>
+    <h1 onclick="zhutTap_()">DM_CRM<span class="version-badge">v3.38 · pwa</span><span class="m-hdr-sig" id="hdrSig" hidden></span></h1>
   </div>
   <div id="marquee-mobile"></div>
 
@@ -930,9 +930,22 @@ undefined  .m-tab {
       <div class="m-hero-title m-pwa-heading"><button type="button" class="m-pwa-only m-pwa-back" onclick="goBack_()" aria-label="Назад">‹</button>Закупка</div>
       <span class="m-reg-hero-total">Долг поставщикам <b id="purchaseTotal">—</b></span>
     </div>
-    <div class="m-seg m-reg-seg" id="purchaseSeg">
-      <button type="button" data-v="all" onclick="setRegFilter_('purchase', 'all')">Все</button>
-      <button type="button" class="on" data-v="unpaid" onclick="setRegFilter_('purchase', 'unpaid')">Неоплаченные</button>
+    <div class="m-seg m-reg-seg" role="group" aria-label="Вид закупки">
+      <button type="button" class="on" aria-pressed="true" onclick="setPurchaseFilter_(this, 'kind', 'all')">Все</button>
+      <button type="button" aria-pressed="false" onclick="setPurchaseFilter_(this, 'kind', 'purchase')">Закупки</button>
+      <button type="button" aria-pressed="false" onclick="setPurchaseFilter_(this, 'kind', 'service')">Услуги</button>
+    </div>
+    <div class="m-seg m-reg-seg" role="group" aria-label="Оплата">
+      <button type="button" aria-pressed="false" onclick="setPurchaseFilter_(this, 'filter', 'all')">Все счета</button>
+      <button type="button" class="on" aria-pressed="true" onclick="setPurchaseFilter_(this, 'filter', 'unpaid')">Неоплаченные</button>
+    </div>
+    <div class="m-seg m-reg-seg" role="group" aria-label="Порядок закупок">
+      <button type="button" class="on" aria-pressed="true" onclick="setPurchaseFilter_(this, 'sort', 'date')">Новые сверху</button>
+      <button type="button" aria-pressed="false" onclick="setPurchaseFilter_(this, 'sort', 'supplier')">По поставщикам</button>
+      <button type="button" aria-pressed="false" onclick="setPurchaseFilter_(this, 'sort', 'deal')">По сделкам</button>
+    </div>
+    <div class="m-purchase-select" id="purchaseGroupFilter" hidden>
+      <select aria-label="Фильтр группы закупок" onchange="REG.purchase.group = this.value; renderPurchase_()"></select>
     </div>
     <div id="purchaseBody"><div class="state-msg">Загрузка…</div></div>
   </div>
@@ -1088,7 +1101,7 @@ undefined  .m-tab {
     </button>
   </nav>
   <footer class="m-release-footer m-pwa-only">
-    <svg class="m-release-mark" viewBox="0 -18 86 101" role="img" aria-label="itivan"><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160"><polyline stroke="none" points="64,-20 150,172 236,-20" fill="none" stroke-width="42"/><polyline points="64,-20 150,172 236,-20" fill="none" stroke="#FF2E93" stroke-width="30"/></svg><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160" style="overflow:visible"><g style="fill:var(--bg);stroke:var(--bg)" stroke-width="20" stroke-linejoin="round"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g><g fill="currentColor"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g></svg></svg><span>DM CRM</span><span class="m-release-version">v3.37</span>
+    <svg class="m-release-mark" viewBox="0 -18 86 101" role="img" aria-label="itivan"><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160"><polyline stroke="none" points="64,-20 150,172 236,-20" fill="none" stroke-width="42"/><polyline points="64,-20 150,172 236,-20" fill="none" stroke="#FF2E93" stroke-width="30"/></svg><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160" style="overflow:visible"><g style="fill:var(--bg);stroke:var(--bg)" stroke-width="20" stroke-linejoin="round"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g><g fill="currentColor"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g></svg></svg><span>DM CRM</span><span class="m-release-version">v3.38</span>
   </footer>
 </div>
 <script>
@@ -1134,13 +1147,8 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     { key: 'furniture', label: 'Фурнитура' },
     { key: 'contractor', label: 'Подрядчики' },
     { key: 'sheet', label: 'Листовые' },
-    { key: 'facade', label: 'Фасады' }
-  ];
-  const PURCHASE_STAGES = [
-    { key: '', label: 'Корзина' },
-    { key: 'ordered', label: 'Заказано' },
-    { key: 'arrived', label: 'В офисе' },
-    { key: 'issued', label: 'Выдано' }
+    { key: 'facade', label: 'Фасады' },
+    { key: 'service', label: 'Услуги' }
   ];
   // "остаток" в полосе группы показываем только у этих групп — см.
   // прототипы/makety-instrukciya.md, раздел "Правило: «остаток» в полосе группы этапов"
@@ -1329,7 +1337,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
   // lsOpen — их ключ, пока пароль выключен (GATE_ON = false, v2.22): тогда
   // открываются сразу из сохранённого, как «Закупка».
   const REG = {
-    purchase: { action: 'getPurchaseRegistry', ls: 'dmcrm_m_purchase_cache', rows: null, filter: 'unpaid', loading: false },
+    purchase: { action: 'getPurchaseRegistry', ls: 'dmcrm_m_purchase_cache', rows: null, filter: 'unpaid', kind: 'all', sort: 'date', group: '', loading: false },
     bonus: { action: 'getBonusRegistry', ls: null, lsOpen: 'dmcrm_m_bonus_open', gated: true, rows: null, tab: 'due', designer: null, loading: false },
     debts: { action: 'getDebtsRegistry', ls: null, lsOpen: 'dmcrm_m_debts_open', gated: true, rows: null, stage: null, loading: false, openClients: {}, openPays: {} }
   };
@@ -1422,11 +1430,6 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
       err.textContent = String(e && e.message ? e.message : e);
       input.select();
     }).then(function () { setBusy_(false); });
-  }
-  function setRegFilter_(kind, v) {
-    REG[kind].filter = v;
-    document.querySelectorAll('#' + kind + 'Seg button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === v); });
-    renderRegistry_(kind);
   }
   function isPurchaseDue_(p) { return !p.cancel && p.remainder > 0; }
   function isBonusDue_(b) { return !b.noBonus && b.remainder > 0; }
@@ -1554,7 +1557,6 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
   }
 
   // ---------- «Закупка» ----------
-  const PURCHASE_STAGE_IDX = { '': 0, ordered: 1, arrived: 2, issued: 3 };
   function purchaseDlUrl_(u) { // ссылка Диска → прямое скачивание (как mailDownloadUrl_ десктопа)
     const m = /\/d\/([-\w]{20,})/.exec(String(u || '')) || /[?&]id=([-\w]{20,})/.exec(String(u || ''));
     return m ? 'https://drive.google.com/uc?export=download&id=' + m[1] : '';
@@ -1572,33 +1574,93 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
       .then(function () { alert('Ссылка на счёт скопирована'); })
       .catch(function (err) { console.error('purchaseShare_:', err); prompt('Скопируйте ссылку на счёт:', p.link); });
   }
+  function setPurchaseFilter_(button, key, value) {
+    const r = REG.purchase;
+    if (r[key] === value) return;
+    r[key] = value;
+    if (key === 'sort') r.group = '';
+    button.parentElement.querySelectorAll('button').forEach(function (b) {
+      b.classList.toggle('on', b === button);
+      b.setAttribute('aria-pressed', String(b === button));
+    });
+    renderPurchase_();
+  }
+  function purchaseAmountHtml_(p) {
+    if (!p.amount && !p.paid && !p.remainder) return '';
+    return '<span class="m-reg-amount m-purchase-amount' + (isPurchaseDue_(p) ? ' due' : '') + '"><small>Остаток</small>' +
+      esc(fmtMoney(p.remainder)) + '</span>';
+  }
   function renderPurchase_() {
     const r = REG.purchase;
     if (!r.rows) return;
-    const unpaid = r.rows.filter(isPurchaseDue_);
-    document.getElementById('purchaseTotal').textContent = fmtMoney(unpaid.reduce(function (sum, p) { return sum + p.remainder; }, 0));
-    PURCHASE_LIST = (r.filter === 'all' ? r.rows.slice() : unpaid)
-      .sort(function (a, b) { return (b.seq || 0) - (a.seq || 0); });
-    document.getElementById('purchaseBody').innerHTML = PURCHASE_LIST.length
-      ? PURCHASE_LIST.map(purchaseItemHtml_).join('')
-      : '<div class="state-msg">' + (r.rows.length ? 'Неоплаченных счетов нет' : 'Позиций закупки нет') + '</div>';
+    const scope = r.rows.filter(function (p) {
+      return r.kind === 'all' || r.kind === (p.category === 'service' ? 'service' : 'purchase');
+    });
+    const bySupplier = r.sort === 'supplier';
+    const grouped = r.sort !== 'date';
+    const groupFilter = document.getElementById('purchaseGroupFilter');
+    const select = groupFilter.querySelector('select');
+    groupFilter.hidden = !grouped;
+    const groupKey = bySupplier
+      ? function (p) { return p.supplierId || p.supplierName || ''; }
+      : function (p) { return p.dealId || ''; };
+    const groups = new Map();
+    let keys = [];
+    if (grouped) {
+      scope.forEach(function (p) {
+        const key = groupKey(p);
+        if (!groups.has(key)) {
+          const label = bySupplier ? p.supplierName || (key ? 'Поставщик ' + key : 'Без поставщика')
+            : p.dealId ? [p.contractNo, p.dealName].filter(Boolean).join(' ') || 'Сделка ' + key : 'Общие счета (без сделки)';
+          groups.set(key, label);
+        }
+      });
+      keys = Array.from(groups.keys()).sort(function (a, b) {
+        if (!a || !b) return Number(!a) - Number(!b);
+        return groups.get(a).localeCompare(groups.get(b), 'ru', { numeric: true });
+      });
+      select.innerHTML = '<option value="">' + (bySupplier ? 'Все поставщики' : 'Все сделки') + '</option>' +
+        keys.map(function (key) { return '<option value="' + esc('group:' + key) + '">' + esc(groups.get(key)) + '</option>'; }).join('');
+      select.value = r.group;
+      if (select.selectedIndex < 0) { r.group = ''; select.value = ''; }
+    }
+    const visible = grouped && r.group ? scope.filter(function (p) { return 'group:' + groupKey(p) === r.group; }) : scope;
+    const unpaid = visible.filter(isPurchaseDue_);
+    document.getElementById('purchaseTotal').textContent = fmtMoney(unpaid.reduce(function (sum, p) { return sum + Number(p.remainder); }, 0));
+    PURCHASE_LIST = (r.filter === 'all' ? visible.slice() : unpaid).sort(function (a, b) {
+      const byService = Number(b.category === 'service') - Number(a.category === 'service');
+      return byService || (b.seq || 0) - (a.seq || 0);
+    });
+    let items = '';
+    if (grouped) {
+      const groupedItems = new Map();
+      PURCHASE_LIST.forEach(function (p, i) {
+        const key = groupKey(p);
+        if (!groupedItems.has(key)) groupedItems.set(key, []);
+        groupedItems.get(key).push(purchaseItemHtml_(p, i));
+      });
+      items = keys.map(function (key) {
+        const cards = groupedItems.get(key);
+        return cards ? '<section><h2 class="m-purchase-group">' + esc(groups.get(key)) + '</h2>' + cards.join('') + '</section>' : '';
+      }).join('');
+    } else {
+      items = PURCHASE_LIST.map(purchaseItemHtml_).join('');
+    }
+    document.getElementById('purchaseBody').innerHTML = items ||
+      '<div class="state-msg">' + (visible.length && r.filter === 'unpaid' ? 'Неоплаченных счетов нет' : 'Позиций закупки нет') + '</div>';
   }
   function purchaseItemHtml_(p, i) {
-    const idx = PURCHASE_STAGE_IDX[p.status || ''] || 0;
-    const paid = p.amount > 0 && p.remainder <= 0;
     const meta = [p.supplierName, p.invoiceNo ? '№ ' + p.invoiceNo : '', p.created ? 'добавлен ' + p.created : ''].filter(Boolean).join(' · ');
     const deal = p.dealId ? [p.contractNo, p.dealName].filter(Boolean).join(' ') : 'Общий счёт (без сделки)';
     const also = (p.alsoDeals || []).map(function (a) { return '+ ' + [a.contractNo, a.name].filter(Boolean).join(' '); }).join(', ');
     const dl = p.link ? purchaseDlUrl_(p.link) : '';
     return '<div class="m-section m-reg-item' + (p.cancel ? ' m-pcancelled' : '') + '"' + (p.dealId ? ' onclick="openDetail(\'' + esc(p.dealId) + '\')"' : '') + '>' +
-      '<div class="m-reg-top"><span class="m-reg-name">' + esc(p.name || '—') + '</span><span class="m-reg-amount">' + (p.amount ? esc(fmtMoney(p.amount)) : '') + '</span></div>' +
+      '<div class="m-reg-top"><span class="m-reg-name">' + esc(p.name || '—') + '</span>' + purchaseAmountHtml_(p) + '</div>' +
       (meta ? '<div class="m-reg-meta">' + esc(meta) + '</div>' : '') +
       '<div class="m-reg-deal">' + esc(deal) + (also ? ' <span class="m-reg-meta">' + esc(also) + '</span>' : '') + '</div>' +
-      (p.amount ? '<div class="m-ppay"><span>Оплачено ' + esc(fmtMoney(p.paid)) + (p.lastPayDate ? ' · ' + esc(p.lastPayDate) : '') + '</span>' +
-        (p.remainder > 0 ? '<span class="due">остаток ' + esc(fmtMoney(p.remainder)) + '</span>' : '') + '</div>'
-        : '<div class="m-ppay"><span>без суммы</span></div>') +
-      '<div class="m-pchips">' + (p.cancel ? '<span class="m-pchip cancel">' + (p.cancel === 'cancelled' ? 'отменён' : 'заменён') + '</span>' :
-        '<span class="m-pchip' + (paid ? ' on' : '') + '">Оплачен</span><span class="m-pchip' + (idx >= 2 ? ' on' : '') + '">Приехал</span><span class="m-pchip' + (idx >= 3 ? ' on' : '') + '">Отгружен</span>') + '</div>' +
+      '<div class="m-purchase-meta">' + (p.amount ? 'Сумма ' + esc(fmtMoney(p.amount)) : 'Без суммы') +
+        (p.paid ? ' · Оплачено ' + esc(fmtMoney(p.paid)) + (p.lastPayDate ? ' · ' + esc(p.lastPayDate) : '') : '') +
+        (p.cancel ? (p.cancel === 'cancelled' ? ' · Отменён' : ' · Заменён') : '') + '</div>' +
       (p.link ? '<div class="m-pfiles" onclick="event.stopPropagation()">' +
         '<a class="m-pfile" href="' + esc(p.link) + '" target="_blank" rel="noopener">📄 Открыть</a>' +
         (dl ? '<a class="m-pfile" href="' + esc(dl) + '" target="_blank" rel="noopener">⬇ Скачать</a>' : '') +
@@ -2449,7 +2511,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
       const debtTotal = walletBalanceHtml_(snapshot.debtTotal);
       const debtLabel = esc(snapshot.debtLabel || 'Долги всего');
       debts = snapshot.debts.length ?
-        '<details class="m-wallet-card m-wallet-debts" open><summary class="m-wallet-total"><span class="m-wallet-branch-label">' +
+        '<details class="m-wallet-card m-wallet-debts"><summary class="m-wallet-total"><span class="m-wallet-branch-label">' +
         chevron + '<strong>' + debtLabel + '</strong></span>' + debtTotal + '</summary>' + walletRowsHtml_(snapshot.debts) + '</details>' :
         '<section class="m-wallet-card m-wallet-debts"><div class="m-wallet-total"><h2>' + debtLabel + '</h2>' + debtTotal + '</div></section>';
     }
@@ -3757,8 +3819,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
         }).join('') + '</ul>'
       : '<div class="state-msg">Изделия не добавлены</div>';
 
-    // Закупка — единый список позиций (категория на строке, 4-ступенчатый
-    // статус, датированные платежи по позиции), сводка сверху.
+    // Закупка — сводка и позиции с датированными платежами.
     const purchase = data.purchase || [];
     if (!purchase.length) {
       document.getElementById('detailPurchase').innerHTML = '<div class="state-msg">Позиций закупки нет</div>';
@@ -3774,21 +3835,17 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
 
       const itemsHtml = purchase.map(function (p) {
         const catInfo = PURCHASE_CATEGORIES.find(function (c) { return c.key === p.category; });
-        const statusesHtml = PURCHASE_STAGES.map(function (s) {
-          return '<div class="m-pstatus' + (s.key === p.status ? ' active' : '') + '">' + esc(s.label) + '</div>';
-        }).join('');
         const payRows = (p.payments || []).map(function (pay) {
           return '<div class="m-fin-row"><div class="fin-date">' + esc(pay.date || '—') + '</div><div class="fin-sum">' + fmtMoney(pay.sum) + '</div></div>';
         }).join('');
         const paySub = payRows
-          ? '<div class="m-pay-sub">' + payRows + '<div class="m-fin-remainder"><span>Остаток по позиции</span><span>' + fmtMoney(p.remainder) + '</span></div></div>'
+          ? '<div class="m-pay-sub">' + payRows + '</div>'
           : '';
         return '<div class="m-item">' +
           '<span class="m-cat ' + esc(p.category) + '">' + esc(catInfo ? catInfo.label : p.category) + '</span>' +
-          '<div class="m-item-name">' + esc(p.name || '—') + '</div>' +
+          '<div class="m-reg-top"><span class="m-item-name">' + esc(p.name || '—') + '</span>' + purchaseAmountHtml_(p) + '</div>' +
           // v2.20: поставщик и № счёта — как во вкладке «Закупка»
           ((p.supplierName || p.invoiceNo) ? '<div class="m-reg-meta m-item-supplier">' + esc([p.supplierName, p.invoiceNo ? 'счёт № ' + p.invoiceNo : ''].filter(Boolean).join(' · ')) + '</div>' : '') +
-          '<div class="m-pstatus-grid">' + statusesHtml + '</div>' +
           '<div class="m-row"><label>Сумма</label><div class="val">' + fmtMoney(p.amount) + '</div></div>' +
           paySub +
           '</div>';
