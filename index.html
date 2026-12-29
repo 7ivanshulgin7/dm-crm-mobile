@@ -842,7 +842,7 @@ undefined  .m-tab {
   <div id="offlineStatus" class="m-offline-status m-pwa-only" role="status"></div>
 
   <div id="topbar">
-    <h1 onclick="zhutTap_()">DM_CRM<span class="version-badge">v3.38 · pwa</span><span class="m-hdr-sig" id="hdrSig" hidden></span></h1>
+    <h1 onclick="zhutTap_()">DM_CRM<span class="version-badge">v3.39 · pwa</span><span class="m-hdr-sig" id="hdrSig" hidden></span></h1>
   </div>
   <div id="marquee-mobile"></div>
 
@@ -1101,7 +1101,7 @@ undefined  .m-tab {
     </button>
   </nav>
   <footer class="m-release-footer m-pwa-only">
-    <svg class="m-release-mark" viewBox="0 -18 86 101" role="img" aria-label="itivan"><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160"><polyline stroke="none" points="64,-20 150,172 236,-20" fill="none" stroke-width="42"/><polyline points="64,-20 150,172 236,-20" fill="none" stroke="#FF2E93" stroke-width="30"/></svg><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160" style="overflow:visible"><g style="fill:var(--bg);stroke:var(--bg)" stroke-width="20" stroke-linejoin="round"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g><g fill="currentColor"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g></svg></svg><span>DM CRM</span><span class="m-release-version">v3.38</span>
+    <svg class="m-release-mark" viewBox="0 -18 86 101" role="img" aria-label="itivan"><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160"><polyline stroke="none" points="64,-20 150,172 236,-20" fill="none" stroke-width="42"/><polyline points="64,-20 150,172 236,-20" fill="none" stroke="#FF2E93" stroke-width="30"/></svg><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160" style="overflow:visible"><g style="fill:var(--bg);stroke:var(--bg)" stroke-width="20" stroke-linejoin="round"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g><g fill="currentColor"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g></svg></svg><span>DM CRM</span><span class="m-release-version">v3.39</span>
   </footer>
 </div>
 <script>
@@ -1225,6 +1225,12 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     if (role === 'Дизайнер') return 'designer';
     if (role === 'Строитель') return 'builder';
     return 'other';
+  }
+  // Подписи как в десктопной CRM. Ключи этапов в данных и кэше сохраняются.
+  function stageLabel_(stage) {
+    if (stage === 'Заявка') return 'Расчет';
+    if (stage === 'Расчет') return 'База';
+    return stage;
   }
   function stageProgressPct(stage) {
     const idx = STAGES.indexOf(stage);
@@ -1500,7 +1506,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     }).join('') + '</div>' : '';
     return '<div class="m-section m-reg-item" onclick="openDetail(\'' + esc(d.dealId) + '\')">' +
       '<div class="m-reg-top"><span class="m-reg-name">' + esc(d.name || '—') + '</span><span class="m-reg-amount">' + esc(fmtMoney(d.sum)) + '</span></div>' +
-      '<div class="m-reg-meta">' + esc([d.contractNo, d.stage].filter(Boolean).join(' · ')) + '</div>' +
+      '<div class="m-reg-meta">' + esc([d.contractNo, stageLabel_(d.stage)].filter(Boolean).join(' · ')) + '</div>' +
       '<div class="m-debt-bar" title="по графику ' + Math.round(d.share * 100) + '%"><div class="m-debt-fill" style="width:' + (d.pct * 100).toFixed(1) + '%"></div>' +
       '<span class="m-debt-mark" style="left:' + (d.share * 100) + '%"></span></div>' +
       '<div class="m-reg-meta">оплачено ' + esc(fmtMoney(d.paid)) + ' · ' + Math.round(d.pct * 100) + '%' + (d.lastPayDate ? ' · последний платёж ' + esc(d.lastPayDate) : '') + '</div>' +
@@ -1548,7 +1554,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     const order = function (st) { const i = STAGES.indexOf(st); return i === -1 ? 2.5 : i; }; // «Успешные» — между Договором и Замером
     document.getElementById('debtsStages').innerHTML = Object.keys(byStage).sort(function (a, b) { return order(a) - order(b); }).map(function (st) {
       return '<button type="button" class="m-dstage' + (r.stage === st ? ' on' : '') + '" data-stage="' + esc(st) + '" onclick="debtStageToggle_(this.dataset.stage)">' +
-        '<span class="ds-name">' + esc(st) + ' · ' + byStage[st].n + '</span><span class="ds-sum">' + esc(fmtMoney(byStage[st].sum)) + '</span></button>';
+        '<span class="ds-name">' + esc(stageLabel_(st)) + ' · ' + byStage[st].n + '</span><span class="ds-sum">' + esc(fmtMoney(byStage[st].sum)) + '</span></button>';
     }).join('');
 
     const list = all.filter(function (d) { return !r.stage || d.stage === r.stage; })
@@ -1923,7 +1929,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
       const pay = [b.paid ? 'выплачено ' + fmtMoney(b.paid) : '', b.lastPayDate ? 'последняя ' + b.lastPayDate : ''].filter(Boolean).join(' · ');
       return '<div class="m-section m-reg-item" onclick="openDetail(\'' + esc(b.dealId) + '\')">' +
         '<div class="m-reg-top"><span class="m-reg-name">' + esc(b.dealName || '—') + '</span><span class="m-reg-amount">' + (b.bonus ? esc(fmtMoney(b.bonus)) : '') + '</span></div>' +
-        '<div class="m-reg-meta">' + esc([b.designer || 'дизайнер не указан', b.dealStage, b.contractNo].filter(Boolean).join(' · ')) + '</div>' +
+        '<div class="m-reg-meta">' + esc([b.designer || 'дизайнер не указан', stageLabel_(b.dealStage), b.contractNo].filter(Boolean).join(' · ')) + '</div>' +
         (pay ? '<div class="m-reg-meta">' + esc(pay) + '</div>' : '') +
         '<div class="m-reg-bottom">' + chip + '</div>' +
         '</div>';
@@ -2330,7 +2336,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
       const label = d.callDate < today ? 'Просрочен · ' + date : date;
       return '<div class="m-section m-reg-item" data-deal="' + esc(d.id) + '" onclick="openDetail(this.dataset.deal)">' +
         '<div class="m-reg-top"><span class="m-reg-name">' + esc(d.name || '—') + '</span></div>' +
-        '<div class="m-reg-meta">' + esc([label, d.stage, d.contractNo].filter(Boolean).join(' · ')) + '</div></div>';
+        '<div class="m-reg-meta">' + esc([label, stageLabel_(d.stage), d.contractNo].filter(Boolean).join(' · ')) + '</div></div>';
     }).join('') : '<div class="state-msg">Нет запланированных звонков</div>';
   }
 
@@ -2654,11 +2660,11 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     const isMain = !isWon && d.dup && !isGhost;
     const tag = isMain ? '<span class="m-drow-tag main">главный</span>'
       : (isGhost ? '<span class="m-drow-tag ghost">дубль</span>' : '');
-    const dupInfo = isMain ? 'также: ' + (d.extraStages || []).join(', ')
-      : (isGhost ? 'главный этап: ' + d.stage : '');
+    const dupInfo = isMain ? 'также: ' + (d.extraStages || []).map(stageLabel_).join(', ')
+      : (isGhost ? 'главный этап: ' + stageLabel_(d.stage) : '');
     const meta = [
       dupInfo,
-      showStage && !isGhost ? d.stage : '',
+      showStage && !isGhost ? stageLabel_(d.stage) : '',
       d.contractNo,
       d.payment,
       d.itemsCount ? d.itemsCount + ' ' + plural_(d.itemsCount, 'изделие', 'изделия', 'изделий') : '',
@@ -2748,7 +2754,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     const chips = visible.map(function (s) {
       const deals = stageDeals_(s);
       return '<button type="button" class="m-dstage' + (s === sel ? ' on' : '') + (deals.length ? '' : ' empty') + (COLLAPSIBLE_STAGES.indexOf(s) !== -1 ? ' arch' : '') + '" style="' + stageColorStyle_(g, s) + '" onclick="selectStage_(' + g.stages.indexOf(s) + ')">' +
-        '<span class="ds-name">' + esc(s) + ' · ' + deals.length + '</span><span class="ds-sum">' + (deals.length ? esc(fmtMoneyShort(sumOf_(deals))) : '—') + '</span></button>';
+        '<span class="ds-name">' + esc(stageLabel_(s)) + ' · ' + deals.length + '</span><span class="ds-sum">' + (deals.length ? esc(fmtMoneyShort(sumOf_(deals))) : '—') + '</span></button>';
     }).join('') + (archStages.length
       ? '<button type="button" class="m-dstage m-arch-toggle" onclick="toggleArchive_()">' +
         '<span class="ds-name">' + (boardArchiveOpen[g.name] ? 'Свернуть ‹' : 'Архив · ' + archStages.reduce(function (n, s) { return n + stageDeals_(s).length; }, 0) + ' ›') + '</span>' +
@@ -2765,7 +2771,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
       '<div class="m-gview-list" id="boardStageList">' +
       (deals.length
         ? '<div class="m-section m-dlist">' + stageDealRowsHtml_(deals, sel, withRem) + '</div>'
-        : '<div class="state-msg">Нет сделок на этапе «' + esc(sel) + '»</div>') +
+        : '<div class="state-msg">Нет сделок на этапе «' + esc(stageLabel_(sel)) + '»</div>') +
       '</div></div>';
   }
   // Выбранную кнопку этапа — в середину ленты (только по горизонтали:
@@ -3374,7 +3380,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     if (deals.length > 1) {
       voiceAnswer_('Нашлось несколько (' + deals.length + '), выберите:' + deals.slice(0, 8).map(function (d) {
         return '<button type="button" class="vs-btn" onclick="voiceAnswerDeal_(\'' + esc(String(d.id)) + '\')">' + esc(d.name) +
-          ' <span class="vs-sub">' + esc(d.stage || '') + '</span></button>';
+          ' <span class="vs-sub">' + esc(stageLabel_(d.stage) || '') + '</span></button>';
       }).join(''), 'Нашлось несколько сделок, выберите');
       return;
     }
@@ -3391,7 +3397,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     voiceTrRules_(onFail ? 'сделка без темы' : 'не нашли');
     voiceStatus_('Думаю…');
     const seq = ++voiceAnswerSeq;
-    api('voiceIntent', { text: text, stages: STAGES.concat(['Успешные', 'Отказы']).join('|') }).then(function (r) {
+    api('voiceIntent', { text: text, stages: STAGES.concat(['Успешные', 'Отказы']).map(stageLabel_).join('|') }).then(function (r) {
       if (seq !== voiceAnswerSeq) return;
       const q = r && r.text ? String(r.text) : '';
       if (!q || /^не понял/.test(voiceNorm_(q)) || voiceNorm_(q) === voiceNorm_(text)) { fail(q); return; }
@@ -3490,7 +3496,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     const words = norm.split(' ');
     const names = STAGES.concat(['Успешные', 'Отказы']);
     for (let i = 0; i < names.length; i++) {
-      const sw = voiceNorm_(names[i]);
+      const sw = voiceNorm_(stageLabel_(names[i]));
       if (words.some(function (w) { return voiceWordMatch_(w, sw) > 0; })) return { stage: names[i] };
     }
     for (let i = 0; i < STAGE_GROUPS.length; i++) {
@@ -3525,7 +3531,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     // 2) этап или группа: «сколько сделок на монтаже», «какие сделки в цеху», «остаток по производству»
     const st = voiceStageFromText_(norm);
     if (st && (voiceHas_(norm, ['сколько', 'какие', 'какая', 'кто', 'сделк', 'список']) || money)) {
-      const label = st.stage || st.group.name;
+      const label = stageLabel_(st.stage) || st.group.name;
       const deals = st.stage ? stageDeals_(st.stage)
         : ALL_DEALS.filter(function (d) { return st.group.stages.some(function (x) { return (st.group.excludedFromGroupSum || []).indexOf(x) === -1 && dealAtStage_(d, x); }); });
       const rem = deals.reduce(function (s, d) { return s + Math.max(0, Number(d.remainder) || 0); }, 0);
@@ -3579,9 +3585,9 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
       const openBtn = '<button type="button" class="vs-btn" onclick="closeVoice_(true); openDetail(\'' + esc(String(d.id)) + '\')">Открыть карточку →</button>';
       let html = '', say = '';
       if (topic === 'stage') {
-        const extra = d.extraStages && d.extraStages.length ? ' Также: ' + d.extraStages.join(', ') + '.' : '';
-        html = 'Этап: <b>' + esc(d.stage || '—') + '</b>.' + esc(extra);
-        say = d.name + '. Этап ' + (d.stage || 'не указан') + '.' + extra;
+        const extra = d.extraStages && d.extraStages.length ? ' Также: ' + d.extraStages.map(stageLabel_).join(', ') + '.' : '';
+        html = 'Этап: <b>' + esc(stageLabel_(d.stage) || '—') + '</b>.' + esc(extra);
+        say = d.name + '. Этап ' + (stageLabel_(d.stage) || 'не указан') + '.' + extra;
       } else if (topic === 'addr') {
         html = deal.address ? 'Адрес: <b>' + esc(deal.address) + '</b>' : 'Адрес не указан.';
         say = deal.address ? 'Адрес: ' + deal.address : 'Адрес не указан';
@@ -3734,14 +3740,14 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
 
     const group = groupForStage(d.stage);
     document.getElementById('detailStageBlock').style.setProperty('--stage-color', group ? group.color : '#2e5b4f');
-    document.getElementById('detailStageName').textContent = (d.stage || '').toUpperCase();
+    document.getElementById('detailStageName').textContent = (stageLabel_(d.stage) || '').toUpperCase();
     document.getElementById('detailStageFill').style.width = stageProgressPct(d.stage) + '%';
     // дубли сделки (ДопЭтапы) — берём с доски, в карточке сервер их не отдаёт
     const onBoard = ALL_DEALS.find(function (x) { return String(x.id) === String(d.id); });
     const dupsEl = document.getElementById('detailDups');
     const extra = onBoard && onBoard.extraStages && onBoard.extraStages.length ? onBoard.extraStages : [];
     dupsEl.hidden = !extra.length;
-    dupsEl.textContent = extra.length ? 'Также на этапах: ' + extra.join(', ') : '';
+    dupsEl.textContent = extra.length ? 'Также на этапах: ' + extra.map(stageLabel_).join(', ') : '';
 
     const client = d.client || {};
     const contacts = data.contacts || [];
@@ -3793,7 +3799,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
       document.getElementById('detailClientDeals').innerHTML = clientDeals.map(function (cd) {
         const isCurrent = String(cd.id) === String(d.id);
         return '<div class="m-cd-row' + (isCurrent ? ' current' : '') + '">' +
-          '<div class="m-cd-top"><span class="cd-name">' + esc(cd.name) + '</span><span class="cd-stage">' + esc(cd.stage) + '</span></div>' +
+          '<div class="m-cd-top"><span class="cd-name">' + esc(cd.name) + '</span><span class="cd-stage">' + esc(stageLabel_(cd.stage)) + '</span></div>' +
           '<div class="m-cd-nums"><span>Сумма ' + fmtMoney(cd.sum) + '</span><span>Остаток ' + fmtMoney(cd.remainder) + '</span></div>' +
           '</div>';
       }).join('');
