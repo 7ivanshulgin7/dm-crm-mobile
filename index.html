@@ -851,7 +851,7 @@ undefined  .m-tab {
   <div id="offlineStatus" class="m-offline-status m-pwa-only" role="status"></div>
 
   <div id="topbar">
-    <h1 onclick="zhutTap_()">DM_CRM<span class="version-badge">v3.40 · pwa</span><span class="m-hdr-sig" id="hdrSig" hidden></span></h1>
+    <h1 onclick="zhutTap_()">DM_CRM<span class="version-badge">v3.41 · pwa</span><span class="m-hdr-sig" id="hdrSig" hidden></span></h1>
   </div>
   <div id="marquee-mobile"></div>
 
@@ -985,7 +985,7 @@ undefined  .m-tab {
     <div class="m-pwa-setup" id="debtsLock" hidden></div>
     <div id="debtsContent">
       <div class="m-dstages" id="debtsStages"></div>
-      <div id="debtsBody"><div class="state-msg">Загрузка…</div></div>
+      <div id="debtsBody" class="m-dsecs"><div class="state-msg">Загрузка…</div></div>
     </div>
   </div>
 
@@ -1110,7 +1110,7 @@ undefined  .m-tab {
     </button>
   </nav>
   <footer class="m-release-footer m-pwa-only">
-    <svg class="m-release-mark" viewBox="0 -18 86 101" role="img" aria-label="itivan"><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160"><polyline stroke="none" points="64,-20 150,172 236,-20" fill="none" stroke-width="42"/><polyline points="64,-20 150,172 236,-20" fill="none" stroke="#FF2E93" stroke-width="30"/></svg><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160" style="overflow:visible"><g style="fill:var(--bg);stroke:var(--bg)" stroke-width="20" stroke-linejoin="round"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g><g fill="currentColor"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g></svg></svg><span>DM CRM</span><span class="m-release-version">v3.40</span>
+    <svg class="m-release-mark" viewBox="0 -18 86 101" role="img" aria-label="itivan"><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160"><polyline stroke="none" points="64,-20 150,172 236,-20" fill="none" stroke-width="42"/><polyline points="64,-20 150,172 236,-20" fill="none" stroke="#FF2E93" stroke-width="30"/></svg><svg x="2" y="5" width="80" height="74" viewBox="40 0 220 160" style="overflow:visible"><g style="fill:var(--bg);stroke:var(--bg)" stroke-width="20" stroke-linejoin="round"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g><g fill="currentColor"><path d="M150 0 L100 0 Q66 0 48 -44 Q48 30 100 30 L150 30 Z"/><path d="M150 0 L200 0 Q234 0 252 -44 Q252 30 200 30 L150 30 Z"/><path d="M135 0 H165 V160 H135 Z"/></g></svg></svg><span>DM CRM</span><span class="m-release-version">v3.41</span>
   </footer>
 </div>
 <script>
@@ -1549,9 +1549,28 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
         '</div>';
     }).join('');
   }
-  function debtStageToggle_(st) {
-    REG.debts.stage = REG.debts.stage === st ? null : st;
+  function selectDebtStage_(stage, dir) {
+    REG.debts.stage = stage;
     renderDebts_();
+    centerStageChip_(document.getElementById('debtsStages'));
+    const list = document.getElementById('debtsBody');
+    list.classList.remove('m-slide-next', 'm-slide-prev');
+    if (dir) {
+      void list.offsetWidth;
+      list.classList.add(dir > 0 ? 'm-slide-next' : 'm-slide-prev');
+    }
+  }
+  function debtStageToggle_(st) {
+    selectDebtStage_(REG.debts.stage === st ? null : st);
+  }
+  function stepDebtStage_(dir) {
+    const stages = Array.from(document.querySelectorAll('#debtsStages button'), function (button) {
+      return button.dataset.stage;
+    });
+    if (!stages.length) return;
+    const current = stages.indexOf(REG.debts.stage);
+    const next = current < 0 && dir < 0 ? stages.length - 1 : current + dir;
+    if (next < stages.length) selectDebtStage_(stages[next] || null, dir);
   }
   function renderDebts_() {
     const r = REG.debts;
@@ -2809,8 +2828,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
   }
   // Выбранную кнопку этапа — в середину ленты (только по горизонтали:
   // фоновое обновление доски не должно дёргать страницу).
-  function centerStageChip_() {
-    const row = document.getElementById('boardStages');
+  function centerStageChip_(row = document.getElementById('boardStages')) {
     const on = row && row.querySelector('.m-dstage.on');
     if (on) row.scrollLeft = on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2;
   }
@@ -2896,8 +2914,7 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
     secs.classList.remove('m-slide-next', 'm-slide-prev');
     if (dir) { void secs.offsetWidth; secs.classList.add(dir > 0 ? 'm-slide-next' : 'm-slide-prev'); }
   }
-  (function initDetailSwipe_() {
-    const el = document.getElementById('detailSections');
+  function bindListSwipe_(el, step) {
     let sx = null, sy = null;
     el.addEventListener('touchstart', function (e) {
       const touch = e.touches[0];
@@ -2909,11 +2926,15 @@ const SIG='<svg class="sig" viewBox="0 2 229 80" role="img" aria-label="itivan" 
       const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
       sx = null;
       if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-      const j = DETAIL_SECS.indexOf(detailSec) + (dx < 0 ? 1 : -1);
-      if (j >= 0 && j < DETAIL_SECS.length) showDetailTab_(DETAIL_SECS[j], dx < 0 ? 1 : -1);
+      step(dx < 0 ? 1 : -1);
     }, { passive: true });
     el.addEventListener('touchcancel', function () { sx = null; }, { passive: true });
-  })();
+  }
+  bindListSwipe_(document.getElementById('debtsBody'), stepDebtStage_);
+  bindListSwipe_(document.getElementById('detailSections'), function (dir) {
+    const j = DETAIL_SECS.indexOf(detailSec) + dir;
+    if (j >= 0 && j < DETAIL_SECS.length) showDetailTab_(DETAIL_SECS[j], dir);
+  });
 
   function openDetail(dealId, fromPopstate) {
     detailOpen = true;
